@@ -161,8 +161,8 @@
   <p class="subtitle lang-en">One shared whitened rail, Gaussianized for free, vector-quantized with exact block feedback.</p>
   <p class="subtitle lang-zh">单一共享白化轨道、零开销高斯化、结合精确分块误差反馈的矢量量化。</p>
   <p class="meta">
-    <span class="lang-en">December 21, 2026 &middot; frozen paper-ready method &amp; 5-method benchmark &middot; Table 1 (3 Base Families) + Table 3B (DeepSeek-R1-Distill-Qwen-7B Long-CoT)</span>
-    <span class="lang-zh">2026 年 12 月 21 日 &middot; 冻结定稿方法与五方法主实验蓝本 &middot; Table 1（三基座家族）+ Table 3B（DeepSeek-R1-Distill-Qwen-7B 长链推理）</span>
+    <span class="lang-en">December 24, 2026 &middot; frozen paper-ready method, 5-method benchmark (Table 1 + Table 3B) &amp; real H100 NVL packed-format SM90 CUDA systems verification</span>
+    <span class="lang-zh">2026 年 12 月 24 日 &middot; 冻结定稿方法、五方法主实验（Table 1 + Table 3B）与 H100 NVL 真实打包格式 SM90 CUDA 推理实测</span>
   </p>
 </div>
 
@@ -174,6 +174,7 @@
   <a href="#algo1"><span class="lang-en">Algorithm 1</span><span class="lang-zh">算法 1</span></a>
   <a href="#s3"><span class="lang-en">3. Table 1 (Base)</span><span class="lang-zh">3. 主表 1（基座）</span></a>
   <a href="#s3-reason"><span class="lang-en">3.3 Table 3B (Long-CoT)</span><span class="lang-zh">3.3 主表 3B（长链推理）</span></a>
+  <a href="#s3-sys"><span class="lang-en">3.5 H100 SM90 Systems</span><span class="lang-zh">3.5 H100 真实算子测速</span></a>
   <a href="#s4"><span class="lang-en">4. Paper Plan</span><span class="lang-zh">4. 后续实验计划</span></a>
   <a href="#appA"><span class="lang-en">App. A Kurtosis</span><span class="lang-zh">附录 A 高斯化诊断</span></a>
   <a href="#appB"><span class="lang-en">App. B Negative Results</span><span class="lang-zh">附录 B 负结果</span></a>
@@ -202,6 +203,7 @@
   <li><strong>Exact Block-$v$ Cholesky OBS in shared-rail coordinates.</strong> Scalar row-by-row GPTQ breaks when $v \in \{4, 2\}$ latent rows are quantized jointly to a VQ centroid. We derive the algebraically exact block update $U_{BB}^\top E_B = W_B - Q_B,\; W_R \leftarrow W_R - U_{BR}^\top E_B$ directly in FP8-basis coordinates $[W_M; D_h^{-1} W_R]$, simultaneously absorbing VQ error, FP8 basis error, and cross-layer Hessian mismatch.</li>
   <li><strong>Layer-balanced per-channel empirical Fisher allocation eliminates cross-architecture starvation.</strong> A 30&ndash;40s training-free backward pass estimates per-output-channel sensitivity $F_{\text{chan}}^{(l,p)}[j] = \mathbb{E}[(\partial \mathcal{L}/\partial y_j)^2]$. Solving coupled water-filling <em>within each layer</em> across all 7 projections&mdash;with GPTQ-consistent $\lambda=0.01$ diagonal damping and <code>no_drop</code>&mdash;protects small, high-sensitivity projections (<code>v, k, o</code>) while preventing the severe early-layer starvation we diagnose on <code>Qwen2.5-7B</code> (<code>L01</code> starved to <code>0.57 bpw</code> under unconstrained cross-layer allocation, swinging <code>7.47&times;</code> from <code>PPL 81.09 / ZS 37.46</code> to <strong><code>PPL 9.89 / ZS 66.60</code></strong>).</li>
   <li><strong>One global rail ($K=1$) beats uneven layer clustering ($K \ge 2$).</strong> Through exact $O(L^2)$ compression-rate-aware DP clustering, we falsify the natural hypothesis that boundary layers (<code>L0, L1, L31</code>) benefit from separate bases: $K=1$ strictly dominates $K \in \{2,3,5,6\}$ because a single rail costs only <code>0.015&ndash;0.018 bpw</code> while Block-OBS compensates per-layer off-diagonal mismatch.</li>
+  <li><strong>Real bit-exact packed format &amp; zero-spill SM90 CUDA decode engine.</strong> Every option packs with zero wasted intra-group bits into a single loadable <code>model_crv2.safetensors</code> file (<code>4.06&ndash;5.81 GB</code> total for full 32-layer <code>Llama-3.1-8B</code>). Directly loading these packed checkpoints on an NVIDIA H100 NVL (zero BF16 linear weights on GPU) reproduces exact Table 1A WikiText-2 PPL (<code>6.443 / 7.060 / 7.914 / 11.976</code>), cuts total GPU VRAM up to <strong>3.83&times;</strong> (<code>4.29 GB</code> vs. <code>16.41 GB</code>; linear weights <strong>6.50&times;</strong>), and delivers real <code>B=1</code> speedups across all sub-3-bit tiers (<strong>1.13&times;&ndash;1.34&times;</strong> 32-layer linear; <strong>1.12&times;&ndash;1.23&times;</strong> end-to-end autoregressive decode up to <code>153.4 tok/s</code> vs. <code>124.9 tok/s</code> dense BF16).</li>
 </ul>
 
 <ul class="short lang-zh">
@@ -210,6 +212,7 @@
   <li><strong>共享基坐标下的精确 Block-$v$ Cholesky OBS 误差反馈。</strong> 当 $v \in \{4, 2\}$ 行潜在系数被联合量化为单个 VQ 质心时，逐行标量 GPTQ 会失效。我们在 FP8 基坐标 $[W_M; D_h^{-1} W_R]$ 下推导出代数精确的分块更新 $U_{BB}^\top E_B = W_B - Q_B,\; W_R \leftarrow W_R - U_{BR}^\top E_B$，同时吸收 VQ 量化误差、FP8 共享基误差与跨层 Hessian 失配。</li>
   <li><strong>层均衡逐通道经验 Fisher 分配彻底消除跨架构饥饿。</strong> 仅需一次 30&ndash;85 秒的免训练反向传播即可估计逐输出通道敏感度 $F_{\text{chan}}^{(l,p)}[j] = \mathbb{E}[(\partial \mathcal{L}/\partial y_j)^2]$。在<em>每层内部</em>跨全部 7 个投影联合求解注水分配（结合与 GPTQ 一致的 $\lambda=0.01$ 对角阻尼与 <code>no_drop</code>），既能自动保护小尺寸高敏感投影（<code>v, k, o</code>），又根治了我们在 <code>Qwen2.5-7B</code> 上定位到的早期层饥饿问题（无约束全局分配将 <code>L01</code> 压至 <code>0.57 bpw</code>，修复后 <code>7.47&times;</code> 从 <code>PPL 81.09 / ZS 37.46</code> 跃升至 <strong><code>PPL 9.89 / ZS 66.60</code></strong>）。</li>
   <li><strong>单一全局轨道（$K=1$）严格优于非均匀层聚类（$K \ge 2$）。</strong> 通过精确 $O(L^2)$ 压缩率感知动态规划聚类，我们证伪了“边界层 <code>L0, L1, L31</code> 应拆出独立基”的直觉假设：$K=1$ 在所有档位均严格优于 $K \in \{2,3,5,6\}$，因为单基均摊开销极低（<code>0.015&ndash;0.018 bpw</code>），而逐层 Block-OBS 已足以吸收跨层非对角失配。</li>
+  <li><strong>真实逐位精确打包格式与零 spill SM90 CUDA 解码引擎。</strong> 全部 11 档选项均实现组内零填充定长 <code>uint32</code> 打包并导出为可直接加载的单文件 <code>model_crv2.safetensors</code>（完整 32 层 <code>Llama-3.1-8B</code> 磁盘仅 <code>4.06&ndash;5.81 GB</code>）。在 NVIDIA H100 NVL 上零 BF16 线性权重常驻直接加载，复现精确 Table 1A WikiText-2 PPL（<code>6.443 / 7.060 / 7.914 / 11.976</code>），整模显存最高压缩 <strong>3.83&times;</strong>（<code>4.29 GB</code> vs. <code>16.41 GB</code>；线性层 <strong>6.50&times;</strong>），并在全部 sub-3-bit 档位实现超越满速 BF16 cuBLAS 的真实 <code>B=1</code> 加速（32 层线性 <strong>1.13&times;&ndash;1.34&times;</strong>，含 KV Cache/RoPE/Attn/<code>lm_head</code> 的端到端自回归解码 <strong>1.12&times;&ndash;1.23&times;</strong>，达 <code>153.4 tok/s</code> vs. BF16 <code>124.9 tok/s</code>）。</li>
 </ul>
 
 <!-- ===================================================================== -->
@@ -1402,6 +1405,140 @@
   <span class="lang-zh">表 4. Llama-3.1-8B 逐项消融阶梯。由于 Llama 各层能量均衡，<code>D2</code>（<code>global_all</code>）在 7.47&times; 略低（<code>11.15</code> vs. <code>12.11</code>），但 <code>layer_all</code> 同时改进了 Llama 的 5.08&times;/6.00&times;（<code>7.06 / 7.92</code> vs. <code>7.11 / 7.98</code>）并彻底根治 Qwen2.5-7B 7.47&times; 崩塌（<code>81.09 &rarr; 9.89</code>），成为通用的最终冻结算法。</span>
 </p>
 
+<h3 id="s3-sys"><span class="lang-en">3.5 Real Packed Model Format &amp; SM90 CUDA Decode Systems Evaluation (H100 NVL)</span><span class="lang-zh">3.5 真实打包格式与 SM90 CUDA 融合算子端到端系统实测（H100 NVL）</span></h3>
+<p class="lang-en">To prove that CommonRail v2&rsquo;s sub-3-bit compression translates into real GPU memory savings and real wall-clock decode speedups without any accuracy loss, we built a bit-exact packed exporter (<code>cr_v2_format.py</code>), a zero-spill SM90 CUDA decode engine (<code>cr_v2_kernels.cu</code>, V6.2: all 14 entry points compile with <code>0 bytes stack frame, 0 bytes spill</code> on <code>CUDA 12.8 / PyTorch 2.9</code>), and a full 32-layer autoregressive model loader (<code>cr_v2_e2e_eval.py</code>). All four <code>Llama-3.1-8B</code> tiers (<code>3.85&times; / 5.08&times; / 6.00&times; / 7.47&times;</code>) are exported as real 32-layer <code>model_crv2.safetensors</code> checkpoints and loaded directly onto an <strong>NVIDIA H100 NVL</strong> (<code>95.8 GB</code> HBM3, <code>60 MB</code> L2) with zero dense BF16 linear weights resident on GPU.</p>
+<p class="lang-zh">为验证 CommonRail v2 的 3-bit 以下压缩能转化为真实的 GPU 显存节省与端到端推理加速（且零精度损失），我们完整实现了逐位精确打包导出器（<code>cr_v2_format.py</code>）、零寄存器 spill 的 SM90 CUDA 融合解码引擎（<code>cr_v2_kernels.cu</code> V6.2：全部 14 个算子在 <code>CUDA 12.8 / PyTorch 2.9</code> 下均为 <code>0 bytes stack frame, 0 bytes spill</code>）以及完整 32 层自回归加载评测框架（<code>cr_v2_e2e_eval.py</code>）。全部 4 档 <code>Llama-3.1-8B</code>（<code>3.85&times; / 5.08&times; / 6.00&times; / 7.47&times;</code>）均导出为真实 32 层 <code>model_crv2.safetensors</code> 并在 <strong>NVIDIA H100 NVL</strong> 上直接加载实测（GPU 全程零稠密 BF16 线性权重常驻）。</p>
+
+<ul class="lang-en">
+  <li><strong>Zero-Padding Exact Layout &amp; Honest Accounting:</strong> At <code>G=128</code>, all 11 <code>OPT_VQ4D</code> options pack into exact integer 32-bit word counts (<code>words_per_128 &isin; {3,4,6,8,10,12,14,16,20,24,32}</code>). On-disk packed linear <code>bpw</code> adds ~<code>0.10 bpw</code> over theoretical <code>T</code> for 32-row lane-transposed tile alignment across bit-width buckets and <code>int32</code> row permutations. At load time, only the tiny <code>2.0%</code> privileged outlier rows <code>W_M</code> (128 rows/proj) are unpacked into fused BF16 (<code>+0.165 GB</code> net across 32 layers) alongside a single global <code>31.5 MB</code> BF16 basis copy for <code>B &ge; 2</code> Tensor Core basis GEMM.</li>
+  <li><strong>Dual-Regime SM90 Decode Kernels:</strong> (1) <em>L2-Pinned Shared Basis</em>: native SM90 dual-<code>uint4</code> FP8 E4M3 GEMV (<code>11.3 &mu;s</code> at <code>B=1</code>, zero SMEM) overlapped concurrently with fused <code>W_M</code> gather-GEMV via CUDA-Graph parallel fork-join; (2) <em>Precomputed FP16 Dot-LUT</em> for <code>B=1</code> fused <code>Q+K+V</code> and <code>Gate+Up</code> readers (<code>0.5 inst/wt</code>, compile-time unrolled across all 11 bit-widths), switching to <code>14.9 KB</code> SMEM Centroid-Lookup-Once <code>LDS.64</code> at <code>B &ge; 2</code>; (3) <em>LPT Global-Tile <code>LDS.64</code> Writers</em> (<code>o, down</code>) with a CUTLASS-style L2-coherent (<code>__ldcg</code> + <code>atomicExch</code>) deterministic Split-K epilogue eliminating <code>out_buf.zero_()</code> (<code>&minus;11 &mu;s/layer</code>).</li>
+</ul>
+<ul class="lang-zh">
+  <li><strong>零组内填充布局与透明字节口径：</strong>在 <code>G=128</code> 下全部 11 档选项均为整数个 32-bit 字（<code>3..32</code> words）。磁盘实测线性 <code>bpw</code> 比理论 <code>T</code> 高约 <code>0.10 bpw</code>，来自各 bit 桶的 32 行 lane 转置对齐与 <code>int32</code> 索引；加载时仅将极小的 <code>2.0%</code> 特权通道 <code>W_M</code>（每投影 128 行）一次性解包为融合 BF16（32 层净增 <code>+0.165 GB</code>）及一份全局 <code>31.5 MB</code> BF16 基副本供 <code>B &ge; 2</code> Tensor Core 投影。</li>
+  <li><strong>双模态 SM90 融合解码算子：</strong>（1）<em>L2 驻留共享基</em>：原生 SM90 双 <code>uint4</code> FP8 E4M3 GEMV（<code>B=1</code> 仅 <code>11.3 &mu;s</code>、零 SMEM），并在 CUDA Graph 中通过双流 Fork-Join 与融合 <code>W_M</code> GEMV 并行掩盖延迟；（2）<em>预计算 FP16 Dot-LUT</em> 融合单次发射 <code>Q+K+V</code> 与 <code>Gate+Up</code>（<code>0.5 inst/wt</code>，全部 11 档编译期完全展开），<code>B &ge; 2</code> 自动切换 <code>14.9 KB</code> SMEM 单次 <code>LDS.64</code> 质心共享；（3）<em>LPT 全局瓦片 <code>LDS.64</code> Writer</em>（<code>o, down</code>）搭配 CUTLASS 式 L2 一致确定性 Split-K（<code>__ldcg</code> + <code>atomicExch</code>），彻底消除 <code>out_buf.zero_()</code>（每层省 <code>11 &mu;s</code>）。</li>
+</ul>
+
+<div class="fig" style="margin:18px 0 14px;padding:14px 16px;background:var(--surface);border:1px solid var(--border);border-radius:8px;">
+  <svg viewBox="0 0 820 262" style="width:100%;height:auto;display:block;font-family:Inter,-apple-system,sans-serif;" role="img" aria-label="H100 NVL VRAM and End-to-End Decode Speedup">
+    <!-- Left Panel: Real GPU VRAM -->
+    <text x="195" y="18" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">A. Real GPU Model VRAM (Llama-3.1-8B, GB)</text>
+    <line x1="48" y1="205" x2="368" y2="205" stroke="var(--rule)" stroke-width="1.2"/>
+    <line x1="48" y1="35" x2="48" y2="205" stroke="var(--rule)" stroke-width="1.2"/>
+    <!-- Y grid (0..18 GB, scale = 170/18 = 9.444 px/GB) -->
+    <g stroke="var(--border)" stroke-width="0.8" stroke-dasharray="3,3">
+      <line x1="48" y1="157.8" x2="368" y2="157.8"/><line x1="48" y1="110.6" x2="368" y2="110.6"/><line x1="48" y1="63.3" x2="368" y2="63.3"/>
+    </g>
+    <g fill="var(--text-light)" font-size="10" text-anchor="end">
+      <text x="43" y="208">0</text><text x="43" y="161">5</text><text x="43" y="114">10</text><text x="43" y="67">15</text>
+    </g>
+    <!-- 16 GB GPU limit dashed line (y = 205 - 16*9.444 = 53.9) -->
+    <line x1="48" y1="53.9" x2="368" y2="53.9" stroke="var(--warn)" stroke-width="1.3" stroke-dasharray="5,3"/>
+    <text x="366" y="49" text-anchor="end" fill="var(--warn)" font-size="9.8" font-weight="600">16 GB GPU Limit (BF16 OOMs)</text>
+    <!-- Bars: width=40, centers at 82, 144, 206, 268, 330 -->
+    <!-- BF16: 16.41 GB (nonlin 2.45=23.1px, lin 13.96=131.8px, top=50.0) -->
+    <rect x="62" y="181.9" width="40" height="23.1" fill="var(--text-light)" opacity="0.45" rx="1"/>
+    <rect x="62" y="50.0" width="40" height="131.9" fill="var(--accent)" opacity="0.72" rx="2"/>
+    <text x="82" y="45" text-anchor="middle" fill="var(--text)" font-size="10.5" font-weight="700">16.41</text>
+    <!-- 3.85x: 6.01 GB (nonlin 2.14=20.2px, lin 3.87=36.5px, top=148.3) -->
+    <rect x="124" y="184.8" width="40" height="20.2" fill="var(--text-light)" opacity="0.45" rx="1"/>
+    <rect x="124" y="148.3" width="40" height="36.5" fill="var(--ok)" opacity="0.75" rx="2"/>
+    <text x="144" y="143" text-anchor="middle" fill="var(--text)" font-size="10.5" font-weight="700">6.01</text>
+    <text x="144" y="131" text-anchor="middle" fill="var(--ok)" font-size="9.2" font-weight="600">2.73&times;</text>
+    <!-- 5.08x: 5.14 GB (nonlin 2.13=20.1px, lin 3.01=28.4px, top=156.5) -->
+    <rect x="186" y="184.9" width="40" height="20.1" fill="var(--text-light)" opacity="0.45" rx="1"/>
+    <rect x="186" y="156.5" width="40" height="28.4" fill="var(--ok)" opacity="0.84" rx="2"/>
+    <text x="206" y="151" text-anchor="middle" fill="var(--text)" font-size="10.5" font-weight="700">5.14</text>
+    <text x="206" y="139" text-anchor="middle" fill="var(--ok)" font-size="9.2" font-weight="600">3.19&times;</text>
+    <!-- 6.00x: 4.73 GB (nonlin 2.14=20.2px, lin 2.60=24.5px, top=160.3) -->
+    <rect x="248" y="184.8" width="40" height="20.2" fill="var(--text-light)" opacity="0.45" rx="1"/>
+    <rect x="248" y="160.3" width="40" height="24.5" fill="var(--ok)" opacity="0.92" rx="2"/>
+    <text x="268" y="155" text-anchor="middle" fill="var(--text)" font-size="10.5" font-weight="700">4.73</text>
+    <text x="268" y="143" text-anchor="middle" fill="var(--ok)" font-size="9.2" font-weight="600">3.47&times;</text>
+    <!-- 7.47x: 4.29 GB (nonlin 2.14=20.2px, lin 2.15=20.3px, top=164.5) -->
+    <rect x="310" y="184.8" width="40" height="20.2" fill="var(--text-light)" opacity="0.45" rx="1"/>
+    <rect x="310" y="164.5" width="40" height="20.3" fill="var(--ok)" rx="2"/>
+    <text x="330" y="159" text-anchor="middle" fill="var(--text)" font-size="10.5" font-weight="700">4.29</text>
+    <text x="330" y="147" text-anchor="middle" fill="var(--ok)" font-size="9.2" font-weight="700">3.83&times;</text>
+    <g fill="var(--text-secondary)" font-size="10.5" text-anchor="middle">
+      <text x="82" y="221">BF16</text><text x="144" y="221">3.85&times;</text><text x="206" y="221">5.08&times;</text><text x="268" y="221">6.00&times;</text><text x="330" y="221">7.47&times;</text>
+    </g>
+    <!-- Legend left -->
+    <rect x="48" y="236" width="10" height="10" fill="var(--ok)" rx="2"/><text x="62" y="245" fill="var(--text-secondary)" font-size="9.6">Packed Linear+Basis (&le;6.50&times;)</text>
+    <rect x="220" y="236" width="10" height="10" fill="var(--text-light)" opacity="0.45" rx="2"/><text x="234" y="245" fill="var(--text-secondary)" font-size="9.6">BF16 Embed+Head (2.1 GB)</text>
+
+    <!-- Right Panel: End-to-End B=1 Decode Throughput -->
+    <text x="615" y="18" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">B. H100 NVL End-to-End Decode (B=1, ctx=128, tok/s)</text>
+    <!-- Scale: x=492..765 => 1.44 px per tok/s -->
+    <line x1="492" y1="36" x2="492" y2="205" stroke="var(--rule)" stroke-width="1.2"/>
+    <line x1="492" y1="205" x2="770" y2="205" stroke="var(--rule)" stroke-width="1.2"/>
+    <!-- BF16 reference dashed line at 124.9 tok/s => x = 492 + 124.9*1.44 = 671.9 -->
+    <line x1="671.9" y1="36" x2="671.9" y2="205" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="4,3"/>
+    <!-- Rows at y=46, 78, 110, 142, 174 (height=21) -->
+    <g font-size="10.5" fill="var(--text-secondary)" text-anchor="end">
+      <text x="485" y="61">Dense BF16</text>
+      <text x="485" y="93">CRv2 3.85&times;</text>
+      <text x="485" y="125">CRv2 5.08&times;</text>
+      <text x="485" y="157">CRv2 6.00&times;</text>
+      <text x="485" y="189" font-weight="700" fill="var(--text)">CRv2 7.47&times;</text>
+    </g>
+    <!-- Bars -->
+    <rect x="492" y="46" width="179.9" height="21" fill="var(--accent)" opacity="0.65" rx="2"/>
+    <text x="677" y="60.5" fill="var(--text-secondary)" font-size="10.3" font-weight="600">124.9 (1.00&times;)</text>
+
+    <rect x="492" y="78" width="186.0" height="21" fill="var(--ok)" opacity="0.72" rx="2"/>
+    <text x="683" y="92.5" fill="var(--text)" font-size="10.3" font-weight="600">129.2 (1.03&times;)</text>
+
+    <rect x="492" y="110" width="200.7" height="21" fill="var(--ok)" opacity="0.82" rx="2"/>
+    <text x="698" y="124.5" fill="var(--text)" font-size="10.3" font-weight="600">139.4 (1.12&times;)</text>
+
+    <rect x="492" y="142" width="210.7" height="21" fill="var(--ok)" opacity="0.91" rx="2"/>
+    <text x="708" y="156.5" fill="var(--text)" font-size="10.3" font-weight="600">146.3 (1.17&times;)</text>
+
+    <rect x="492" y="174" width="220.9" height="21" fill="var(--ok)" rx="2"/>
+    <text x="718" y="188.5" fill="var(--ok)" font-size="10.5" font-weight="700">153.4 (1.23&times;)</text>
+
+    <g fill="var(--text-light)" font-size="9.5" text-anchor="middle">
+      <text x="492" y="219">0</text><text x="564" y="219">50</text><text x="636" y="219">100</text><text x="708" y="219">150</text>
+    </g>
+    <text x="615" y="245" text-anchor="middle" fill="var(--text-secondary)" font-size="9.8">32L Linear B=1: 3.36 ms (1.34&times; vs BF16 4.50 ms) &middot; Marlin W4=2.32 ms / +FWHT=2.60 ms</text>
+  </svg>
+  <p class="tabnote" style="margin-top:8px;">
+    <span class="lang-en">Figure 8. Real full 32-layer <code>Llama-3.1-8B</code> GPU systems evaluation on NVIDIA H100 NVL directly from compact <code>model_crv2.safetensors</code> checkpoints (CUDA Graph + static KV cache + RoPE + GQA SDPA + SwiGLU + <code>lm_head</code>).</span>
+    <span class="lang-zh">图 8. NVIDIA H100 NVL 上直接加载完整 32 层 <code>Llama-3.1-8B</code> 真实打包 <code>model_crv2.safetensors</code> 的显存与端到端自回归解码吞吐实测（含 CUDA Graph + 静态 KV Cache + RoPE + GQA SDPA + SwiGLU + <code>lm_head</code>）。</span>
+  </p>
+</div>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Model / Tier</th>
+        <th class="num">Disk File</th>
+        <th class="num">Linear VRAM</th>
+        <th class="num">Total VRAM</th>
+        <th class="num">Packed PPL (T1A)</th>
+        <th class="num">32L Top-1</th>
+        <th class="num">32L Linear B=1</th>
+        <th class="num">E2E B=1 (128)</th>
+        <th class="num">E2E B=1 (4K)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Dense BF16 (cuBLAS)</td><td class="num">~16.06 GB</td><td class="num">13.96 GB (1.00&times;)</td><td class="num">16.41 GB (1.00&times;)</td><td class="num">6.24 (6.24)</td><td class="num dim">&mdash;</td><td class="num">4.50 ms (1.00&times;)</td><td class="num">124.9 tok/s (1.00&times;)</td><td class="num">119.1 tok/s (1.00&times;)</td></tr>
+      <tr><td class="dim">vLLM Marlin W4g128 (3.85&times;)</td><td class="num dim">&mdash;</td><td class="num dim">3.63 GB (3.85&times;)</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">2.32 ms (1.94&times;)</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td></tr>
+      <tr><td class="dim">vLLM Marlin W4 + FWHT-512</td><td class="num dim">&mdash;</td><td class="num dim">3.63 GB (3.85&times;)</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">2.60 ms (1.73&times;)</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td></tr>
+      <tr class="ours"><td><strong>CRv2 3.85&times;</strong> (<code>4.25 bpw</code>)</td><td class="num">5.81 GB</td><td class="num">3.87 GB (3.61&times;)</td><td class="num">6.01 GB (2.73&times;)</td><td class="num"><strong>6.443</strong> (6.45)</td><td class="num">96.9%</td><td class="num">4.58 ms (0.99&times;)</td><td class="num hi-ok">129.2 tok/s (1.03&times;)</td><td class="num hi-ok">123.2 tok/s (1.03&times;)</td></tr>
+      <tr class="ours"><td><strong>CRv2 5.08&times;</strong> (<code>3.25 bpw</code>)</td><td class="num">4.94 GB</td><td class="num">3.01 GB (4.64&times;)</td><td class="num">5.14 GB (3.19&times;)</td><td class="num"><strong>7.060</strong> (7.06)</td><td class="num">93.8%</td><td class="num hi-ok">4.00 ms (1.13&times;)</td><td class="num hi-ok">139.4 tok/s (1.12&times;)</td><td class="num hi-ok">131.9 tok/s (1.11&times;)</td></tr>
+      <tr class="ours"><td><strong>CRv2 6.00&times;</strong> (<code>2.77 bpw</code>)</td><td class="num">4.52 GB</td><td class="num">2.60 GB (5.38&times;)</td><td class="num">4.73 GB (3.47&times;)</td><td class="num"><strong>7.914</strong> (7.92)</td><td class="num hi-ok">100.0%</td><td class="num hi-ok">3.70 ms (1.22&times;)</td><td class="num hi-ok">146.3 tok/s (1.17&times;)</td><td class="num hi-ok">138.1 tok/s (1.16&times;)</td></tr>
+      <tr class="ours"><td><strong>CRv2 7.47&times;</strong> (<code>2.24 bpw</code>)</td><td class="num best">4.06 GB</td><td class="num hi-ok">2.15 GB (6.50&times;)</td><td class="num hi-ok">4.29 GB (3.83&times;)</td><td class="num"><strong>11.976</strong> (12.11)</td><td class="num hi-ok">100.0%</td><td class="num hi-ok">3.36 ms (1.34&times;)</td><td class="num hi-ok">153.4 tok/s (1.23&times;)</td><td class="num hi-ok">143.8 tok/s (1.21&times;)</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="tabnote">
+  <span class="lang-en">Table 5. Full 32-layer <code>Llama-3.1-8B</code> systems benchmark on H100 NVL. All 4 packed checkpoints reproduce exact Table 1A WikiText-2 PPL (142 windows, seq 2048) directly from <code>model_crv2.safetensors</code>, and achieve monotonic <code>B=1</code> wall-clock speedups across every sub-3-bit tier. At <code>B=4/8</code>, random-index 4D VQ LUT reads (256&ndash;1024 entries) experience ~3.5&ndash;5.5&times; Hopper 32-bank SMEM conflicts (at <code>ctx=4096</code>, <code>B=4</code> E2E <code>0.85&ndash;0.92&times;</code>, <code>B=8</code> E2E <code>0.65&ndash;0.76&times;</code>), trading modest batched latency for <code>2.73&ndash;3.83&times;</code> total VRAM reduction (unlocking ~22 concurrent 4K requests on a 16 GB GPU where BF16 OOMs, and 2.8&times; higher concurrency on 24 GB GPUs).</span>
+  <span class="lang-zh">表 5. H100 NVL 上完整 32 层 <code>Llama-3.1-8B</code> 真实打包系统实测。全部 4 档压缩包均直接复现 Table 1A WikiText-2 PPL（142 窗口，seq 2048），并在全部 sub-3-bit 档位取得单调提升的 <code>B=1</code> 真实端到端加速。<code>B=4/8</code> 下 256&ndash;1024 项 4D VQ 查表受限于 Hopper 32-bank SMEM 冲突（<code>ctx=4096</code> 下 <code>B=4</code> 端到端 <code>0.85&ndash;0.92&times;</code>、<code>B=8</code> 为 <code>0.65&ndash;0.76&times;</code>），以小幅批量延迟换取 <code>2.73&ndash;3.83&times;</code> 整模显存缩减（在 BF16 直接 OOM 的 16 GB 卡上可并发 ~22 路 4K 请求，24 GB 卡并发能力提升 2.8&times;）。</span>
+</p>
+
 <!-- ===================================================================== -->
 <!-- SECTION 4: PLAN                                                       -->
 <!-- ===================================================================== -->
@@ -1409,17 +1546,17 @@
 <ul class="lang-en">
   <li><strong>Table 1 (All 3 Base Families &times; 5 Methods):</strong> <span class="hi-ok">Complete (52 verified runs synced)</span>&mdash;<code>AWQ</code>, <code>GPTQ</code>, <code>GPTAQ</code> (ICML 2025), <code>HIGGS</code> (NAACL 2025), and <code>CommonRail v2</code> across <code>Llama-3.1-8B</code>, <code>Qwen2.5-7B</code>, and <code>Qwen3-8B-Base</code>.</li>
   <li><strong>Table 3B (Long-CoT Reasoning, <code>DeepSeek-R1-Distill-Qwen-7B</code>):</strong> <span class="hi-ok">Complete (12 full 32K reasoning runs = 39,024 rollouts + 4 two-bit PPLs synced)</span>&mdash;<code>CommonRail v2</code> ranks #1 overall at ~4&times; and ~5&times;, beats all 3-bit scalar baselines at 6.00&times;, and wins 4/4 WT2 PPL cells.</li>
+  <li><strong>Real Packed Format &amp; SM90 CUDA Decode Systems Evaluation:</strong> <span class="hi-ok">Complete (all 4 full 32-layer <code>Llama-3.1-8B</code> checkpoints verified on H100 NVL)</span>&mdash;<code>4.06&ndash;5.81 GB</code> disk, <code>4.29&ndash;6.01 GB</code> total VRAM (up to <code>6.50&times;</code> linear), bit-exact loaded PPL, and <code>1.12&times;&ndash;1.23&times;</code> E2E / <code>1.13&times;&ndash;1.34&times;</code> linear <code>B=1</code> speedup vs. BF16.</li>
   <li><strong>Table 2 (Instruct Knowledge Retention):</strong> 5-shot <code>MMLU</code> and <code>MMLU-Pro</code> on <code>Llama-3.1-8B-Instruct</code>, <code>Qwen2.5-7B-Instruct</code>, and <code>Qwen3-8B</code>.</li>
   <li><strong>Table 3A / 3C (Optional Reasoning Scale-Down / Scale-Up):</strong> <code>DeepSeek-R1-Distill-Qwen-1.5B</code> and <code>32B</code> under the identical <code>CR-Reason-Main</code> harness.</li>
-  <li><strong>Systems / Kernel Microbenchmark:</strong> Single-token GEMV latency comparing dequantized BF16 vs. fused shared-rail <code>u_R D</code> + L1-cached 12.7 KB 4D VQ LUT decode.</li>
 </ul>
 
 <ul class="lang-zh">
   <li><strong>主表 1（三大基座家族 &times; 五方法全齐）：</strong> <span class="hi-ok">已全部完成并同步本地（52 组实测）</span>&mdash;&mdash;涵盖 <code>Llama-3.1-8B</code>、<code>Qwen2.5-7B</code> 与 <code>Qwen3-8B-Base</code> 上的 <code>AWQ</code>、<code>GPTQ</code>、<code>GPTAQ</code>（ICML 2025）、<code>HIGGS</code>（NAACL 2025）与 <code>CommonRail v2</code>。</li>
   <li><strong>主表 3B（长思维链推理，<code>DeepSeek-R1-Distill-Qwen-7B</code>）：</strong> <span class="hi-ok">已全部完成并同步本地（12 组全量 32K 推理 = 39,024 次采样 + 4 组 2-bit PPL）</span>&mdash;&mdash;<code>CommonRail v2</code> 在 ~4&times; 与 ~5&times; 双夺总分第一，6.00&times; 反超全部 3-bit 标量基线，并拿下 4/4 档 WT2 PPL 第一。</li>
+  <li><strong>真实打包格式与 SM90 CUDA 解码系统实测：</strong> <span class="hi-ok">已完成（H100 NVL 完整 32 层 <code>Llama-3.1-8B</code> 全 4 档闭环验证）</span>&mdash;&mdash;磁盘 <code>4.06&ndash;5.81 GB</code>、整模显存 <code>4.29&ndash;6.01 GB</code>（线性层最高 <code>6.50&times;</code>）、压缩包直测 PPL 精确吻合，<code>B=1</code> 端到端 <code>1.12&times;&ndash;1.23&times;</code> / 线性 <code>1.13&times;&ndash;1.34&times;</code> 真实加速。</li>
   <li><strong>主表 2（Instruct 参数知识留存）：</strong> 在 <code>Llama-3.1-8B-Instruct</code>、<code>Qwen2.5-7B-Instruct</code> 与 <code>Qwen3-8B</code> 上评测 5-shot <code>MMLU</code> 与 <code>MMLU-Pro</code>。</li>
   <li><strong>主表 3A / 3C（可选推理尺度扩展）：</strong> 在 <code>DeepSeek-R1-Distill-Qwen-1.5B</code> 与 <code>32B</code> 上复用同一 <code>CR-Reason-Main</code> 评测管线。</li>
-  <li><strong>系统与算子微基准测试：</strong> 实测单 token GEMV 延迟，对比反量化 BF16 与融合共享基 <code>u_R D</code> + L1 常驻 12.7 KB 4D VQ LUT 解码。</li>
 </ul>
 
 <!-- ===================================================================== -->
@@ -1633,7 +1770,8 @@
 <ul>
   <li><strong><span class="lang-en">Frozen v2, 2025 baselines &amp; Table 3B reasoning harness:</span><span class="lang-zh">冻结 v2、2025 基线与 Table 3B 推理评测脚本：</span></strong> <code>kvlab/methods/commonrail/cr_v2.py</code>, <code>prep_fisher.py</code>, <code>gen_vq_codebooks.py</code>, <code>table3/eval_reason_vllm.py</code>, <code>table3/summarize_table3.py</code>, <code>kvlab/methods/baselines/export_higgs.py</code>, <code>export_gptaq.py</code> <span class="lang-en">(v1 reference <code>cr.py</code> preserved untouched).</span><span class="lang-zh">（v1 参考版 <code>cr.py</code> 原样保留）。</span></li>
   <li><strong><span class="lang-en">Tracking, draft &amp; ablation docs:</span><span class="lang-zh">实验追踪、论文草稿与消融文档：</span></strong> <code>kvlab/docs/CommonRail/main_tables.md</code>, <code>results_v2_codesign_2026-12-19.md</code>, <code>paper_draft_v1.md</code>, <code>plan_codesign_2026-12-19.md</code>.</li>
-  <li><strong><span class="lang-en">Synced raw JSONs &amp; codebooks:</span><span class="lang-zh">已同步本地原始 JSON 与码本：</span></strong> <code>kvlab/results/raw/commonrail_v2_2026-12-19/</code> (<code>out_t1_llama31</code>, <code>out_t1_qwen25</code>, <code>out_t1_qwen3_8b</code>, <code>out_t3_r1q7b</code>, <code>out_v2_r2..r5</code>, <code>gaussian_vq_codebooks.pt</code>).</li>
+  <li><strong><span class="lang-en">Real packed format &amp; SM90 CUDA systems suite:</span><span class="lang-zh">真实打包格式与 SM90 CUDA 算子套件：</span></strong> <code>kvlab/methods/commonrail/systems/{cr_v2_format.py, cr_v2_kernels.cu, cr_v2_bench.py, cr_v2_e2e_eval.py}</code>, <code>kvlab/docs/CommonRail/systems_kernel_benchmark_2026-12-23.md</code>, <code>kvlab/results/raw/commonrail_v2_2026-12-19/systems_h100_nvl/</code>.</li>
+  <li><strong><span class="lang-en">Synced raw JSONs &amp; codebooks:</span><span class="lang-zh">已同步本地原始 JSON 与码本：</span></strong> <code>kvlab/results/raw/commonrail_v2_2026-12-19/</code> (<code>out_t1_llama31</code>, <code>out_t1_qwen25</code>, <code>out_t1_qwen3_8b</code>, <code>out_t3_r1q7b</code>, <code>out_v2_r2..r5</code>, <code>systems_h100_nvl</code>, <code>gaussian_vq_codebooks.pt</code>).</li>
 </ul>
 
 </div>

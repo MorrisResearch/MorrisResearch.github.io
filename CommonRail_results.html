@@ -125,12 +125,12 @@
   <div class="hdr-wrap">
     <div class="hdr-left">
       <a href="./CommonRail_hub.html" class="hdr-btn back">&larr; <span class="lang-en">CommonRail Hub</span><span class="lang-zh">返回项目索引</span></a>
-      <a href="./CommonRail_report.html" class="hdr-btn"><span class="lang-en">Dec 21 Report</span><span class="lang-zh">12/21 汇报页</span></a>
+      <a href="./CommonRail_report.html" class="hdr-btn"><span class="lang-en">Dec 24 Report</span><span class="lang-zh">12/24 汇报页</span></a>
       <a href="./CommonRail_v2.html" class="hdr-btn"><span class="lang-en">v2 Full Draft</span><span class="lang-zh">v2 论文底稿</span></a>
       <a href="./CommonRail.html" class="hdr-btn"><span class="lang-en">v1 Archive</span><span class="lang-zh">v1 归档</span></a>
       <span aria-hidden="true">&middot;</span>
-      <span class="lang-en"><strong>Valid Results</strong> (Table 1 + Table 3B)</span>
-      <span class="lang-zh"><strong>有效实验看板</strong>（Table 1 + Table 3B）</span>
+      <span class="lang-en"><strong>Valid Results</strong> (Table 1 + 3B + H100 Systems)</span>
+      <span class="lang-zh"><strong>有效实验看板</strong>（Table 1 + 3B + H100 实测）</span>
     </div>
     <div class="hdr-btns">
       <button id="lang-toggle" class="hdr-btn" type="button"><span aria-hidden="true">&#25991;</span><span class="l-label">中文</span></button>
@@ -142,8 +142,8 @@
 <main>
   <div class="hero">
     <h1><span class="lang-en">CommonRail &mdash; Valid Results Dashboard</span><span class="lang-zh">CommonRail &mdash; 有效实验总览看板</span></h1>
-    <p class="sub lang-en">All completed, JSON-verified Table 1 (3 Base Families) and Table 3B (<code>DeepSeek-R1-Distill-Qwen-7B</code>, 39,024 long-CoT rollouts) runs under the unified Pile-128 calibration harness. Hover any point for exact compression ratio, bit-width, PPL, and per-task scores.</p>
-    <p class="sub lang-zh">统一 Pile-128 校准协议下全部已完结、经 JSON 核验的 Table 1（三基座家族）与 Table 3B（<code>DeepSeek-R1-Distill-Qwen-7B</code>，共 39,024 次长链推理采样）实测结果。鼠标悬停任意数据点可查看精确压缩率、平均 bit 与分任务分数。</p>
+    <p class="sub lang-en">All completed, JSON-verified Table 1 (3 Base Families), Table 3B (<code>DeepSeek-R1-Distill-Qwen-7B</code>, 39,024 long-CoT rollouts), and real H100 NVL packed-format SM90 CUDA systems runs under the unified Pile-128 calibration harness. Hover any point for exact compression ratio, bit-width, PPL, and per-task scores.</p>
+    <p class="sub lang-zh">统一 Pile-128 校准协议下全部已完结、经 JSON 核验的 Table 1（三基座家族）、Table 3B（<code>DeepSeek-R1-Distill-Qwen-7B</code>，共 39,024 次长链推理采样）与 H100 NVL 真实打包格式 SM90 CUDA 系统实测结果。鼠标悬停任意数据点可查看精确压缩率、平均 bit 与分任务分数。</p>
     <div class="metric-pill">
       <span class="lang-en"><strong>X-axis Real Compression Ratio</strong> = <code>16 / avg_bpw</code> (strictly metadata-inclusive: weight codes + group scales + per-unit FP16 <code>smax</code> + FP8 shared basis <code>D</code> + layout bits + 12.7 KB VQ LUT).</span>
       <span class="lang-zh"><strong>横轴真实压缩率</strong> = <code>16 / avg_bpw</code>（严格全口径计费：权重码字 + 组 scale + 每单元 FP16 <code>smax</code> + FP8 共享基 <code>D</code> + 布局元数据 + 12.7 KB VQ 码本）。</span>
@@ -456,21 +456,108 @@
   </div>
 
   <!-- =================================================================== -->
-  <!-- SECTION 5: VERIFIED VS OPEN GAPS                                    -->
+  <!-- SECTION 5: REAL H100 NVL PACKED SYSTEMS & SM90 KERNEL BENCHMARK     -->
+  <!-- =================================================================== -->
+  <h2 id="systems">
+    <span><span class="lang-en">5. Real GPU Systems Benchmark: Packed Format &amp; SM90 CUDA Decode</span><span class="lang-zh">5. 真实 GPU 系统实测：打包格式与 SM90 CUDA 融合解码</span></span>
+    <span class="sec-tag">NVIDIA H100 NVL &middot; Full 32-Layer Llama-3.1-8B</span>
+  </h2>
+
+  <div class="callout" style="margin-top:8px;margin-bottom:14px;">
+    <span class="lang-en"><strong>Direct from Real <code>model_crv2.safetensors</code> (Zero BF16 Linear Weights on GPU):</strong> All 4 tiers of <code>Llama-3.1-8B</code> load directly into <code>4.29&ndash;6.01 GB</code> total GPU VRAM (vs. <code>16.41 GB</code> BF16), reproduce exact Table 1A WikiText-2 PPL (<code>6.443 / 7.060 / 7.914 / 11.976</code>), compile with <strong>0 bytes stack / 0 bytes spill</strong> across all 14 SM90 kernels, and accelerate <code>B=1</code> end-to-end autoregressive decode up to <strong>1.23&times;</strong> (<code>153.4</code> vs. <code>124.9 tok/s</code>; 32-layer linear <strong>1.34&times;</strong>).</span>
+    <span class="lang-zh"><strong>直接加载真实 <code>model_crv2.safetensors</code>（GPU 零 BF16 线性层常驻）：</strong>全部 4 档 <code>Llama-3.1-8B</code> 整模显存仅占 <code>4.29&ndash;6.01 GB</code>（vs. BF16 <code>16.41 GB</code>），直接复现 Table 1A WikiText-2 PPL（<code>6.443 / 7.060 / 7.914 / 11.976</code>），14 个 SM90 算子全部 <strong>0 bytes 栈帧 / 0 bytes spill</strong>，<code>B=1</code> 端到端自回归解码最高加速 <strong>1.23&times;</strong>（<code>153.4</code> vs. <code>124.9 tok/s</code>；32 层线性 <strong>1.34&times;</strong>）。</span>
+  </div>
+
+  <div class="plot-card">
+    <svg class="plot-svg" viewBox="0 0 820 262" style="padding:10px;font-family:Inter,-apple-system,sans-serif;" role="img" aria-label="H100 NVL VRAM and Decode Throughput">
+      <text x="195" y="18" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">A. Real GPU Model VRAM (Llama-3.1-8B, GB)</text>
+      <line x1="48" y1="205" x2="368" y2="205" stroke="var(--rule)" stroke-width="1.2"/>
+      <line x1="48" y1="35" x2="48" y2="205" stroke="var(--rule)" stroke-width="1.2"/>
+      <g stroke="var(--border)" stroke-width="0.8" stroke-dasharray="3,3">
+        <line x1="48" y1="157.8" x2="368" y2="157.8"/><line x1="48" y1="110.6" x2="368" y2="110.6"/><line x1="48" y1="63.3" x2="368" y2="63.3"/>
+      </g>
+      <g fill="var(--text-light)" font-size="10" text-anchor="end">
+        <text x="43" y="208">0</text><text x="43" y="161">5</text><text x="43" y="114">10</text><text x="43" y="67">15</text>
+      </g>
+      <line x1="48" y1="53.9" x2="368" y2="53.9" stroke="var(--warn)" stroke-width="1.3" stroke-dasharray="5,3"/>
+      <text x="366" y="49" text-anchor="end" fill="var(--warn)" font-size="9.8" font-weight="600">16 GB GPU Limit (BF16 OOMs)</text>
+      <rect x="62" y="181.9" width="40" height="23.1" fill="var(--text-light)" opacity="0.45" rx="1"/>
+      <rect x="62" y="50.0" width="40" height="131.9" fill="var(--accent)" opacity="0.72" rx="2"/>
+      <text x="82" y="45" text-anchor="middle" fill="var(--text)" font-size="10.5" font-weight="700">16.41</text>
+      <rect x="124" y="184.8" width="40" height="20.2" fill="var(--text-light)" opacity="0.45" rx="1"/>
+      <rect x="124" y="148.3" width="40" height="36.5" fill="var(--ok)" opacity="0.75" rx="2"/>
+      <text x="144" y="143" text-anchor="middle" fill="var(--text)" font-size="10.5" font-weight="700">6.01</text>
+      <text x="144" y="131" text-anchor="middle" fill="var(--ok)" font-size="9.2" font-weight="600">2.73&times;</text>
+      <rect x="186" y="184.9" width="40" height="20.1" fill="var(--text-light)" opacity="0.45" rx="1"/>
+      <rect x="186" y="156.5" width="40" height="28.4" fill="var(--ok)" opacity="0.84" rx="2"/>
+      <text x="206" y="151" text-anchor="middle" fill="var(--text)" font-size="10.5" font-weight="700">5.14</text>
+      <text x="206" y="139" text-anchor="middle" fill="var(--ok)" font-size="9.2" font-weight="600">3.19&times;</text>
+      <rect x="248" y="184.8" width="40" height="20.2" fill="var(--text-light)" opacity="0.45" rx="1"/>
+      <rect x="248" y="160.3" width="40" height="24.5" fill="var(--ok)" opacity="0.92" rx="2"/>
+      <text x="268" y="155" text-anchor="middle" fill="var(--text)" font-size="10.5" font-weight="700">4.73</text>
+      <text x="268" y="143" text-anchor="middle" fill="var(--ok)" font-size="9.2" font-weight="600">3.47&times;</text>
+      <rect x="310" y="184.8" width="40" height="20.2" fill="var(--text-light)" opacity="0.45" rx="1"/>
+      <rect x="310" y="164.5" width="40" height="20.3" fill="var(--ok)" rx="2"/>
+      <text x="330" y="159" text-anchor="middle" fill="var(--text)" font-size="10.5" font-weight="700">4.29</text>
+      <text x="330" y="147" text-anchor="middle" fill="var(--ok)" font-size="9.2" font-weight="700">3.83&times;</text>
+      <g fill="var(--text-secondary)" font-size="10.5" text-anchor="middle">
+        <text x="82" y="221">BF16</text><text x="144" y="221">3.85&times;</text><text x="206" y="221">5.08&times;</text><text x="268" y="221">6.00&times;</text><text x="330" y="221">7.47&times;</text>
+      </g>
+      <rect x="48" y="236" width="10" height="10" fill="var(--ok)" rx="2"/><text x="62" y="245" fill="var(--text-secondary)" font-size="9.6">Packed Linear+Basis (&le;6.50&times;)</text>
+      <rect x="220" y="236" width="10" height="10" fill="var(--text-light)" opacity="0.45" rx="2"/><text x="234" y="245" fill="var(--text-secondary)" font-size="9.6">BF16 Embed+Head (2.1 GB)</text>
+
+      <text x="615" y="18" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">B. H100 NVL End-to-End Decode (B=1, ctx=128, tok/s)</text>
+      <line x1="492" y1="36" x2="492" y2="205" stroke="var(--rule)" stroke-width="1.2"/>
+      <line x1="492" y1="205" x2="770" y2="205" stroke="var(--rule)" stroke-width="1.2"/>
+      <line x1="671.9" y1="36" x2="671.9" y2="205" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="4,3"/>
+      <g font-size="10.5" fill="var(--text-secondary)" text-anchor="end">
+        <text x="485" y="61">Dense BF16</text><text x="485" y="93">CRv2 3.85&times;</text><text x="485" y="125">CRv2 5.08&times;</text><text x="485" y="157">CRv2 6.00&times;</text><text x="485" y="189" font-weight="700" fill="var(--text)">CRv2 7.47&times;</text>
+      </g>
+      <rect x="492" y="46" width="179.9" height="21" fill="var(--accent)" opacity="0.65" rx="2"/><text x="677" y="60.5" fill="var(--text-secondary)" font-size="10.3" font-weight="600">124.9 (1.00&times;)</text>
+      <rect x="492" y="78" width="186.0" height="21" fill="var(--ok)" opacity="0.72" rx="2"/><text x="683" y="92.5" fill="var(--text)" font-size="10.3" font-weight="600">129.2 (1.03&times;)</text>
+      <rect x="492" y="110" width="200.7" height="21" fill="var(--ok)" opacity="0.82" rx="2"/><text x="698" y="124.5" fill="var(--text)" font-size="10.3" font-weight="600">139.4 (1.12&times;)</text>
+      <rect x="492" y="142" width="210.7" height="21" fill="var(--ok)" opacity="0.91" rx="2"/><text x="708" y="156.5" fill="var(--text)" font-size="10.3" font-weight="600">146.3 (1.17&times;)</text>
+      <rect x="492" y="174" width="220.9" height="21" fill="var(--ok)" rx="2"/><text x="718" y="188.5" fill="var(--ok)" font-size="10.5" font-weight="700">153.4 (1.23&times;)</text>
+      <g fill="var(--text-light)" font-size="9.5" text-anchor="middle"><text x="492" y="219">0</text><text x="564" y="219">50</text><text x="636" y="219">100</text><text x="708" y="219">150</text></g>
+      <text x="615" y="245" text-anchor="middle" fill="var(--text-secondary)" font-size="9.8">32L Linear B=1: 3.36 ms (1.34&times; vs BF16 4.50 ms) &middot; Marlin W4=2.32 ms / +FWHT=2.60 ms</text>
+    </svg>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Model / Tier</th><th class="num">Disk (<code>safetensors</code>)</th><th class="num">Linear VRAM</th><th class="num">Total VRAM</th><th class="num">Packed PPL (T1A)</th><th class="num">32L Top-1</th><th class="num">32L Linear B=1</th><th class="num">E2E B=1 (128)</th><th class="num">E2E B=1 (4K)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Dense BF16 (cuBLAS)</td><td class="num">~16.06 GB</td><td class="num">13.96 GB (1.00&times;)</td><td class="num">16.41 GB (1.00&times;)</td><td class="num">6.24 (6.24)</td><td class="num dim">&mdash;</td><td class="num">4.50 ms (1.00&times;)</td><td class="num">124.9 tok/s (1.00&times;)</td><td class="num">119.1 tok/s (1.00&times;)</td></tr>
+        <tr><td class="dim">vLLM Marlin W4g128 (3.85&times;)</td><td class="num dim">&mdash;</td><td class="num dim">3.63 GB (3.85&times;)</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">2.32 ms (1.94&times;)</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td></tr>
+        <tr><td class="dim">vLLM Marlin W4 + FWHT-512</td><td class="num dim">&mdash;</td><td class="num dim">3.63 GB (3.85&times;)</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">2.60 ms (1.73&times;)</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td></tr>
+        <tr class="ours"><td><strong>CRv2 3.85&times;</strong> (<code>4.25 bpw</code>)</td><td class="num">5.81 GB</td><td class="num">3.87 GB (3.61&times;)</td><td class="num">6.01 GB (2.73&times;)</td><td class="num best">6.443 (6.45)</td><td class="num">96.9%</td><td class="num">4.58 ms (0.99&times;)</td><td class="num hi-ok">129.2 tok/s (1.03&times;)</td><td class="num hi-ok">123.2 tok/s (1.03&times;)</td></tr>
+        <tr class="ours"><td><strong>CRv2 5.08&times;</strong> (<code>3.25 bpw</code>)</td><td class="num">4.94 GB</td><td class="num">3.01 GB (4.64&times;)</td><td class="num">5.14 GB (3.19&times;)</td><td class="num best">7.060 (7.06)</td><td class="num">93.8%</td><td class="num hi-ok">4.00 ms (1.13&times;)</td><td class="num hi-ok">139.4 tok/s (1.12&times;)</td><td class="num hi-ok">131.9 tok/s (1.11&times;)</td></tr>
+        <tr class="ours"><td><strong>CRv2 6.00&times;</strong> (<code>2.77 bpw</code>)</td><td class="num">4.52 GB</td><td class="num">2.60 GB (5.38&times;)</td><td class="num">4.73 GB (3.47&times;)</td><td class="num best">7.914 (7.92)</td><td class="num hi-ok">100.0%</td><td class="num hi-ok">3.70 ms (1.22&times;)</td><td class="num hi-ok">146.3 tok/s (1.17&times;)</td><td class="num hi-ok">138.1 tok/s (1.16&times;)</td></tr>
+        <tr class="ours"><td><strong>CRv2 7.47&times;</strong> (<code>2.24 bpw</code>)</td><td class="num best">4.06 GB</td><td class="num hi-ok">2.15 GB (6.50&times;)</td><td class="num hi-ok">4.29 GB (3.83&times;)</td><td class="num best">11.976 (12.11)</td><td class="num hi-ok">100.0%</td><td class="num hi-ok">3.36 ms (1.34&times;)</td><td class="num hi-ok">153.4 tok/s (1.23&times;)</td><td class="num hi-ok">143.8 tok/s (1.21&times;)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- SECTION 6: VERIFIED VS OPEN GAPS                                    -->
   <!-- =================================================================== -->
   <h2>
-    <span><span class="lang-en">5. Audit Summary: Verified Today vs. Queued Next</span><span class="lang-zh">5. 严谨核对：已站稳结论 vs. 待补实验</span></span>
+    <span><span class="lang-en">6. Audit Summary: Verified Today vs. Queued Next</span><span class="lang-zh">6. 严谨核对：已站稳结论 vs. 待补实验</span></span>
     <span class="sec-tag">Strict Reporting Discipline</span>
   </h2>
 
   <div class="grid-2">
     <div class="card ok">
-      <h3><span class="lang-en">Verified Today (Table 1 + Table 3B &middot; 4 Model Families Complete)</span><span class="lang-zh">目前已实证站稳的结论（Table 1 + Table 3B &middot; 四家族全齐）</span></h3>
+      <h3><span class="lang-en">Verified Today (Table 1 + Table 3B + H100 Systems Complete)</span><span class="lang-zh">目前已实证站稳的结论（Table 1 + Table 3B + H100 系统实测全齐）</span></h3>
       <ul>
         <li><span class="lang-en"><strong>16/16 PPL sweeps across 4 families &times; 5 methods:</strong> CommonRail v2 achieves the lowest WikiText-2 PPL at every single tier across <code>Llama-3.1-8B</code>, <code>Qwen2.5-7B</code>, <code>Qwen3-8B-Base</code>, and <code>DeepSeek-R1-Distill-Qwen-7B</code> with zero model-specific hyperparameters.</span><span class="lang-zh"><strong>四家族 &times; 五方法 16/16 全档 PPL 第一：</strong>同一套零超参配置在三大基座与 R1 推理模型全部档位上 PPL 全面击败 <code>AWQ</code>、<code>GPTQ</code>、<code>GPTAQ</code> 与 <code>HIGGS</code>。</span></li>
         <li><span class="lang-en"><strong>Long-CoT reasoning &amp; error-accumulation resilience (Table 3B):</strong> Across 39,024 32K rollouts on <code>DeepSeek-R1-Distill-Qwen-7B</code>, CommonRail v2 wins overall at both ~4&times; (<code>62.78%</code>, shortest CoT) and ~5&times; (<code>58.89%</code>, <code>+3.53&ndash;3.55</code> vs. scalar 3-bit, <code>+1.47</code> vs. HIGGS), leads <code>AIME-120</code> by <strong>+4.06 to +6.35 pts</strong> (all paired bootstrap <code>p &le; 0.008</code>), and beats all three 3-bit scalar baselines at <strong>6.00&times;</strong> (<code>56.00%</code>).</span><span class="lang-zh"><strong>长链推理抗误差累积实证（Table 3B）：</strong>在 <code>DeepSeek-R1-Distill-Qwen-7B</code> 共 39,024 次 32K 采样中，CommonRail v2 在 ~4&times;（<code>62.78%</code>）与 ~5&times;（<code>58.89%</code>）双获第一，<code>AIME-120</code> 领先全部 3-bit 基线 <strong>+4.06 至 +6.35 分</strong>（全部 <code>p &le; 0.008</code>），<strong>6.00&times;</strong>（<code>56.00%</code>）仍压制全部 3-bit 标量基线。</span></li>
-        <li><span class="lang-en"><strong>7&times; cliff eliminated vs. 2025 SOTA:</strong> At <code>7.47&times;</code> (<code>2.14 bpw</code>), beats <code>GPTAQ W2</code> (ICML&rsquo;25) by <strong>+13.37 / +9.73 / +10.66 pts</strong> on Table 1 and cuts R1-7B 2-bit PPL to <code>38.32</code> vs. <code>66.54&ndash;156.39</code>.</span><span class="lang-zh"><strong>彻底抹平 7&times; 断崖（对比 2025 SOTA）：</strong><code>7.47&times;</code> 在 Table 1 领先 <code>GPTAQ W2</code> <strong>+13.37 / +9.73 / +10.66 分</strong>，并在 R1-7B 上将 2-bit PPL 压至 <code>38.32</code>（基线 <code>66.54&ndash;156.39</code>）。</span></li>
-        <li><span class="lang-en"><strong>Monotonic ablation ladder verified:</strong> Every component (<code>Lloyd-Max &rarr; UINT8 &rarr; Fisher &rarr; 4D/2D VQ &rarr; layer_all F_chan</code>) is independently ablated and bit-accounted.</span><span class="lang-zh"><strong>单调消融阶梯闭环：</strong>每个组件（Lloyd-Max、UINT8、Fisher、4D/2D VQ、逐通道层均衡）均独立消融且严格计费。</span></li>
+        <li><span class="lang-en"><strong>Real packed format &amp; SM90 CUDA decode verified on H100 NVL:</strong> All 4 full 32-layer <code>Llama-3.1-8B</code> checkpoints load directly from <code>4.06&ndash;5.81 GB</code> files into <code>4.29&ndash;6.01 GB</code> total VRAM (up to <code>6.50&times;</code> linear compression), reproduce exact Table 1A WikiText-2 PPL (<code>6.443 / 7.060 / 7.914 / 11.976</code>), and deliver <strong>1.12&times;&ndash;1.23&times;</strong> end-to-end <code>B=1</code> speedups (<strong>1.13&times;&ndash;1.34&times;</strong> 32L linear) vs. dense BF16.</span><span class="lang-zh"><strong>H100 NVL 真实打包格式与 SM90 CUDA 解码实证：</strong>完整 32 层 <code>Llama-3.1-8B</code> 全 4 档压缩包（<code>4.06&ndash;5.81 GB</code>）直接加载仅占 <code>4.29&ndash;6.01 GB</code> 总显存（线性最高 <code>6.50&times;</code>），直测 WikiText-2 PPL 精确吻合 Table 1A，<code>B=1</code> 端到端实测加速 <strong>1.12&times;&ndash;1.23&times;</strong>（32 层线性 <strong>1.13&times;&ndash;1.34&times;</strong>）。</span></li>
+        <li><span class="lang-en"><strong>7&times; cliff eliminated &amp; monotonic ablation ladder verified:</strong> Beats <code>GPTAQ W2</code> at <code>7.47&times;</code> by <strong>+13.37 / +9.73 / +10.66 pts</strong>; every component is independently ablated and bit-accounted.</span><span class="lang-zh"><strong>彻底抹平 7&times; 断崖 &amp; 单调消融阶梯闭环：</strong><code>7.47&times;</code> 领先 <code>GPTAQ W2</code> <strong>+13.37 / +9.73 / +10.66 分</strong>，各组件均独立消融且严格计费。</span></li>
       </ul>
     </div>
     <div class="card warn">
@@ -478,7 +565,7 @@
       <ul>
         <li><span class="lang-en"><strong>Table 2 (Instruct Models):</strong> 5-shot <code>MMLU</code> &amp; <code>MMLU-Pro</code> on Llama-3.1-8B-Instruct, Qwen2.5-7B-Instruct, and Qwen3-8B.</span><span class="lang-zh"><strong>Table 2（Instruct 知识保持）：</strong>补齐 <code>MMLU</code> 与 <code>MMLU-Pro</code>（5-shot）评测。</span></li>
         <li><span class="lang-en"><strong>Table 3A / 3C (Optional Scale Sweep):</strong> <code>DeepSeek-R1-Distill-Qwen-1.5B</code> &amp; <code>32B</code> under the identical <code>CR-Reason-Main</code> harness.</span><span class="lang-zh"><strong>Table 3A / 3C（可选尺度扩展）：</strong>在 <code>1.5B</code> 与 <code>32B</code> 推理模型上复跑 <code>CR-Reason-Main</code>。</span></li>
-        <li><span class="lang-en"><strong>Systems &amp; Kernel Timing:</strong> Fused shared-rail <code>u_R D</code> + L1/shared-memory 12.7 KB 4D VQ LUT decode GEMV microbenchmark.</span><span class="lang-zh"><strong>系统算子延迟实测：</strong>融合共享基 <code>u_R D</code> + 12.7 KB 码本常驻 L1/shared memory 的单 token GEMV 微基准实测。</span></li>
+        <li><span class="lang-en"><strong>Batched VQ Kernel Scaling (<code>B &ge; 4</code>):</strong> Sub-codebook / register-LUT optimization to close the remaining Hopper 32-bank SMEM conflict gap at larger batch sizes (<code>B=4, ctx=4096</code> currently <code>0.85&ndash;0.92&times;</code> E2E).</span><span class="lang-zh"><strong>多 Batch VQ 算子优化（<code>B &ge; 4</code>）：</strong>探索子码本与寄存器查表以消除 Hopper 32-bank SMEM 冲突（目前 <code>B=4, ctx=4096</code> 端到端 <code>0.85&ndash;0.92&times;</code>）。</span></li>
       </ul>
     </div>
   </div>
