@@ -129,8 +129,8 @@
       <a href="./CommonRail_v2.html" class="hdr-btn"><span class="lang-en">v2 Full Draft</span><span class="lang-zh">v2 论文底稿</span></a>
       <a href="./CommonRail.html" class="hdr-btn"><span class="lang-en">v1 Archive</span><span class="lang-zh">v1 归档</span></a>
       <span aria-hidden="true">&middot;</span>
-      <span class="lang-en"><strong>Valid Results</strong> (Table 1 + 3B + H100 Systems)</span>
-      <span class="lang-zh"><strong>有效实验看板</strong>（Table 1 + 3B + H100 实测）</span>
+      <span class="lang-en"><strong>Valid Results</strong> (Table 1 + 2 + 3B + H100 Systems)</span>
+      <span class="lang-zh"><strong>有效实验看板</strong>（Table 1 + 2 + 3B + H100 实测）</span>
     </div>
     <div class="hdr-btns">
       <button id="lang-toggle" class="hdr-btn" type="button"><span aria-hidden="true">&#25991;</span><span class="l-label">中文</span></button>
@@ -142,8 +142,8 @@
 <main>
   <div class="hero">
     <h1><span class="lang-en">CommonRail &mdash; Valid Results Dashboard</span><span class="lang-zh">CommonRail &mdash; 有效实验总览看板</span></h1>
-    <p class="sub lang-en">All completed, JSON-verified Table 1 (3 Base Families), Table 3B (<code>DeepSeek-R1-Distill-Qwen-7B</code>, 39,024 long-CoT rollouts), and real H100 NVL packed-format SM90 CUDA systems runs under the unified Pile-128 calibration harness. Hover any point for exact compression ratio, bit-width, PPL, and per-task scores.</p>
-    <p class="sub lang-zh">统一 Pile-128 校准协议下全部已完结、经 JSON 核验的 Table 1（三基座家族）、Table 3B（<code>DeepSeek-R1-Distill-Qwen-7B</code>，共 39,024 次长链推理采样）与 H100 NVL 真实打包格式 SM90 CUDA 系统实测结果。鼠标悬停任意数据点可查看精确压缩率、平均 bit 与分任务分数。</p>
+    <p class="sub lang-en">All completed, JSON-verified Table 1 (3 Base Families), <strong>Table 2 (3 Instruct Families, 48 runs, 5-shot MMLU &amp; MMLU-Pro)</strong>, Table 3B (<code>DeepSeek-R1-Distill-Qwen-7B</code>, 39,024 long-CoT rollouts), and real H100 NVL packed-format SM90 CUDA systems runs under the unified Pile-128 calibration harness. Hover any point for exact compression ratio, bit-width, PPL, and per-task scores.</p>
+    <p class="sub lang-zh">统一 Pile-128 校准协议下全部已完结、经 JSON 核验的 Table 1（三基座家族）、<strong>Table 2（三 Instruct 家族 48 组 5-shot MMLU &amp; MMLU-Pro）</strong>、Table 3B（<code>DeepSeek-R1-Distill-Qwen-7B</code>，共 39,024 次长链推理采样）与 H100 NVL 真实打包格式 SM90 CUDA 系统实测结果。鼠标悬停任意数据点可查看精确压缩率、平均 bit 与分任务分数。</p>
     <div class="metric-pill">
       <span class="lang-en"><strong>X-axis Real Compression Ratio</strong> = <code>16 / avg_bpw</code> (strictly metadata-inclusive: weight codes + group scales + per-unit FP16 <code>smax</code> + FP8 shared basis <code>D</code> + layout bits + 12.7 KB VQ LUT).</span>
       <span class="lang-zh"><strong>横轴真实压缩率</strong> = <code>16 / avg_bpw</code>（严格全口径计费：权重码字 + 组 scale + 每单元 FP16 <code>smax</code> + FP8 共享基 <code>D</code> + 布局元数据 + 12.7 KB VQ 码本）。</span>
@@ -151,8 +151,8 @@
   </div>
 
   <div class="callout">
-    <p class="lang-en"><strong>Headline Takeaway (Unified Zero-Hyperparameter CommonRail v2 vs. 4 Published Baselines across 4 Model Families):</strong> Across <code>Llama-3.1-8B</code>, <code>Qwen2.5-7B</code>, <code>Qwen3-8B-Base</code>, and <code>DeepSeek-R1-Distill-Qwen-7B</code>, <strong>CommonRail v2 achieves the lowest WikiText-2 PPL in 16/16 matched model &times; tier cells</strong>. On Table 1 at <strong><code>7.47&times;</code> (<code>2.14 bpw</code>)</strong>, it beats <code>GPTAQ W2</code> (ICML&rsquo;25) by <strong>+13.37 / +9.73 / +10.66 pts</strong> while <code>HIGGS W2</code> collapses to <code>430.8 / 402.3</code> PPL on Llama &amp; Qwen3. On Table 3B (<strong>Long-CoT 32K Reasoning</strong>), CommonRail v2 ranks <strong>#1 overall at both ~4&times; (<code>62.78%</code>) and ~5&times; (<code>58.89%</code>, +3.53&ndash;3.55 vs. GPTAQ/GPTQ/AWQ, +1.47 vs. HIGGS)</strong>, leads all 3-bit baselines by <strong>+4.06 to +6.35 pts on <code>AIME-120</code></strong> (all <code>p &le; 0.008</code>), and beats all three 3-bit scalar baselines even at <strong><code>6.00&times;</code> (<code>56.00%</code>, 18% less memory)</strong>.</p>
-    <p class="lang-zh"><strong>核心结论（统一零超参 CommonRail v2 vs. 四大基线，横跨四大模型家族）：</strong>在 <code>Llama-3.1-8B</code>、<code>Qwen2.5-7B</code>、<code>Qwen3-8B-Base</code> 与 <code>DeepSeek-R1-Distill-Qwen-7B</code> 上，<strong>CommonRail v2 在 16/16 全部档位均取得最低 WikiText-2 PPL</strong>。Table 1 的 <strong><code>7.47&times;</code>（<code>2.14 bpw</code>）</strong> 领先 <code>GPTAQ W2</code>（ICML&rsquo;25）<strong>+13.37 / +9.73 / +10.66 分</strong>（<code>HIGGS W2</code> 在 Llama 与 Qwen3 上崩塌至 <code>430.8 / 402.3</code> PPL）；Table 3B（<strong>32K 长链推理</strong>）中，CommonRail v2 在 <strong>~4&times;（<code>62.78%</code>）与 ~5&times;（<code>58.89%</code>，领先 GPTAQ/GPTQ/AWQ +3.53&ndash;3.55、HIGGS +1.47）双双第一</strong>，<code>AIME-120</code> 领先全部 3-bit 基线 <strong>+4.06 至 +6.35 分</strong>（全部 <code>p &le; 0.008</code>），<strong><code>6.00&times;</code>（<code>56.00%</code>，省 18% 显存）</strong> 依然压制全部 3-bit 标量基线。</p>
+    <p class="lang-en"><strong>Headline Takeaway (Unified Zero-Hyperparameter CommonRail v2 vs. 4 Published Baselines across 7 Model Families):</strong> Across <strong>3 Base + 3 Instruct + 1 Reasoning</strong> model families, <strong>CommonRail v2 achieves the lowest WikiText-2 PPL in 28/28 matched model &times; tier cells</strong>. At <strong><code>7.47&times;</code> (<code>2.14 bpw</code>)</strong>, it beats <code>GPTAQ W2</code> (ICML&rsquo;25) by <strong>+13.37 / +9.73 / +10.66 pts</strong> on base commonsense (Table 1) and by <strong>+20.34 / +16.83 / +22.95 MMLU pts</strong> (<strong>+6.28 / +15.51 / +15.13 MMLU-Pro</strong>) on Instruct models (Table 2, where all 2-bit baselines collapse to near-random chance on Llama-3.1-8B-Instruct!). At <code>5.08&times;</code>, it sweeps <strong>3/3 Instruct families on PPL, MMLU, and MMLU-Pro</strong>, and ranks <strong>#1 overall in 32K long-CoT reasoning</strong> (Table 3B, <strong>+4.06 to +6.35 on <code>AIME-120</code></strong>, all <code>p &le; 0.008</code>).</p>
+    <p class="lang-zh"><strong>核心结论（统一零超参 CommonRail v2 vs. 四大基线，横跨七大模型家族）：</strong>在 <strong>3 基座 + 3 Instruct + 1 推理</strong> 共七大模型家族上，<strong>CommonRail v2 在 28/28 全部档位均取得最低 WikiText-2 PPL</strong>。在 <strong><code>7.47&times;</code>（<code>2.14 bpw</code>）</strong> 下，领先 <code>GPTAQ W2</code>（ICML&rsquo;25）<strong>+13.37 / +9.73 / +10.66 分</strong>（Table 1 基座常识）以及 <strong>+20.34 / +16.83 / +22.95 分 MMLU</strong>（Table 2 Instruct，MMLU-Pro <strong>+6.28 / +15.51 / +15.13</strong>；其中全部 2-bit 基线在 Llama-3.1-8B-Instruct 上均崩至随机猜测！）。<code>5.08&times;</code> 在 <strong>3/3 Instruct 家族横扫 PPL/MMLU/MMLU-Pro 全部第一</strong>，并在 Table 3B 32K 长链推理于 ~4&times; 与 ~5&times; 双夺第一（<code>AIME-120</code> 领先 <strong>+4.06 至 +6.35 分</strong>，全部 <code>p &le; 0.008</code>）。</p>
   </div>
 
   <!-- =================================================================== -->
@@ -383,10 +383,79 @@
   </div>
 
   <!-- =================================================================== -->
-  <!-- SECTION 4: DEEPSEEK-R1-DISTILL-QWEN-7B (TABLE 3B LONG-COT)          -->
+  <!-- SECTION 4: TABLE 2 PARAMETRIC KNOWLEDGE (3 INSTRUCT FAMILIES)       -->
+  <!-- =================================================================== -->
+  <h2 id="instruct">
+    <span><span class="lang-en">4. Table 2: Parametric Knowledge Retention (3 Instruct Families)</span><span class="lang-zh">4. Table 2：参数知识留存（三大 Instruct 家族 48 组全齐）</span></span>
+    <span class="sec-tag">5-Shot MMLU (14,042) &middot; MMLU-Pro (12,032) &middot; 48 Runs</span>
+  </h2>
+
+  <div class="plot-card">
+    <div class="plot-bar">
+      <div class="tabs" id="tabs-t2-model">
+        <button class="tab active" data-model="qwen3_inst">Qwen3-8B</button>
+        <button class="tab" data-model="llama31_inst">Llama-3.1-8B-Inst</button>
+        <button class="tab" data-model="qwen25_inst">Qwen2.5-7B-Inst</button>
+      </div>
+      <div class="tabs" id="tabs-t2-metric">
+        <button class="tab active" data-metric="mmlu"><span class="lang-en">MMLU 5-shot &uarr;</span><span class="lang-zh">MMLU 5-shot &uarr;</span></button>
+        <button class="tab" data-metric="mmlu_pro"><span class="lang-en">MMLU-Pro 5-shot &uarr;</span><span class="lang-zh">MMLU-Pro 5-shot &uarr;</span></button>
+        <button class="tab" data-metric="ppl"><span class="lang-en">WikiText-2 PPL &darr;</span><span class="lang-zh">WikiText-2 PPL &darr;</span></button>
+      </div>
+    </div>
+    <svg id="svg-t2" class="plot-svg" viewBox="0 0 900 370" role="img" aria-label="Instruct models MMLU and MMLU-Pro compression frontier"></svg>
+    <div class="legend">
+      <span class="legend-item"><span class="sw-line" style="background:#1b7f58;"></span><strong>CommonRail v2 (Ours)</strong></span>
+      <span class="legend-item"><span class="sw-line" style="background:#7c3aed;"></span>GPTAQ (ICML&rsquo;25)</span>
+      <span class="legend-item"><span class="sw-line" style="background:#d97706;"></span>HIGGS (NAACL&rsquo;25)</span>
+      <span class="legend-item"><span class="sw-line" style="background:#c44717;"></span>GPTQ (g128)</span>
+      <span class="legend-item"><span class="sw-line" style="background:#2563eb;"></span>AWQ (g128)</span>
+      <span class="legend-item"><span class="sw-line" style="background:transparent; border-top:2px dashed #6b7280; height:0;"></span>Dense BF16 (1.00&times;)</span>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th><span class="lang-en">Tier</span><span class="lang-zh">档位</span></th>
+          <th><span class="lang-en">Method</span><span class="lang-zh">方法</span></th>
+          <th class="num">Comp.</th>
+          <th class="num">L3.1 PPL &darr;</th><th class="num"><strong>L3.1 MMLU &uarr;</strong></th><th class="num"><strong>L3.1 Pro &uarr;</strong></th>
+          <th class="num">Q2.5 PPL &darr;</th><th class="num"><strong>Q2.5 MMLU &uarr;</strong></th><th class="num"><strong>Q2.5 Pro &uarr;</strong></th>
+          <th class="num">Q3 PPL &darr;</th><th class="num"><strong>Q3 MMLU &uarr;</strong></th><th class="num"><strong>Q3 Pro &uarr;</strong></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Dense</td><td>BF16</td><td class="num">1.00&times;</td><td class="num">7.23</td><td class="num best">68.37</td><td class="num best">37.67</td><td class="num">7.56</td><td class="num best">74.21</td><td class="num best">44.81</td><td class="num">9.85</td><td class="num best">74.94</td><td class="num best">47.61</td></tr>
+        <tr class="band"><td colspan="12">~4&times; Compression (4.03&ndash;4.16 bpw) &mdash; CommonRail v2 #1 MMLU &amp; #1 PPL across 3/3 families</td></tr>
+        <tr><td>~4&times;</td><td>AWQ (<code>W4g128</code>)</td><td class="num">3.85&times;</td><td class="num">7.56</td><td class="num">66.51</td><td class="num">35.07</td><td class="num">7.85</td><td class="num">73.58</td><td class="num">43.66</td><td class="num">10.09</td><td class="num">73.66</td><td class="num">45.61</td></tr>
+        <tr><td>~4&times;</td><td>GPTQ (<code>W4g128</code>)</td><td class="num">3.85&times;</td><td class="num">7.54</td><td class="num">67.16</td><td class="num">35.84</td><td class="num">7.90</td><td class="num">73.27</td><td class="num">43.57</td><td class="num">10.10</td><td class="num">73.89</td><td class="num">45.48</td></tr>
+        <tr><td>~4&times;</td><td>GPTAQ (<code>W4g128</code>, ICML&rsquo;25)</td><td class="num">3.85&times;</td><td class="num">7.55</td><td class="num">67.16</td><td class="num best">37.18</td><td class="num">7.82</td><td class="num">73.37</td><td class="num">43.97</td><td class="num">10.18</td><td class="num">73.92</td><td class="num">45.90</td></tr>
+        <tr><td>~4&times;</td><td>HIGGS (<code>W4 p=2</code>, NAACL&rsquo;25)</td><td class="num">3.97&times;</td><td class="num">7.61</td><td class="num">65.99</td><td class="num">35.04</td><td class="num">7.84</td><td class="num">73.54</td><td class="num">43.63</td><td class="num">10.50</td><td class="num">73.54</td><td class="num">44.77</td></tr>
+        <tr class="ours"><td>~4&times;</td><td><strong>CommonRail v2 (Ours)</strong></td><td class="num best">3.85&times;</td><td class="num hi-ok">7.46</td><td class="num hi-ok">67.80</td><td class="num">36.31</td><td class="num hi-ok">7.64</td><td class="num hi-ok">74.01</td><td class="num hi-ok">44.29</td><td class="num hi-ok">9.96</td><td class="num hi-ok">74.68</td><td class="num hi-ok">46.25</td></tr>
+        <tr class="band"><td colspan="12">~5&times; Compression (3.03&ndash;3.15 bpw) &mdash; Clean Sweep: #1 PPL, #1 MMLU (+1.76~+6.75), #1 MMLU-Pro (+1.89~+9.29) on 3/3</td></tr>
+        <tr><td>~5&times;</td><td>AWQ (<code>W3g128</code>)</td><td class="num">5.08&times;</td><td class="num">9.14</td><td class="num">59.74</td><td class="num">29.33</td><td class="num">9.00</td><td class="num">67.75</td><td class="num">37.71</td><td class="num">11.27</td><td class="num">69.50</td><td class="num">40.47</td></tr>
+        <tr><td>~5&times;</td><td>GPTQ (<code>W3g128</code>)</td><td class="num">5.08&times;</td><td class="num">8.96</td><td class="num">62.06</td><td class="num">32.36</td><td class="num">9.08</td><td class="num">69.16</td><td class="num">38.91</td><td class="num">11.66</td><td class="num">69.32</td><td class="num">39.80</td></tr>
+        <tr><td>~5&times;</td><td>GPTAQ (<code>W3g128</code>, ICML&rsquo;25)</td><td class="num">5.08&times;</td><td class="num">8.74</td><td class="num">62.17</td><td class="num">32.47</td><td class="num">8.74</td><td class="num">69.78</td><td class="num">40.10</td><td class="num">11.31</td><td class="num">70.05</td><td class="num">41.86</td></tr>
+        <tr><td>~5&times;</td><td>HIGGS (<code>W3 p=2</code>, NAACL&rsquo;25)</td><td class="num">5.28&times;</td><td class="num">9.65</td><td class="num">58.08</td><td class="num">28.27</td><td class="num">8.81</td><td class="num">70.82</td><td class="num">40.73</td><td class="num">11.92</td><td class="num">66.36</td><td class="num">35.33</td></tr>
+        <tr class="ours"><td>~5&times;</td><td><strong>CommonRail v2 (Ours)</strong></td><td class="num best">5.08&times;</td><td class="num hi-ok">8.08</td><td class="num hi-ok">64.83</td><td class="num hi-ok">34.36</td><td class="num hi-ok">8.04</td><td class="num hi-ok">72.58</td><td class="num hi-ok">43.68</td><td class="num hi-ok">10.42</td><td class="num hi-ok">72.14</td><td class="num hi-ok">44.62</td></tr>
+        <tr class="band"><td colspan="12">~6&times; Compression (2.67 bpw, 18% smaller than 3-bit) &mdash; Beats all 4 3-bit baselines on Qwen3 MMLU &amp; Qwen2.5 MMLU-Pro</td></tr>
+        <tr class="ours"><td>~6&times;</td><td><strong>CommonRail v2 (Ours)</strong></td><td class="num best">6.00&times;</td><td class="num hi-ok">9.23</td><td class="num hi-ok">61.59</td><td class="num hi-ok">31.59</td><td class="num hi-ok">8.59</td><td class="num hi-ok">69.69</td><td class="num hi-ok">41.24</td><td class="num hi-ok">11.36</td><td class="num hi-ok">70.48</td><td class="num hi-ok">40.72</td></tr>
+        <tr class="band"><td colspan="12">~7.5&times;&ndash;7.9&times; Compression (2.03&ndash;2.14 bpw) &mdash; +20.34 / +16.83 / +22.95 MMLU vs. GPTAQ W2 (+6.28 / +15.51 / +15.13 Pro)</td></tr>
+        <tr><td>~7.5&times;</td><td>GPTQ (<code>W2g128</code>)</td><td class="num">7.47&times;</td><td class="num hi-warn">32.44</td><td class="num hi-warn">26.72</td><td class="num hi-warn">12.72</td><td class="num">20.87</td><td class="num">43.38</td><td class="num">17.96</td><td class="num hi-warn">43.15</td><td class="num">43.25</td><td class="num">16.64</td></tr>
+        <tr><td>~7.5&times;</td><td>GPTAQ (<code>W2g128</code>, ICML&rsquo;25)</td><td class="num">7.47&times;</td><td class="num">22.80</td><td class="num hi-warn">28.42</td><td class="num">16.91</td><td class="num">17.28</td><td class="num">47.37</td><td class="num">19.70</td><td class="num">29.14</td><td class="num">39.67</td><td class="num">17.92</td></tr>
+        <tr><td>~7.9&times;</td><td>HIGGS (<code>W2 p=2</code>, NAACL&rsquo;25)</td><td class="num">7.88&times;</td><td class="num hi-warn">552.49</td><td class="num hi-warn">26.58</td><td class="num hi-warn">11.39</td><td class="num hi-warn">29.64</td><td class="num">39.47</td><td class="num hi-warn">15.43</td><td class="num hi-warn">187.95</td><td class="num hi-warn">24.63</td><td class="num hi-warn">11.41</td></tr>
+        <tr class="ours"><td>~7.5&times;</td><td><strong>CommonRail v2 (Ours)</strong></td><td class="num best">7.47&times;</td><td class="num hi-ok">14.70</td><td class="num hi-ok">48.76</td><td class="num hi-ok">23.19</td><td class="num hi-ok">10.84</td><td class="num hi-ok">64.20</td><td class="num hi-ok">35.21</td><td class="num hi-ok">14.78</td><td class="num hi-ok">62.62</td><td class="num hi-ok">33.05</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- SECTION 5: DEEPSEEK-R1-DISTILL-QWEN-7B (TABLE 3B LONG-COT)          -->
   <!-- =================================================================== -->
   <h2 id="r1q7b">
-    <span><span class="lang-en">4. DeepSeek-R1-Distill-Qwen-7B (Table 3B) &mdash; Long-CoT Reasoning Frontier</span><span class="lang-zh">4. DeepSeek-R1-Distill-Qwen-7B（Table 3B）&mdash; 长思维链推理前沿曲线</span></span>
+    <span><span class="lang-en">5. DeepSeek-R1-Distill-Qwen-7B (Table 3B) &mdash; Long-CoT Reasoning Frontier</span><span class="lang-zh">5. DeepSeek-R1-Distill-Qwen-7B（Table 3B）&mdash; 长思维链推理前沿曲线</span></span>
     <span class="sec-tag">CR-Reason-Main &middot; 32K Context &middot; 39,024 Rollouts</span>
   </h2>
 
@@ -456,10 +525,10 @@
   </div>
 
   <!-- =================================================================== -->
-  <!-- SECTION 5: REAL H100 NVL PACKED SYSTEMS & SM90 KERNEL BENCHMARK     -->
+  <!-- SECTION 6: REAL H100 NVL PACKED SYSTEMS & SM90 KERNEL BENCHMARK     -->
   <!-- =================================================================== -->
   <h2 id="systems">
-    <span><span class="lang-en">5. Real GPU Systems Benchmark: Packed Format &amp; SM90 CUDA Decode</span><span class="lang-zh">5. 真实 GPU 系统实测：打包格式与 SM90 CUDA 融合解码</span></span>
+    <span><span class="lang-en">6. Real GPU Systems Benchmark: Packed Format &amp; SM90 CUDA Decode</span><span class="lang-zh">6. 真实 GPU 系统实测：打包格式与 SM90 CUDA 融合解码</span></span>
     <span class="sec-tag">NVIDIA H100 NVL &middot; Full 32-Layer Llama-3.1-8B</span>
   </h2>
 
@@ -543,28 +612,28 @@
   </div>
 
   <!-- =================================================================== -->
-  <!-- SECTION 6: VERIFIED VS OPEN GAPS                                    -->
+  <!-- SECTION 7: VERIFIED VS OPEN GAPS                                    -->
   <!-- =================================================================== -->
   <h2>
-    <span><span class="lang-en">6. Audit Summary: Verified Today vs. Queued Next</span><span class="lang-zh">6. 严谨核对：已站稳结论 vs. 待补实验</span></span>
+    <span><span class="lang-en">7. Audit Summary: Verified Today vs. Optional Next</span><span class="lang-zh">7. 严谨核对：已站稳结论 vs. 可选扩展</span></span>
     <span class="sec-tag">Strict Reporting Discipline</span>
   </h2>
 
   <div class="grid-2">
     <div class="card ok">
-      <h3><span class="lang-en">Verified Today (Table 1 + Table 3B + H100 Systems Complete)</span><span class="lang-zh">目前已实证站稳的结论（Table 1 + Table 3B + H100 系统实测全齐）</span></h3>
+      <h3><span class="lang-en">Verified Today (All 3 Main Tables + H100 Systems Complete)</span><span class="lang-zh">目前已实证站稳的结论（三大主表 + H100 系统实测全齐）</span></h3>
       <ul>
-        <li><span class="lang-en"><strong>16/16 PPL sweeps across 4 families &times; 5 methods:</strong> CommonRail v2 achieves the lowest WikiText-2 PPL at every single tier across <code>Llama-3.1-8B</code>, <code>Qwen2.5-7B</code>, <code>Qwen3-8B-Base</code>, and <code>DeepSeek-R1-Distill-Qwen-7B</code> with zero model-specific hyperparameters.</span><span class="lang-zh"><strong>四家族 &times; 五方法 16/16 全档 PPL 第一：</strong>同一套零超参配置在三大基座与 R1 推理模型全部档位上 PPL 全面击败 <code>AWQ</code>、<code>GPTQ</code>、<code>GPTAQ</code> 与 <code>HIGGS</code>。</span></li>
-        <li><span class="lang-en"><strong>Long-CoT reasoning &amp; error-accumulation resilience (Table 3B):</strong> Across 39,024 32K rollouts on <code>DeepSeek-R1-Distill-Qwen-7B</code>, CommonRail v2 wins overall at both ~4&times; (<code>62.78%</code>, shortest CoT) and ~5&times; (<code>58.89%</code>, <code>+3.53&ndash;3.55</code> vs. scalar 3-bit, <code>+1.47</code> vs. HIGGS), leads <code>AIME-120</code> by <strong>+4.06 to +6.35 pts</strong> (all paired bootstrap <code>p &le; 0.008</code>), and beats all three 3-bit scalar baselines at <strong>6.00&times;</strong> (<code>56.00%</code>).</span><span class="lang-zh"><strong>长链推理抗误差累积实证（Table 3B）：</strong>在 <code>DeepSeek-R1-Distill-Qwen-7B</code> 共 39,024 次 32K 采样中，CommonRail v2 在 ~4&times;（<code>62.78%</code>）与 ~5&times;（<code>58.89%</code>）双获第一，<code>AIME-120</code> 领先全部 3-bit 基线 <strong>+4.06 至 +6.35 分</strong>（全部 <code>p &le; 0.008</code>），<strong>6.00&times;</strong>（<code>56.00%</code>）仍压制全部 3-bit 标量基线。</span></li>
-        <li><span class="lang-en"><strong>Real packed format &amp; SM90 CUDA decode verified on H100 NVL:</strong> All 4 full 32-layer <code>Llama-3.1-8B</code> checkpoints load directly from <code>4.06&ndash;5.81 GB</code> files into <code>4.29&ndash;6.01 GB</code> total VRAM (up to <code>6.50&times;</code> linear compression), reproduce exact Table 1A WikiText-2 PPL (<code>6.443 / 7.060 / 7.914 / 11.976</code>), and deliver <strong>1.12&times;&ndash;1.23&times;</strong> end-to-end <code>B=1</code> speedups (<strong>1.13&times;&ndash;1.34&times;</strong> 32L linear) vs. dense BF16.</span><span class="lang-zh"><strong>H100 NVL 真实打包格式与 SM90 CUDA 解码实证：</strong>完整 32 层 <code>Llama-3.1-8B</code> 全 4 档压缩包（<code>4.06&ndash;5.81 GB</code>）直接加载仅占 <code>4.29&ndash;6.01 GB</code> 总显存（线性最高 <code>6.50&times;</code>），直测 WikiText-2 PPL 精确吻合 Table 1A，<code>B=1</code> 端到端实测加速 <strong>1.12&times;&ndash;1.23&times;</strong>（32 层线性 <strong>1.13&times;&ndash;1.34&times;</strong>）。</span></li>
-        <li><span class="lang-en"><strong>7&times; cliff eliminated &amp; monotonic ablation ladder verified:</strong> Beats <code>GPTAQ W2</code> at <code>7.47&times;</code> by <strong>+13.37 / +9.73 / +10.66 pts</strong>; every component is independently ablated and bit-accounted.</span><span class="lang-zh"><strong>彻底抹平 7&times; 断崖 &amp; 单调消融阶梯闭环：</strong><code>7.47&times;</code> 领先 <code>GPTAQ W2</code> <strong>+13.37 / +9.73 / +10.66 分</strong>，各组件均独立消融且严格计费。</span></li>
+        <li><span class="lang-en"><strong>28/28 PPL sweeps across 7 model families &times; 5 methods:</strong> CommonRail v2 achieves the lowest WikiText-2 PPL at every single tier across 3 Base, 3 Instruct, and 1 Long-CoT Reasoning model with zero model-specific hyperparameters.</span><span class="lang-zh"><strong>七大家族 &times; 五方法 28/28 全档 PPL 第一：</strong>同一套零超参配置在三大基座、三大 Instruct 与 R1 推理模型全部档位上 PPL 全面击败 <code>AWQ</code>、<code>GPTQ</code>、<code>GPTAQ</code> 与 <code>HIGGS</code>。</span></li>
+        <li><span class="lang-en"><strong>Parametric knowledge retention (Table 2, 48 runs):</strong> Sweeps 3/3 Instruct families at <code>5.08&times;</code> on PPL, MMLU (<code>+1.76&ndash;6.75</code>), and MMLU-Pro (<code>+1.89&ndash;9.29</code>), and crushes <code>GPTAQ W2</code> at <code>7.47&times;</code> by <strong>+20.34 / +16.83 / +22.95 MMLU pts</strong> (<strong>+6.28 / +15.51 / +15.13 MMLU-Pro</strong>).</span><span class="lang-zh"><strong>参数知识留存（Table 2，48 组全齐）：</strong><code>5.08&times;</code> 横扫 3/3 Instruct 家族 PPL、MMLU（<code>+1.76&ndash;6.75</code>）与 MMLU-Pro（<code>+1.89&ndash;9.29</code>）；<code>7.47&times;</code> 领先 <code>GPTAQ W2</code> <strong>+20.34 / +16.83 / +22.95 分 MMLU</strong>（MMLU-Pro <strong>+6.28 / +15.51 / +15.13</strong>）。</span></li>
+        <li><span class="lang-en"><strong>Long-CoT reasoning &amp; error-accumulation resilience (Table 3B):</strong> Across 39,024 32K rollouts on <code>DeepSeek-R1-Distill-Qwen-7B</code>, CommonRail v2 wins overall at both ~4&times; (<code>62.78%</code>, shortest CoT) and ~5&times; (<code>58.89%</code>, <code>+3.53&ndash;3.55</code> vs. scalar 3-bit, <code>+1.47</code> vs. HIGGS), leads <code>AIME-120</code> by <strong>+4.06 to +6.35 pts</strong> (all <code>p &le; 0.008</code>), and beats all 3-bit scalar baselines at <strong>6.00&times;</strong> (<code>56.00%</code>).</span><span class="lang-zh"><strong>长链推理抗误差累积实证（Table 3B）：</strong>39,024 次 32K 采样中 ~4&times;（<code>62.78%</code>）与 ~5&times;（<code>58.89%</code>）双获第一，<code>AIME-120</code> 领先全部 3-bit 基线 <strong>+4.06 至 +6.35 分</strong>（全部 <code>p &le; 0.008</code>），<strong>6.00&times;</strong>（<code>56.00%</code>）压制全部 3-bit 标量基线。</span></li>
+        <li><span class="lang-en"><strong>Real packed format &amp; SM90 CUDA decode verified on H100 NVL:</strong> All 4 full 32-layer <code>Llama-3.1-8B</code> checkpoints load directly from <code>4.06&ndash;5.81 GB</code> files into <code>4.29&ndash;6.01 GB</code> total VRAM (up to <code>6.50&times;</code> linear), reproduce exact Table 1A PPL, and deliver <strong>1.12&times;&ndash;1.23&times;</strong> end-to-end <code>B=1</code> speedups (<strong>1.13&times;&ndash;1.34&times;</strong> linear).</span><span class="lang-zh"><strong>H100 NVL 真实打包格式与 SM90 CUDA 解码实证：</strong>完整 32 层 <code>Llama-3.1-8B</code> 全 4 档直接加载仅占 <code>4.29&ndash;6.01 GB</code> 总显存（线性最高 <code>6.50&times;</code>），直测 PPL 精确吻合，<code>B=1</code> 端到端实测加速 <strong>1.12&times;&ndash;1.23&times;</strong>（线性 <strong>1.13&times;&ndash;1.34&times;</strong>）。</span></li>
       </ul>
     </div>
     <div class="card warn">
-      <h3><span class="lang-en">Queued Next (Not Yet Claimed)</span><span class="lang-zh">下一步待补齐（暂不提前宣称）</span></h3>
+      <h3><span class="lang-en">Optional Extensions (Not Required for Core Claims)</span><span class="lang-zh">可选扩展实验（锦上添花项）</span></h3>
       <ul>
-        <li><span class="lang-en"><strong>Table 2 (Instruct Models):</strong> 5-shot <code>MMLU</code> &amp; <code>MMLU-Pro</code> on Llama-3.1-8B-Instruct, Qwen2.5-7B-Instruct, and Qwen3-8B.</span><span class="lang-zh"><strong>Table 2（Instruct 知识保持）：</strong>补齐 <code>MMLU</code> 与 <code>MMLU-Pro</code>（5-shot）评测。</span></li>
         <li><span class="lang-en"><strong>Table 3A / 3C (Optional Scale Sweep):</strong> <code>DeepSeek-R1-Distill-Qwen-1.5B</code> &amp; <code>32B</code> under the identical <code>CR-Reason-Main</code> harness.</span><span class="lang-zh"><strong>Table 3A / 3C（可选尺度扩展）：</strong>在 <code>1.5B</code> 与 <code>32B</code> 推理模型上复跑 <code>CR-Reason-Main</code>。</span></li>
+        <li><span class="lang-en"><strong>Cross-Architecture Packed Systems Check:</strong> Real <code>model_crv2.safetensors</code> SM90 decode benchmark on <code>Qwen2.5-7B</code> (28 layers, biased QKV).</span><span class="lang-zh"><strong>跨架构真实打包测速：</strong>在 <code>Qwen2.5-7B</code>（28 层含 QKV bias）上复测 SM90 真实加载与端到端吞吐。</span></li>
         <li><span class="lang-en"><strong>Batched VQ Kernel Scaling (<code>B &ge; 4</code>):</strong> Sub-codebook / register-LUT optimization to close the remaining Hopper 32-bank SMEM conflict gap at larger batch sizes (<code>B=4, ctx=4096</code> currently <code>0.85&ndash;0.92&times;</code> E2E).</span><span class="lang-zh"><strong>多 Batch VQ 算子优化（<code>B &ge; 4</code>）：</strong>探索子码本与寄存器查表以消除 Hopper 32-bank SMEM 冲突（目前 <code>B=4, ctx=4096</code> 端到端 <code>0.85&ndash;0.92&times;</code>）。</span></li>
       </ul>
     </div>
@@ -774,24 +843,122 @@
     ]
   };
 
+  var SERIES_T2 = {
+    qwen3_inst: {
+      isInstruct: true,
+      dense: { label: "Dense BF16", ratio: 1.00, bpw: 16.00, ppl: 9.85, mmlu: 74.94, mmlu_pro: 47.61 },
+      lines: [
+        { id: "crv2", name: "CommonRail v2 (Ours)", color: "#1b7f58", width: 3.0, dash: "", shape: "circle", pts: [
+          { tag: "3.85x", ratio: 3.85, bpw: 4.16, ppl: 9.96,  mmlu: 74.68, mmlu_pro: 46.25 },
+          { tag: "5.08x", ratio: 5.08, bpw: 3.15, ppl: 10.42, mmlu: 72.14, mmlu_pro: 44.62 },
+          { tag: "6.00x", ratio: 6.00, bpw: 2.67, ppl: 11.36, mmlu: 70.48, mmlu_pro: 40.72 },
+          { tag: "7.47x", ratio: 7.47, bpw: 2.14, ppl: 14.78, mmlu: 62.62, mmlu_pro: 33.05 }
+        ]},
+        { id: "gptaq", name: "GPTAQ (ICML'25)", color: "#7c3aed", width: 2.3, dash: "", shape: "diamond", pts: [
+          { tag: "W4g128", ratio: 3.85, bpw: 4.16, ppl: 10.18, mmlu: 73.92, mmlu_pro: 45.90 },
+          { tag: "W3g128", ratio: 5.08, bpw: 3.15, ppl: 11.31, mmlu: 70.05, mmlu_pro: 41.86 },
+          { tag: "W2g128", ratio: 7.47, bpw: 2.14, ppl: 29.14, mmlu: 39.67, mmlu_pro: 17.92 }
+        ]},
+        { id: "higgs", name: "HIGGS (NAACL'25)", color: "#d97706", width: 2.1, dash: "5,3", shape: "hollow_sq", pts: [
+          { tag: "W4 p=2", ratio: 3.97, bpw: 4.03, ppl: 10.50,  mmlu: 73.54, mmlu_pro: 44.77 },
+          { tag: "W3 p=2", ratio: 5.28, bpw: 3.03, ppl: 11.92,  mmlu: 66.36, mmlu_pro: 35.33 },
+          { tag: "W2 p=2", ratio: 7.88, bpw: 2.03, ppl: 187.95, mmlu: 24.63, mmlu_pro: 11.41 }
+        ]},
+        { id: "gptq", name: "GPTQ (g128)", color: "#c44717", width: 2.0, dash: "5,4", shape: "triangle", pts: [
+          { tag: "W4g128", ratio: 3.85, bpw: 4.16, ppl: 10.10, mmlu: 73.89, mmlu_pro: 45.48 },
+          { tag: "W3g128", ratio: 5.08, bpw: 3.15, ppl: 11.66, mmlu: 69.32, mmlu_pro: 39.80 },
+          { tag: "W2g128", ratio: 7.47, bpw: 2.14, ppl: 43.15, mmlu: 43.25, mmlu_pro: 16.64 }
+        ]},
+        { id: "awq", name: "AWQ (g128)", color: "#2563eb", width: 2.0, dash: "2,3", shape: "square", pts: [
+          { tag: "W4g128", ratio: 3.85, bpw: 4.16, ppl: 10.09, mmlu: 73.66, mmlu_pro: 45.61 },
+          { tag: "W3g128", ratio: 5.08, bpw: 3.15, ppl: 11.27, mmlu: 69.50, mmlu_pro: 40.47 }
+        ]}
+      ]
+    },
+    llama31_inst: {
+      isInstruct: true,
+      dense: { label: "Dense BF16", ratio: 1.00, bpw: 16.00, ppl: 7.23, mmlu: 68.37, mmlu_pro: 37.67 },
+      lines: [
+        { id: "crv2", name: "CommonRail v2 (Ours)", color: "#1b7f58", width: 3.0, dash: "", shape: "circle", pts: [
+          { tag: "3.85x", ratio: 3.85, bpw: 4.16, ppl: 7.46,  mmlu: 67.80, mmlu_pro: 36.31 },
+          { tag: "5.08x", ratio: 5.08, bpw: 3.15, ppl: 8.08,  mmlu: 64.83, mmlu_pro: 34.36 },
+          { tag: "6.00x", ratio: 6.00, bpw: 2.67, ppl: 9.23,  mmlu: 61.59, mmlu_pro: 31.59 },
+          { tag: "7.47x", ratio: 7.47, bpw: 2.14, ppl: 14.70, mmlu: 48.76, mmlu_pro: 23.19 }
+        ]},
+        { id: "gptaq", name: "GPTAQ (ICML'25)", color: "#7c3aed", width: 2.3, dash: "", shape: "diamond", pts: [
+          { tag: "W4g128", ratio: 3.85, bpw: 4.16, ppl: 7.55,  mmlu: 67.16, mmlu_pro: 37.18 },
+          { tag: "W3g128", ratio: 5.08, bpw: 3.15, ppl: 8.74,  mmlu: 62.17, mmlu_pro: 32.47 },
+          { tag: "W2g128", ratio: 7.47, bpw: 2.14, ppl: 22.80, mmlu: 28.42, mmlu_pro: 16.91 }
+        ]},
+        { id: "higgs", name: "HIGGS (NAACL'25)", color: "#d97706", width: 2.1, dash: "5,3", shape: "hollow_sq", pts: [
+          { tag: "W4 p=2", ratio: 3.97, bpw: 4.03, ppl: 7.61,   mmlu: 65.99, mmlu_pro: 35.04 },
+          { tag: "W3 p=2", ratio: 5.28, bpw: 3.03, ppl: 9.65,   mmlu: 58.08, mmlu_pro: 28.27 },
+          { tag: "W2 p=2", ratio: 7.88, bpw: 2.03, ppl: 552.49, mmlu: 26.58, mmlu_pro: 11.39 }
+        ]},
+        { id: "gptq", name: "GPTQ (g128)", color: "#c44717", width: 2.0, dash: "5,4", shape: "triangle", pts: [
+          { tag: "W4g128", ratio: 3.85, bpw: 4.16, ppl: 7.54,  mmlu: 67.16, mmlu_pro: 35.84 },
+          { tag: "W3g128", ratio: 5.08, bpw: 3.15, ppl: 8.96,  mmlu: 62.06, mmlu_pro: 32.36 },
+          { tag: "W2g128", ratio: 7.47, bpw: 2.14, ppl: 32.44, mmlu: 26.72, mmlu_pro: 12.72 }
+        ]},
+        { id: "awq", name: "AWQ (g128)", color: "#2563eb", width: 2.0, dash: "2,3", shape: "square", pts: [
+          { tag: "W4g128", ratio: 3.85, bpw: 4.16, ppl: 7.56, mmlu: 66.51, mmlu_pro: 35.07 },
+          { tag: "W3g128", ratio: 5.08, bpw: 3.15, ppl: 9.14, mmlu: 59.74, mmlu_pro: 29.33 }
+        ]}
+      ]
+    },
+    qwen25_inst: {
+      isInstruct: true,
+      dense: { label: "Dense BF16", ratio: 1.00, bpw: 16.00, ppl: 7.56, mmlu: 74.21, mmlu_pro: 44.81 },
+      lines: [
+        { id: "crv2", name: "CommonRail v2 (Ours)", color: "#1b7f58", width: 3.0, dash: "", shape: "circle", pts: [
+          { tag: "3.85x", ratio: 3.85, bpw: 4.16, ppl: 7.64,  mmlu: 74.01, mmlu_pro: 44.29 },
+          { tag: "5.08x", ratio: 5.08, bpw: 3.15, ppl: 8.04,  mmlu: 72.58, mmlu_pro: 43.68 },
+          { tag: "6.00x", ratio: 6.00, bpw: 2.67, ppl: 8.59,  mmlu: 69.69, mmlu_pro: 41.24 },
+          { tag: "7.47x", ratio: 7.47, bpw: 2.14, ppl: 10.84, mmlu: 64.20, mmlu_pro: 35.21 }
+        ]},
+        { id: "gptaq", name: "GPTAQ (ICML'25)", color: "#7c3aed", width: 2.3, dash: "", shape: "diamond", pts: [
+          { tag: "W4g128", ratio: 3.85, bpw: 4.16, ppl: 7.82,  mmlu: 73.37, mmlu_pro: 43.97 },
+          { tag: "W3g128", ratio: 5.08, bpw: 3.15, ppl: 8.74,  mmlu: 69.78, mmlu_pro: 40.10 },
+          { tag: "W2g128", ratio: 7.47, bpw: 2.14, ppl: 17.28, mmlu: 47.37, mmlu_pro: 19.70 }
+        ]},
+        { id: "higgs", name: "HIGGS (NAACL'25)", color: "#d97706", width: 2.1, dash: "5,3", shape: "hollow_sq", pts: [
+          { tag: "W4 p=2", ratio: 3.97, bpw: 4.03, ppl: 7.84,  mmlu: 73.54, mmlu_pro: 43.63 },
+          { tag: "W3 p=2", ratio: 5.28, bpw: 3.03, ppl: 8.81,  mmlu: 70.82, mmlu_pro: 40.73 },
+          { tag: "W2 p=2", ratio: 7.88, bpw: 2.03, ppl: 29.64, mmlu: 39.47, mmlu_pro: 15.43 }
+        ]},
+        { id: "gptq", name: "GPTQ (g128)", color: "#c44717", width: 2.0, dash: "5,4", shape: "triangle", pts: [
+          { tag: "W4g128", ratio: 3.85, bpw: 4.16, ppl: 7.90,  mmlu: 73.27, mmlu_pro: 43.57 },
+          { tag: "W3g128", ratio: 5.08, bpw: 3.15, ppl: 9.08,  mmlu: 69.16, mmlu_pro: 38.91 },
+          { tag: "W2g128", ratio: 7.47, bpw: 2.14, ppl: 20.87, mmlu: 43.38, mmlu_pro: 17.96 }
+        ]},
+        { id: "awq", name: "AWQ (g128)", color: "#2563eb", width: 2.0, dash: "2,3", shape: "square", pts: [
+          { tag: "W4g128", ratio: 3.85, bpw: 4.16, ppl: 7.85, mmlu: 73.58, mmlu_pro: 43.66 },
+          { tag: "W3g128", ratio: 5.08, bpw: 3.15, ppl: 9.00, mmlu: 67.75, mmlu_pro: 37.71 }
+        ]}
+      ]
+    }
+  };
+
   var METRIC_META = {
-    zs:    { en: "5-Task Zero-Shot Avg (%)", zh: "5 项零样本均分 (%)", higher: true, unit: "%" },
-    ppl:   { en: "WikiText-2 Perplexity (lower is better)", zh: "WikiText-2 困惑度（越低越好）", higher: false, unit: "" },
-    ae:    { en: "ARC-Easy acc_norm (%)", zh: "ARC-Easy acc_norm (%)", higher: true, unit: "%" },
-    ac:    { en: "ARC-Challenge acc_norm (%)", zh: "ARC-Challenge acc_norm (%)", higher: true, unit: "%" },
-    hs:    { en: "HellaSwag acc_norm (%)", zh: "HellaSwag acc_norm (%)", higher: true, unit: "%" },
-    pi:    { en: "PIQA acc_norm (%)", zh: "PIQA acc_norm (%)", higher: true, unit: "%" },
-    wg:    { en: "WinoGrande acc (%)", zh: "WinoGrande acc (%)", higher: true, unit: "%" },
-    macro: { en: "3-Task Reasoning Macro Avg (%)", zh: "三项推理宏平均 (%)", higher: true, unit: "%" },
-    aime:  { en: "AIME-120 avg@8 (%)", zh: "AIME-120 avg@8 (%)", higher: true, unit: "%" },
-    math:  { en: "MATH-500 avg@3 (%)", zh: "MATH-500 avg@3 (%)", higher: true, unit: "%" },
-    gpqa:  { en: "GPQA-Diamond avg@4 (%)", zh: "GPQA-Diamond avg@4 (%)", higher: true, unit: "%" },
-    tok:   { en: "Avg Generated Tokens (lower = less CoT bloat)", zh: "平均生成 Token 数（越低越少思维链膨胀）", higher: false, unit: "tok" }
+    zs:       { en: "5-Task Zero-Shot Avg (%)", zh: "5 项零样本均分 (%)", higher: true, unit: "%" },
+    ppl:      { en: "WikiText-2 Perplexity (lower is better)", zh: "WikiText-2 困惑度（越低越好）", higher: false, unit: "" },
+    ae:       { en: "ARC-Easy acc_norm (%)", zh: "ARC-Easy acc_norm (%)", higher: true, unit: "%" },
+    ac:       { en: "ARC-Challenge acc_norm (%)", zh: "ARC-Challenge acc_norm (%)", higher: true, unit: "%" },
+    hs:       { en: "HellaSwag acc_norm (%)", zh: "HellaSwag acc_norm (%)", higher: true, unit: "%" },
+    pi:       { en: "PIQA acc_norm (%)", zh: "PIQA acc_norm (%)", higher: true, unit: "%" },
+    wg:       { en: "WinoGrande acc (%)", zh: "WinoGrande acc (%)", higher: true, unit: "%" },
+    mmlu:     { en: "MMLU 5-Shot Accuracy (%)", zh: "MMLU 5-Shot 准确率 (%)", higher: true, unit: "%" },
+    mmlu_pro: { en: "MMLU-Pro 5-Shot Accuracy (%)", zh: "MMLU-Pro 5-Shot 准确率 (%)", higher: true, unit: "%" },
+    macro:    { en: "3-Task Reasoning Macro Avg (%)", zh: "三项推理宏平均 (%)", higher: true, unit: "%" },
+    aime:     { en: "AIME-120 avg@8 (%)", zh: "AIME-120 avg@8 (%)", higher: true, unit: "%" },
+    math:     { en: "MATH-500 avg@3 (%)", zh: "MATH-500 avg@3 (%)", higher: true, unit: "%" },
+    gpqa:     { en: "GPQA-Diamond avg@4 (%)", zh: "GPQA-Diamond avg@4 (%)", higher: true, unit: "%" },
+    tok:      { en: "Avg Generated Tokens (lower = less CoT bloat)", zh: "平均生成 Token 数（越低越少思维链膨胀）", higher: false, unit: "tok" }
   };
 
   var tip = document.getElementById('tip');
-  function showTip(ev, title, pt, isReason) {
-    if (isReason) {
+  function showTip(ev, title, pt, mode) {
+    if (mode === 'reason') {
       var body =
         '<div class="tt-title">' + title + ' (' + pt.tag + ')</div>' +
         '<div class="tt-row"><span class="tt-k">Real Comp.</span><span class="tt-v">' + pt.ratio.toFixed(2) + '&times; (' + pt.bpw.toFixed(2) + ' bpw)</span></div>' +
@@ -805,6 +972,13 @@
         body += '<div class="tt-row"><span class="tt-k">Status</span><span class="tt-v">2-bit WT2 PPL verified</span></div>';
       }
       tip.innerHTML = body;
+    } else if (mode === 'instruct') {
+      tip.innerHTML =
+        '<div class="tt-title">' + title + ' (' + pt.tag + ')</div>' +
+        '<div class="tt-row"><span class="tt-k">Real Comp.</span><span class="tt-v">' + pt.ratio.toFixed(2) + '&times; (' + pt.bpw.toFixed(2) + ' bpw)</span></div>' +
+        '<div class="tt-row"><span class="tt-k">WT2 PPL &darr;</span><span class="tt-v">' + pt.ppl.toFixed(2) + '</span></div>' +
+        '<div class="tt-row"><span class="tt-k">MMLU (5-shot) &uarr;</span><span class="tt-v">' + pt.mmlu.toFixed(2) + '%</span></div>' +
+        '<div class="tt-row"><span class="tt-k">MMLU-Pro (5-shot) &uarr;</span><span class="tt-v">' + pt.mmlu_pro.toFixed(2) + '%</span></div>';
     } else {
       tip.innerHTML =
         '<div class="tt-title">' + title + ' (' + pt.tag + ')</div>' +
@@ -972,7 +1146,8 @@
             'font-size': 11, 'font-weight': 700
           }, lblTxt));
         }
-        g.addEventListener('mouseenter', function (ev) { showTip(ev, ln.name, p, !!data.isReason); });
+        var mode = data.isReason ? 'reason' : (data.isInstruct ? 'instruct' : 'base');
+        g.addEventListener('mouseenter', function (ev) { showTip(ev, ln.name, p, mode); });
         g.addEventListener('mousemove', moveTip);
         g.addEventListener('mouseleave', hideTip);
         svg.appendChild(g);
@@ -980,11 +1155,13 @@
     });
   }
 
-  var curMetric = { llama: 'zs', qwen: 'zs', qwen3: 'zs', r1q7b: 'macro' };
+  var curMetric = { llama: 'zs', qwen: 'zs', qwen3: 'zs', r1q7b: 'macro', t2: 'mmlu' };
+  var curT2Model = 'qwen3_inst';
   function redrawAll() {
     drawPlot('svg-llama', SERIES_LLAMA, curMetric.llama);
     drawPlot('svg-qwen',  SERIES_QWEN,  curMetric.qwen);
     drawPlot('svg-qwen3', SERIES_QWEN3, curMetric.qwen3);
+    drawPlot('svg-t2',    SERIES_T2[curT2Model], curMetric.t2);
     drawPlot('svg-r1q7b', SERIES_R1Q7B, curMetric.r1q7b);
   }
 
@@ -1002,7 +1179,19 @@
   bindTabs('tabs-llama', 'llama');
   bindTabs('tabs-qwen',  'qwen');
   bindTabs('tabs-qwen3', 'qwen3');
+  bindTabs('tabs-t2-metric', 't2');
   bindTabs('tabs-r1q7b', 'r1q7b');
+  (function () {
+    var box = document.getElementById('tabs-t2-model');
+    box.querySelectorAll('.tab').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        box.querySelectorAll('.tab').forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        curT2Model = btn.getAttribute('data-model');
+        redrawAll();
+      });
+    });
+  })();
 
   var root = document.documentElement;
   var themeBtn = document.getElementById('theme-toggle');
