@@ -102,8 +102,8 @@
 <main><div class="container">
   <div class="hero">
     <h1>Lockgate</h1>
-    <p class="sub lang-en">Learned 2D per-KV-head compression and Online RLVR KV-QAT for generation-heavy reasoning LLMs&mdash;breaking below the lossless 2-bit KV storage floor purely on-GPU.</p>
-    <p class="sub lang-zh">面向长思维链推理模型的 2D 逐 KV-Head 压缩与在线 RLVR KV-QAT&mdash;&mdash;纯 GPU、零 CPU 卸载，打破无损 2-bit KV 存储地板。</p>
+    <p class="sub lang-en"><strong>When Fewer Bits Cost More: Memory-Time Reinforcement Learning for Reasoning in Compressed KV Caches</strong> &mdash; breaking past the 5.4&times; uniform 2-bit KV wall into the 8.7&times;&ndash;13.9&times; regime.</p>
+    <p class="sub lang-zh"><strong>When Fewer Bits Cost More: Memory-Time Reinforcement Learning for Reasoning in Compressed KV Caches</strong> &mdash;&mdash; 打破均匀 2-bit（5.4&times;）存储天花板，进军 8.7&times;&ndash;13.9&times; 长链推理前沿。</p>
     <div class="meta-pills">
       <span class="pill accent">Qwen/Qwen3-8B &middot; 16K &amp; 8K LightEval</span>
       <span class="pill">MATH-500 &middot; GPQA-Diamond &middot; AIME-150</span>
@@ -113,10 +113,23 @@
 
   <div class="sec-title"><span class="lang-en">Project Updates &amp; Visual Briefings</span><span class="lang-zh">阶段汇报与可视化演示</span></div>
   <div class="cards">
-    <a class="card featured" href="./Dec_21_project_update.html">
+    <a class="card featured" href="./Dec_25_e1_update.html">
+      <div class="card-top">
+        <span class="card-title"><span class="lang-en">Dec 25, 2026 &mdash; Paper Storyline &amp; E1 Fairness Control (<code>Dense-RLVR</code> + Post-Hoc)</span><span class="lang-zh">2026 年 12 月 25 日 &mdash; 论文五幕主线定稿 &amp; E1 公平性消融（<code>Dense-RLVR</code> 事后压缩对照）</span></span>
+        <span class="badge new"><span class="lang-en">Latest Update</span><span class="lang-zh">最新进展</span></span>
+      </div>
+      <p class="card-desc lang-en">Locked paper title &amp; five-act narrative around <strong>Memory-Time RL</strong>, plus <strong>10/15 audited 16K E1 runs</strong>: <code>Dense-RLVR</code> retains 58.08% OOD GPQA in BF16 yet drops &minus;4.0 to &minus;6.2 pp under post-hoc compression, while <code>Lockgate</code> Online KV-QAT recovers +1.8 to +4.3 pp and 1.10b <code>s60_02</code> strictly 3D-dominates <code>Dense-RLVR + BreadthKV b1024</code> (3/3 complete).</p>
+      <p class="card-desc lang-zh">锁定论文最终标题与 <strong>Memory-Time RL</strong> 五幕主线，并收录 <strong>E1 公平性消融 10/15 实测</strong>：纯 BF16 <code>Dense-RLVR</code> 守住 58.08% GPQA，事后压缩暴跌 &minus;4.0 至 &minus;6.2 pp，而 <code>Lockgate</code> 在线 KV-QAT 全面反超，1.10b <code>s60_02</code> 三维严格支配 <code>Dense-RLVR + BreadthKV b1024</code>。</p>
+      <div class="card-foot">
+        <span><span class="lang-en">Open Dec 25 Update &rarr;</span><span class="lang-zh">打开 12 月 25 日更新 &rarr;</span></span>
+        <span class="hint">Paper Table 3 (10/15 Audited) &middot; 4 Key Scientific Insights</span>
+      </div>
+    </a>
+
+    <a class="card" href="./Dec_21_project_update.html">
       <div class="card-top">
         <span class="card-title"><span class="lang-en">Dec 21, 2026 &mdash; Milestone Report (16K Main Table &amp; 5-Paradigm Baselines Complete)</span><span class="lang-zh">2026 年 12 月 21 日 &mdash; 阶段报告（16K 论文主表与五大官方基线全量收官）</span></span>
-        <span class="badge new"><span class="lang-en">Latest Report</span><span class="lang-zh">最新报告</span></span>
+        <span class="badge ok"><span class="lang-en">Table 1 Locked</span><span class="lang-zh">主表定稿</span></span>
       </div>
       <p class="card-desc lang-en">Full validation milestone: faithful official-codebase adaptation of all 5 published paradigms (<code>KIVI</code>, <code>TurboQuant</code>, <code>BreadthKV</code>, <code>DuoAttention</code>, <code>R-KV</code>, <code>StreamingLLM</code>), complete multi-point 16K Main Table (<strong>24/24 Wave 1+2</strong>) &amp; 8K sweep (16/16), 16K endogenous CoT-bloat proof, and steady submission roadmap.</p>
       <p class="card-desc lang-zh">完整阶段收官报告：五大已发表范式官方源码忠实改编与逐位验证、完整多点 16K 论文主表（<strong>24/24 Wave 1+2</strong>）与 8K 全量扫点（16/16）、16K 思考膨胀悖论实证，以及稳步推进的投稿补丁路线图。</p>
