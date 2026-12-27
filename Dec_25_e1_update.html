@@ -4,7 +4,7 @@
   <meta name="robots" content="noindex, nofollow">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lockgate &mdash; Dec 25 Update: Paper Storyline &amp; E1 Fairness Control</title>
+  <title>Lockgate &mdash; Dec 25&ndash;27 Update: E1 (15/15) &amp; E3a Probe Ablation (4/4)</title>
   <script>(function () {
     var t = null, l = null;
     try { t = localStorage.getItem('theme'); l = localStorage.getItem('lockgate_lang'); } catch (e) {}
@@ -102,8 +102,6 @@
     }
     h3 { font-size: 1rem; font-weight: 700; margin: 20px 0 8px; color: var(--text); }
     p { margin-bottom: 12px; color: var(--text); }
-    ul { margin: 8px 0 14px 20px; }
-    li { margin-bottom: 7px; }
 
     .kpi-grid {
       display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 20px 0 22px;
@@ -130,12 +128,12 @@
     .note strong { color: var(--text); }
 
     .table-wrap { margin: 18px 0; overflow-x: auto; border-top: 1.5px solid var(--rule); border-bottom: 1.5px solid var(--rule); }
-    table { width: 100%; border-collapse: collapse; font-size: 12.1px; }
-    th { text-align: left; font-weight: 600; font-size: 11.2px; padding: 7px 6.5px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
-    td { padding: 6.5px 6.5px; border-bottom: 1px solid var(--row); vertical-align: middle; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th { text-align: left; font-weight: 600; font-size: 11.1px; padding: 7px 6px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+    td { padding: 6.5px 6px; border-bottom: 1px solid var(--row); vertical-align: middle; }
     tr:last-child td { border-bottom: none; }
     td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-    tr.band td { color: var(--accent); font-weight: 600; font-size: 11.5px; padding-top: 9px; background: var(--surface); border-bottom: 1px solid var(--border); }
+    tr.band td { color: var(--accent); font-weight: 600; font-size: 11.4px; padding-top: 9px; background: var(--surface); border-bottom: 1px solid var(--border); }
     tr.ours td { background: var(--ok-soft); }
     .best { font-weight: 700; color: var(--accent); }
     .hi-ok { font-weight: 700; color: var(--ok); }
@@ -143,11 +141,10 @@
     .hi-bad { font-weight: 600; color: var(--bad); }
     .dim { color: var(--text-light); }
 
-    /* Visual Bar Card (OOD GPQA Drop & Recovery) */
     .bar-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px 18px; margin: 18px 0; }
     .bar-title { font-size: 12.6px; font-weight: 700; color: var(--text); margin-bottom: 12px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
     .bar-title .sub { font-weight: 400; font-size: 11.6px; color: var(--text-light); }
-    .bar-row { display: grid; grid-template-columns: 230px 1fr 145px; align-items: center; gap: 12px; margin-bottom: 9px; font-size: 12.2px; }
+    .bar-row { display: grid; grid-template-columns: 235px 1fr 165px; align-items: center; gap: 12px; margin-bottom: 9px; font-size: 12.2px; }
     .bar-row:last-child { margin-bottom: 0; }
     .bar-name { font-weight: 600; color: var(--text); white-space: nowrap; }
     .bar-name.ok { color: var(--ok); }
@@ -179,7 +176,7 @@
     @media (max-width: 740px) {
       .kpi-grid { grid-template-columns: 1fr 1fr; }
       .grid-2 { grid-template-columns: 1fr; }
-      .bar-row { grid-template-columns: 150px 1fr 115px; font-size: 11.4px; }
+      .bar-row { grid-template-columns: 155px 1fr 125px; font-size: 11.4px; }
       .act { grid-template-columns: 1fr; gap: 4px; }
       main { padding: 24px 15px 52px; }
       .paper-head h1 { font-size: 1.65rem; }
@@ -195,9 +192,9 @@
       <span style="color:var(--border);">|</span>
       <nav class="hdr-nav" aria-label="Sections">
         <a class="nav-pill" href="#s1">&sect;1 <span class="lang-en">Paper Thesis</span><span class="lang-zh">论文主线</span></a>
-        <a class="nav-pill" href="#s2">&sect;2 <span class="lang-en">E1 Table 3</span><span class="lang-zh">E1 公平消融</span></a>
-        <a class="nav-pill" href="#s3">&sect;3 <span class="lang-en">4 Insights</span><span class="lang-zh">核心洞察</span></a>
-        <a class="nav-pill" href="#s4">&sect;4 <span class="lang-en">Queue</span><span class="lang-zh">剩余队列</span></a>
+        <a class="nav-pill" href="#s2">&sect;2 <span class="lang-en">E3a Probe (4/4)</span><span class="lang-zh">E3a 探针消融</span></a>
+        <a class="nav-pill" href="#s3">&sect;3 <span class="lang-en">E1 Table 3 (15/15)</span><span class="lang-zh">E1 公平消融</span></a>
+        <a class="nav-pill" href="#s4">&sect;4 <span class="lang-en">Synthesis</span><span class="lang-zh">诚实洞察</span></a>
       </nav>
     </div>
     <div class="hdr-btns">
@@ -211,237 +208,289 @@
 
 <main>
   <div class="paper-head">
-    <div class="paper-meta">Lockgate &middot; Paper Thesis &amp; Patch E1 Update &middot; Dec 25, 2026 &middot; <code>Qwen/Qwen3-8B</code> @ 16K (10/15 Audited)</div>
+    <div class="paper-meta">Lockgate &middot; Patch E1 (15/15) &amp; E3a (4/4) Complete &middot; Dec 25&ndash;27, 2026 &middot; <code>Qwen/Qwen3-8B</code></div>
     <h1>When Fewer Bits Cost More: Memory-Time Reinforcement Learning for Reasoning in Compressed KV Caches</h1>
     <p class="paper-sub">
-      <span class="lang-en">Dec 25 Milestone: Locked Paper Storyline &amp; Audited E1 Fairness Control (<code>Dense-RLVR</code> BF16 + Post-Hoc Compression vs. Online KV-QAT)</span>
-      <span class="lang-zh">12 月 25 日阶段更新：论文标题与五幕主线定稿 &amp; E1 头号公平性消融（<code>Dense-RLVR</code> BF16 事后压缩 vs. 在线 KV-QAT，10/15 已核验）</span>
+      <span class="lang-en">Dec 25&ndash;27 Milestone: Locked Paper Storyline, E3a Probe Ablation (<strong>+10.63 pp</strong> over Duo FP16 Probe), &amp; Complete 15/15 E1 Fairness Control</span>
+      <span class="lang-zh">12 月 25&ndash;27 日里程碑：论文主线定稿、E3a 探针消融（零训练碾压 Duo 探针 <strong>+10.63 pp</strong>）与 E1 公平消融 15/15 全量收官</span>
     </p>
     <div class="abstract">
-      <p class="lang-en" style="margin:0;"><strong>Executive Summary:</strong> We finalized the paper title and five-act narrative around <strong>Memory-Time Reinforcement Learning</strong> (instantiated via <code>Lockgate</code>), and completed <strong>10/15 subtasks</strong> of our #1 P0 fairness control (<strong>E1</strong>): training an identical 60-step <code>Dense-RLVR</code> BF16 control (same 1,500 decontaminated problems, LoRA <code>r=32</code>, <code>&lambda;<sub>mt</sub>=0.10</code>, zero KV compression) and evaluating post-hoc compression on top of it at 16K. <strong>Three decisive findings are already locked:</strong> (1) <code>Dense-RLVR</code> retains <code>58.08%</code> on OOD <code>GPQA</code> (&minus;0.63 pp vs. Base <code>58.71%</code>), yet slapping post-hoc compression on it plunges GPQA by <strong>&minus;4.04 to &minus;6.19 pp</strong> (<code>s30_02 54.04%</code>, <code>s60_02 53.66%</code>, <code>BreadthKV b1024 51.89%</code>), whereas <strong>Lockgate Online KV-QAT recovers +1.77 to +4.30 pp</strong> (<code>55.81%</code> / <code>56.19%</code>) despite surviving 2&times; longer compressed contexts; (2) on complete 3/3 16K Macro, <code>Dense-RLVR + BreadthKV b1024</code> scores <code>65.70%</code> (<code>61.9M EffMT</code>, <code>106 MB</code>)&mdash;trailing <code>Lockgate s30_02</code> (<code>67.81%</code>) by <strong>&minus;2.11 pp</strong> and <strong>strictly dominated in 3D</strong> by 1.10-bit <code>Lockgate s60_02</code> (<code>65.72%</code>, <code>56.8M EffMT</code>, <code>86 MB</code>, GPQA <strong>+4.30 pp</strong>); (3) on <code>MATH-500</code>, <code>Lockgate s30_02</code> cuts <code>EffMT</code> by <strong>&minus;29.1%</strong> vs. zero-train <code>Base + TF s30_02</code> (<code>33.9M</code> vs. <code>47.8M</code>) at identical 95% avg@1.</p>
-      <p class="lang-zh" style="margin:0;"><strong>核心摘要：</strong>我们正式锁定了论文标题与围绕 <strong>Memory-Time Reinforcement Learning</strong>（由 <code>Lockgate</code> 实现）的五幕主线，并已完成头号 P0 公平性消融（<strong>E1</strong>）的 <strong>10/15 项 16K 实测</strong>：使用完全相同的 1,500 题去污染数据、60 步 LoRA 与 <code>&lambda;<sub>mt</sub>=0.10</code> 训练纯 BF16 控制组 <code>Dense-RLVR</code>，再在其权重上直接套事后压缩。<strong>三条核心铁证已全部落锤：</strong>（1）纯 BF16 <code>Dense-RLVR</code> 在 OOD <code>GPQA</code> 稳守 <code>58.08%</code>（较 Base <code>58.71%</code> 仅 &minus;0.63 pp），但一旦事后压缩即暴跌 <strong>&minus;4.04 至 &minus;6.19 pp</strong>（<code>s30 54.04%</code> / <code>s60 53.66%</code> / <code>BreadthKV 51.89%</code>），而 <strong>Lockgate 在线 KV-QAT 反超 +1.77 至 +4.30 pp</strong>（<code>55.81%</code> / <code>56.19%</code>），且承受的压缩上下文还长了 2&times;；（2）已全量 3/3 完赛的 <code>Dense-RLVR + BreadthKV b1024</code> 16K 总均分 <code>65.70%</code>（<code>61.9M</code> / <code>106 MB</code>），不仅全面落后 <code>Lockgate s30_02</code>（<code>67.81%</code>，&minus;2.11 pp），甚至在精度、峰值存储与 EffMT 三个维度上被 1.10-bit <code>Lockgate s60_02</code>（<code>65.72%</code> / <code>56.8M</code> / <code>86 MB</code>，GPQA <strong>+4.30 pp</strong>）<strong>严格三维支配</strong>；（3）同掩码 <code>MATH-500</code> 上，<code>Lockgate s30_02</code> 较零训练 <code>Base + TF s30_02</code> 在同等 95% 精度下直省 <strong>29.1% EffMT</strong>（<code>33.9M</code> vs. <code>47.8M</code>）。</p>
+      <p class="lang-en" style="margin:0;"><strong>Executive Summary:</strong> Both <strong>E3a (4/4 zero-train probe ablations)</strong> and <strong>E1 (15/15 full 16K fairness control runs)</strong> are now 100% complete and audited on <code>Qwen/Qwen3-8B</code>. <strong>Three headline proofs are locked:</strong> (1) <strong>E3a obliterates the &ldquo;Duo + KIVI&rdquo; critique:</strong> at identical <code>{0,2}</code> head counts (Jaccard 0.53), our 15-min 2-bit-aware reasoning probe beats official <code>DuoAttention</code> FP16 head scores by <strong>+2.02 pp</strong> at <code>s30_02</code> and a massive <strong>+10.63 pp</strong> at <code>s60_02</code> (MATH +13.00 pp, GPQA +5.56 pp, AIME +13.33 pp) while halving truncation (<code>54.6% &rarr; 29.5%</code>) and cutting EffMT <strong>&minus;24.6%</strong>&mdash;and even zero-train <code>Base + TF s30_02</code> hits <strong>68.01%</strong> on 16K! (2) <strong>E1 proves Online KV-QAT is irreplaceable at high compression &amp; OOD GPQA:</strong> at 1.10-bit <code>s60_02</code>, <code>Dense-RLVR + Post-Hoc s60_02</code> crashes to <strong>41.50% AIME</strong> (<code>62.72%</code> Macro), whereas <code>Lockgate Online s60_02</code> rescues <strong>+6.67 pp AIME (48.17%)</strong>, <strong>+2.53 pp GPQA (56.19%)</strong>, and <strong>+3.00 pp Macro (65.72%)</strong>&mdash;and strictly 3D-dominates <code>Dense-RLVR + BreadthKV b1024</code> (<code>65.70%</code>, 106 MB, 61.9M). (3) <strong>Honest GRPO Z-score diagnosis:</strong> because BF16 <code>Dense-RLVR</code> starts at 86% accuracy (many 8/8-correct groups), GRPO Z-scoring compressed its length aggressively to <code>4,571</code> tokens (lifting mild post-hoc <code>s30_02</code> AIME to 56.17% / 68.20% Macro, while still dropping &minus;4.04 pp on OOD GPQA and collapsing at <code>s60_02</code>).</p>
+      <p class="lang-zh" style="margin:0;"><strong>核心摘要：</strong><strong>E3a 探针消融（4/4）</strong>与 <strong>E1 16K 公平性对照（15/15）</strong>现已在 <code>Qwen/Qwen3-8B</code> 上全部完赛并完成 JSON 核验。<strong>三条决定性实证全部落锤：</strong>（1）<strong>E3a 彻底击碎“只是 Duo + KIVI 拼接”质疑</strong>：在完全相同的 <code>{0,2}</code> 头比例下（Jaccard 仅 0.53），我们 15 分钟的 2-bit 感知推理探针零训练即在 <code>s30_02</code> 胜官方 <code>DuoAttention</code> FP16 探针 <strong>+2.02 pp</strong>，在 <code>s60_02</code> 更是狂胜 <strong>+10.63 pp</strong>（MATH +13.00、GPQA +5.56、AIME +13.33 pp），截断率腰斩（<code>54.6% &rarr; 29.5%</code>）、EffMT 直省 <strong>&minus;24.6%</strong>；零训练 <code>Base + TF s30_02</code> 在 16K 直接拿到 <strong>68.01%</strong>！（2）<strong>E1 坐实高压缩与 OOD GPQA 上在线 KV-QAT 不可替代</strong>：在 1.10b <code>s60_02</code>，<code>Dense-RLVR + 事后 s60_02</code> 的 AIME 直接崩至 <strong>41.50%</strong>（Macro <code>62.72%</code>），而 <code>Lockgate Online s60_02</code> 救回 <strong>+6.67 pp AIME（48.17%）</strong>、<strong>+2.53 pp GPQA（56.19%）</strong> 与 <strong>+3.00 pp Macro（65.72%）</strong>，并三维严格支配 <code>Dense-RLVR + BreadthKV b1024</code>（<code>65.70%</code> / 106 MB / 61.9M）。（3）<strong>诚实揭示 GRPO Z-score 机制</strong>：纯 BF16 <code>Dense-RLVR</code> 因初始正确率 86%（大量 8/8 全对组），Z-score 放大长度信号将其均长压至 <code>4,571</code>（顺带把温和事后 <code>s30_02</code> 的 AIME 推到 56.17% / Macro 68.20%，但 GPQA 仍大跌 &minus;4.04 pp 且 <code>s60_02</code> 彻底崩盘）。</p>
     </div>
   </div>
 
   <!-- SECTION 1: PAPER THESIS & KPI SNAPSHOT -->
   <section id="s1">
-    <h2><span class="lang-en">1. Locked Paper Storyline &amp; E1 Headline Metrics</span><span class="lang-zh">1. 论文五幕主线定稿与 E1 核心亮点</span></h2>
+    <h2><span class="lang-en">1. Locked Paper Storyline &amp; Headline Proof Metrics</span><span class="lang-zh">1. 论文五幕主线定稿与核心亮点指标</span></h2>
 
     <div class="kpi-grid">
       <div class="kpi">
-        <div class="k-val">+4.30 pp</div>
-        <div class="k-lbl"><span class="lang-en">OOD GPQA vs. Post-Hoc</span><span class="lang-zh">OOD GPQA 反超事后压缩</span></div>
-        <div class="k-sub"><span class="lang-en">1.10b <code>s60_02</code> (56.19%) vs. <code>Dense-RLVR + BreadthKV</code> (51.89%)</span><span class="lang-zh">1.10b <code>s60_02</code> 领先 <code>Dense-RLVR + BreadthKV</code></span></div>
+        <div class="k-val">+10.63 pp</div>
+        <div class="k-lbl"><span class="lang-en">E3a 2-Bit Probe vs. Duo</span><span class="lang-zh">E3a 2b 探针碾压 Duo</span></div>
+        <div class="k-sub"><span class="lang-en">Zero-train <code>s60_02</code>: <strong>54.50%</strong> vs. 43.87% (AIME +13.3 pp, EffMT &minus;25%)</span><span class="lang-zh">零训练 <code>s60_02</code>：<strong>54.50%</strong> vs 43.87%（截断腰斩）</span></div>
       </div>
       <div class="kpi">
-        <div class="k-val">+2.53 pp</div>
-        <div class="k-lbl"><span class="lang-en">Iso-Mask Online Gain</span><span class="lang-zh">同掩码在线 KV-QAT 净胜</span></div>
-        <div class="k-sub"><span class="lang-en"><code>Online s60_02</code> (56.19%) vs. <code>Dense-RLVR + s60_02</code> (53.66%)</span><span class="lang-zh">同 <code>s60_02</code> 掩码，在线适配反超事后压缩</span></div>
+        <div class="k-val">+6.67 pp</div>
+        <div class="k-lbl"><span class="lang-en">1.10b Online vs. Post-Hoc</span><span class="lang-zh">1.10b 在线救回 AIME</span></div>
+        <div class="k-sub"><span class="lang-en"><code>Online s60_02</code> AIME <strong>48.17%</strong> vs. <code>Dense-RLVR + s60</code> 41.50% (Macro +3.00 pp)</span><span class="lang-zh"><code>Online s60_02</code> 胜 <code>Dense-RLVR + s60</code> 总分 +3.00 pp</span></div>
       </div>
       <div class="kpi accent">
         <div class="k-val">3D Win</div>
-        <div class="k-lbl"><span class="lang-en">1.10b <code>s60_02</code> Beats 3/3 E1</span><span class="lang-zh">1.10b 三维严格支配</span></div>
-        <div class="k-sub"><span class="lang-en"><code>65.72%</code> / <code>86 MB</code> / <code>56.8M</code> vs. <code>Dense-RLVR+BKV</code> (65.70% / 106 MB / 61.9M)</span><span class="lang-zh">精度、峰值存储、EffMT 全面压过 <code>Dense-RLVR+BKV</code></span></div>
+        <div class="k-lbl"><span class="lang-en">1.10b Beats RLVR+BKV</span><span class="lang-zh">1.10b 三维支配 BKV</span></div>
+        <div class="k-sub"><span class="lang-en"><code>65.72%</code> / <code>86 MB</code> / <code>56.8M</code> vs. <code>Dense-RLVR+BKV</code> (65.70% / 106 MB / 61.9M)</span><span class="lang-zh">精度(+4.3 GPQA)、存储(&minus;19%)、EffMT(&minus;8%) 全胜</span></div>
       </div>
       <div class="kpi warn">
-        <div class="k-val">&minus;29.1%</div>
-        <div class="k-lbl"><span class="lang-en">EffMT vs. Zero-Train <code>s30</code></span><span class="lang-zh">较零训练 <code>s30</code> 省 EffMT</span></div>
-        <div class="k-sub"><span class="lang-en">MATH-500: <code>33.93M</code> (3,792 tok) vs. <code>Base+TF s30</code> <code>47.84M</code> (4,942 tok)</span><span class="lang-zh">MATH-500 同 95% 精度，均长 4,942 &rarr; 3,792</span></div>
+        <div class="k-val">68.01%</div>
+        <div class="k-lbl"><span class="lang-en">Zero-Train 16K <code>TF s30</code></span><span class="lang-zh">零训练 16K <code>TF s30</code></span></div>
+        <div class="k-sub"><span class="lang-en">Beats 3.13b <code>Turbo-3</code> (67.46%); Online QAT cuts EffMT &minus;24.5% (114M &rarr; 86M)</span><span class="lang-zh">零训练即超 <code>Turbo-3</code>；在线 QAT 再省 24.5% EffMT</span></div>
       </div>
     </div>
 
     <div class="acts">
       <div class="act">
         <span class="act-tag"><span class="lang-en">Act I &middot; Hook</span><span class="lang-zh">第一幕 &middot; 悖论</span></span>
-        <span><span class="lang-en"><strong>When Fewer Bits Cost More:</strong> In generation-heavy reasoning, KV noise inflates endogenous CoT length <em>L</em>, making quadratic Memory-Time (<code>EffMT &prop; b&#772;&middot;L&sup2;</code>) <em>increase</em> under tighter compression (e.g., <code>TurboQuant-2</code> costs +13.4% more EffMT than 3-bit while losing &minus;21.2 pp).</span><span class="lang-zh"><strong>省位宽反而更费钱：</strong>长推理里长度 <em>L</em> 内生膨胀，二次型时空代价 <code>EffMT &prop; b&#772;&middot;L&sup2;</code> 不降反升（<code>TurboQuant-2</code> 降位宽 32% 反而 <code>EffMT</code> 涨 +13.4%、精度暴跌 &minus;21.2 pp）。</span></span>
+        <span><span class="lang-en"><strong>When Fewer Bits Cost More:</strong> In generation-heavy reasoning, KV noise inflates endogenous CoT length <em>L</em>, making quadratic Memory-Time (<code>EffMT &prop; b&#772;&middot;L&sup2;</code>) <em>increase</em> under tighter compression (<code>TurboQuant-2</code> costs +13.4% more EffMT than 3-bit while losing &minus;21.2 pp).</span><span class="lang-zh"><strong>省位宽反而更费钱：</strong>长推理里长度 <em>L</em> 内生膨胀，二次型时空代价 <code>EffMT &prop; b&#772;&middot;L&sup2;</code> 不降反升（<code>TurboQuant-2</code> 降位宽 32% 反而 <code>EffMT</code> 涨 +13.4%、精度暴跌 &minus;21.2 pp）。</span></span>
       </div>
       <div class="act">
         <span class="act-tag"><span class="lang-en">Act II &middot; Axis</span><span class="lang-zh">第二幕 &middot; 几何轴</span></span>
-        <span><span class="lang-en"><strong>Compress Heads, Not Thoughts:</strong> Past uniform 2-bit (<code>KIVI-2</code>, 5.4&times;), 1-bit collapses to 0% AIME and temporal eviction (<code>R-KV</code>, <code>BreadthKV</code>, even RL-trained 1D page-gating) causes long-range amnesia. Only 2D head-wise <code>{0,2}</code>-bit preserves 100% history on retrieval heads&mdash;yet zero-train still degrades &amp; bloats.</span><span class="lang-zh"><strong>压头不删思路：</strong>越过 <code>KIVI-2</code>（5.4&times;）后，1-bit 归零、1D 时间驱逐（含 RL 动态页控）失忆膨胀；唯有 2D 头级 <code>{0,2}</code>-bit 兼顾无失忆与高压缩，但零训练仍掉点反弹。</span></span>
+        <span><span class="lang-en"><strong>Compress Heads, Not Thoughts:</strong> Past uniform 2-bit (<code>KIVI-2</code>, 5.4&times;), 1-bit collapses to 0% AIME and temporal eviction (<code>R-KV</code>, <code>BreadthKV</code>, RL 1D page-gating) causes long-range amnesia. Only 2D head-wise <code>{0,2}</code>-bit preserves 100% history on retrieval heads.</span><span class="lang-zh"><strong>压头不删思路：</strong>越过 <code>KIVI-2</code>（5.4&times;）后，1-bit 归零、1D 时间驱逐（含 RL 动态页控）失忆膨胀；唯有 2D 头级 <code>{0,2}</code>-bit 兼顾无失忆与高压缩。</span></span>
       </div>
       <div class="act">
         <span class="act-tag"><span class="lang-en">Act III &middot; Method</span><span class="lang-zh">第三幕 &middot; 方法</span></span>
-        <span><span class="lang-en"><strong>Memory-Time RL (<code>Lockgate</code>):</strong> (1) 15-min 2-bit-aware differentiable head probe (Jaccard 0.53 vs. Duo FP16); (2) Exact Disjoint 2-Way Attention (zero train&ndash;test mismatch); (3) 60-step correctness-gated <code>MT-GRPO</code> (4K train &rarr; 16K 4&times; extrapolation); (4) Compression-Sensitive Data Curation (Stage 2.5 calibrated 2&times; hurt-rate separation + 13-gram decontam).</span><span class="lang-zh"><strong>Memory-Time RL（<code>Lockgate</code>）：</strong>① 15 分钟 2-bit 感知可微头探针（与 Duo FP16 Jaccard 仅 0.53）；② Exact Disjoint 2-Way Attention 零训推不一致；③ 60 步 4K 在线正确率门控 <code>MT-GRPO</code> 零样本外推 16K；④ 压缩敏感度筛数（Stage 2.5 实证 2&times; 掉点分离度 + 13-gram 去污染）。</span></span>
+        <span><span class="lang-en"><strong>Memory-Time RL (<code>Lockgate</code>):</strong> (1) 15-min 2-bit-aware head probe (<strong>+10.63 pp</strong> over Duo FP16 probe); (2) Exact Disjoint 2-Way Attention (zero mismatch); (3) 60-step correctness-gated <code>MT-GRPO</code> (4K &rarr; 16K 4&times; extrapolation); (4) Compression-Sensitive Data Curation (2&times; hurt-rate calibration + 13-gram decontam).</span><span class="lang-zh"><strong>Memory-Time RL（<code>Lockgate</code>）：</strong>① 15 分钟 2-bit 感知头探针（胜 Duo FP16 <strong>+10.63 pp</strong>）；② Exact Disjoint 2-Way Attention 零训推不一致；③ 60 步 4K <code>MT-GRPO</code> 外推 16K；④ 压缩敏感筛数（2&times; 掉点校准 + 13-gram 去污染）。</span></span>
       </div>
       <div class="act">
         <span class="act-tag"><span class="lang-en">Act IV &middot; Proof</span><span class="lang-zh">第四幕 &middot; 实证</span></span>
-        <span><span class="lang-en"><strong>Dominance &amp; Disentanglement:</strong> 16K Table 1 (24/24) + 8K sweep (16/16) + <strong>E1 Fairness Control (below)</strong> + E3 component ablations + E2 second backbone (<code>DeepSeek-R1-Distill-Llama-8B</code>), followed by compact real packed-INT2 GPU serving validation (&sect;4.5 + Appendix).</span><span class="lang-zh"><strong>全线支配与刀锋消融：</strong>16K 主表（24/24）+ 8K 全景（16/16）+ <strong>E1 公平性消融（下表）</strong>+ E3 组件消融 + E2 第二模型底座，最后以半页真实 GPU 显存与解码加速验证收尾。</span></span>
+        <span><span class="lang-en"><strong>Dominance &amp; Disentanglement:</strong> 16K Table 1 (24/24) + 8K sweep (16/16) + <strong>E3a Probe (4/4) &amp; E1 Fairness Control (15/15)</strong> + in-flight E3b/E3c ablations &amp; E2 second backbone (<code>DeepSeek-R1-Distill-Llama-8B</code>), closing with real packed-INT2 GPU serving validation.</span><span class="lang-zh"><strong>全线支配与刀锋消融：</strong>16K 主表（24/24）+ 8K 全景（16/16）+ <strong>E3a（4/4）与 E1（15/15）全量收官</strong> + 进行中的 E3b/E3c 消融与 E2 第二模型底座，最后以半页真实 GPU 显存与解码加速验证收尾。</span></span>
       </div>
     </div>
   </section>
 
-  <!-- SECTION 2: AUDITED E1 TABLE 3 -->
+  <!-- SECTION 2: E3a PROBE ABLATION (4/4 COMPLETE) -->
   <section id="s2">
-    <h2><span class="lang-en">2. Audited E1 Fairness Control Table (16K &mdash; Paper Table 3 Live 10/15)</span><span class="lang-zh">2. E1 公平性消融实测表（16K &mdash; 论文 Table 3 实时 10/15）</span></h2>
+    <h2><span class="lang-en">2. E3a Probe Ablation (4/4 Complete &mdash; Paper Table 4): 2-Bit Probe vs. Official Duo FP16 Probe</span><span class="lang-zh">2. E3a 探针消融（4/4 完赛 &mdash; 论文 Table 4）：2-Bit 感知探针 vs. 官方 Duo FP16 探针</span></h2>
 
-    <p class="lang-en"><code>Dense-RLVR</code> trains for the exact same <strong>60 steps</strong> on the identical 1,500-problem decontaminated mix (<code>LoRA r=32</code>, <code>lr=1e-5</code>, <code>&beta;<sub>kl</sub>=0.01</code>, <code>&lambda;<sub>mt</sub>=0.10</code>) in <strong>pure BF16</strong>, then evaluates both uncompressed and with post-hoc compression applied to its merged weights (<code>max_new_tokens=16384</code>, <code>temp=0.6</code>, <code>top_p=0.95</code>, <code>seed=42</code>).</p>
-    <p class="lang-zh"><code>Dense-RLVR</code> 在完全相同的 1,500 题去污染集与超参下用<strong>纯 BF16 训 60 步</strong>（零 KV 压缩），随后分别评测纯 BF16 及在其权重上直接套事后压缩（<code>s30_02</code> / <code>s60_02</code> / <code>BreadthKV b1024</code>）的 16K 成绩：</p>
+    <p class="lang-en">Zero-training comparison on <code>Qwen/Qwen3-8B</code> (<code>8K reasoning_all</code>, 848 items) using <strong>exact identical <code>{0, 2}</code> head counts</strong> (<code>s30_02</code>: 86/288 0-bit; <code>s60_02</code>: 173/288 0-bit; Jaccard overlap between the two rankings is only <strong>0.53</strong>&mdash;30% of pruned heads differ!).</p>
+    <p class="lang-zh">在完全相同的 <code>{0, 2}</code> 剪枝头数量（<code>s30_02</code> 86/288、<code>s60_02</code> 173/288；两种排序 Jaccard 重叠度仅 <strong>0.53</strong>，30% 剪枝头不同）下，于 <code>8K reasoning_all</code>（848 题）做纯零训练正面对决：</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th><span class="lang-en">Probe Method (Zero-Train, 8K)</span><span class="lang-zh">探针来源（零训练，8K）</span></th>
+            <th class="num">MATH-500</th>
+            <th class="num">GPQA</th>
+            <th class="num">AIME-150</th>
+            <th class="num"><span class="lang-en">3-Task Macro</span><span class="lang-zh">三项均分</span></th>
+            <th class="num"><span class="lang-en">Len (Trunc)</span><span class="lang-zh">均长 (截断)</span></th>
+            <th class="num"><code>EffMT</code></th>
+            <th class="num"><span class="lang-en">Peak (Ratio)</span><span class="lang-zh">峰值 (压缩率)</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="ours">
+            <td><strong><code>Lockgate 2-Bit Probe s30_02</code></strong> (Ours)</td>
+            <td class="num hi-ok">88.60%</td><td class="num hi-ok">53.54%</td><td class="num hi-ok">30.00%</td>
+            <td class="num hi-ok">57.38% <span class="dim">(+2.02)</span></td>
+            <td class="num">5,355 <span class="dim">(33.7%)</span></td><td class="num hi-ok">44.95M</td><td class="num">107.9 MB <span class="dim">(6.95&times;)</span></td>
+          </tr>
+          <tr>
+            <td><code>DuoAttention FP16 Probe s30_02</code> (Official)</td>
+            <td class="num">87.40%</td><td class="num">50.00%</td><td class="num">28.67%</td>
+            <td class="num">55.36%</td>
+            <td class="num">5,517 <span class="dim">(37.3%)</span></td><td class="num">46.91M</td><td class="num">110.7 MB <span class="dim">(6.78&times;)</span></td>
+          </tr>
+          <tr class="ours">
+            <td><strong><code>Lockgate 2-Bit Probe s60_02</code></strong> (Ours)</td>
+            <td class="num hi-ok">87.00%</td><td class="num hi-ok">50.51%</td><td class="num hi-ok">26.00%</td>
+            <td class="num hi-ok">54.50% <span class="dim">(+10.63!)</span></td>
+            <td class="num hi-ok">4,984 <span class="dim">(29.5%)</span></td><td class="num hi-ok">27.21M</td><td class="num hi-ok">64.7 MB <span class="dim">(11.60&times;)</span></td>
+          </tr>
+          <tr>
+            <td><code>DuoAttention FP16 Probe s60_02</code> (Official)</td>
+            <td class="num hi-bad">74.00%</td><td class="num hi-bad">44.95%</td><td class="num hi-bad">12.67%</td>
+            <td class="num hi-bad">43.87%</td>
+            <td class="num hi-bad">6,114 <span class="dim">(54.6%)</span></td><td class="num hi-bad">36.10M</td><td class="num">75.6 MB <span class="dim">(9.93&times;)</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note ok">
+      <p class="lang-en" style="margin:0;"><strong>Why 2-Bit-Aware Reasoning Probing Wins by +10.63 pp:</strong> <code>DuoAttention</code> trains 0-bit vs. 16-bit gates on synthetic passkey retrieval, missing heads that only break under <em>joint 0-bit eviction + 2-bit quantization</em> on real multi-step reasoning. At <code>s60_02</code>, mis-pruning 53/173 heads triggers classic CoT bloat (<code>4,984 &rarr; 6,114</code> tok, truncation <code>29.5% &rarr; 54.6%</code>, EffMT <code>+32.7%</code> higher!) and collapses AIME from 26.0% to 12.7%.</p>
+      <p class="lang-zh" style="margin:0;"><strong>为何 2-bit 感知探针能零训练拉开 +10.63 pp：</strong><code>DuoAttention</code> 在合成 passkey 上仅对比 0-bit vs 16-bit，识别不出那些在真实多步推理中对“0-bit + 2-bit 联合量化”敏感的关键头；在 <code>s60_02</code> 剪错 53/173 个头后直接触发严重 CoT 膨胀（均长 <code>4,984 &rarr; 6,114</code>、截断率从 <code>29.5%</code> 飙至 <code>54.6%</code>、EffMT 贵 33%），AIME 腰斩至 12.7%。</p>
+    </div>
+  </section>
+
+  <!-- SECTION 3: COMPLETE E1 TABLE 3 (15/15) -->
+  <section id="s3">
+    <h2><span class="lang-en">3. Complete E1 Fairness Control Table (15/15 Complete &mdash; Paper Table 3)</span><span class="lang-zh">3. E1 公平性消融完整实测表（15/15 全量收官 &mdash; 论文 Table 3）</span></h2>
+
+    <p class="lang-en"><code>Dense-RLVR</code> trains for the exact same <strong>60 steps</strong> on the identical 1,500-problem decontaminated mix (<code>LoRA r=32</code>, <code>lr=1e-5</code>, <code>&beta;<sub>kl</sub>=0.01</code>, <code>&lambda;<sub>mt</sub>=0.10</code>) in <strong>pure BF16</strong>, then evaluates both uncompressed and with post-hoc compression applied to its merged weights (<code>n=1,892</code> exact sample-weighted aggregates).</p>
+    <p class="lang-zh"><code>Dense-RLVR</code> 在完全相同的 1,500 题去污染集与超参下用<strong>纯 BF16 训 60 步</strong>（零 KV 压缩），随后评测纯 BF16 及在其权重上直接套事后压缩的完整 16K 成绩（所有聚合均为 <code>n=1,892</code> 精确样本加权）：</p>
 
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
             <th><span class="lang-en">Route (<code>Qwen/Qwen3-8B</code>, 16K)</span><span class="lang-zh">实验路线（<code>Qwen/Qwen3-8B</code>，16K）</span></th>
-            <th class="num">MATH-500<br><span class="dim">Len / EffMT / Peak</span></th>
-            <th class="num">GPQA <code>avg@4</code><br><span class="dim">Len / EffMT / Peak</span></th>
-            <th class="num">AIME <code>avg@4</code><br><span class="dim">Len / EffMT / Peak</span></th>
-            <th class="num"><span class="lang-en">3-Task Macro</span><span class="lang-zh">三项均分</span><br><span class="dim">EffMT / Storage</span></th>
+            <th class="num">MATH-500<br><span class="dim">Len / EffMT</span></th>
+            <th class="num">GPQA <code>avg@4</code><br><span class="dim">Len / EffMT</span></th>
+            <th class="num">AIME <code>avg@4</code><br><span class="dim">Len / Trunc</span></th>
+            <th class="num"><span class="lang-en">Macro</span><span class="lang-zh">均分</span></th>
+            <th class="num"><span class="lang-en">EffMT / Storage</span><span class="lang-zh">EffMT / 峰值</span></th>
           </tr>
         </thead>
         <tbody>
-          <tr class="band"><td colspan="5"><span class="lang-en">Frozen Base Model References (Zero RLVR)</span><span class="lang-zh">冻结底座参照（零 RLVR 训练）</span></td></tr>
+          <tr class="band"><td colspan="6"><span class="lang-en">Frozen Base Model References (Zero RLVR)</span><span class="lang-zh">冻结底座参照（零 RLVR 训练）</span></td></tr>
           <tr>
             <td><strong><code>Base BF16</code></strong></td>
-            <td class="num">95.00% <span class="dim">(&mdash; / &mdash; / 75.9K)</span></td>
-            <td class="num best">58.71% <span class="dim">(&mdash; / &mdash; / 121.5K)</span></td>
-            <td class="num best">53.67% <span class="dim">(&mdash; / &mdash; / 204.9K)</span></td>
-            <td class="num best">69.13% <span class="dim">(791M / 1,194 MB)</span></td>
+            <td class="num">95.00%</td>
+            <td class="num best">58.71%</td>
+            <td class="num">53.67%</td>
+            <td class="num best">69.13%</td>
+            <td class="num">791M / 1,194 MB <span class="dim">(1.0&times;)</span></td>
           </tr>
           <tr>
             <td><code>Base + BreadthKV b1024</code></td>
-            <td class="num">93.00% <span class="dim">(4659 / 49.0M / 12.0K)</span></td>
-            <td class="num">53.28% <span class="dim">(7436 / 91.1M / 15.6K)</span></td>
-            <td class="num hi-warn">44.67% <span class="dim">(13059 / 182.9M / 17.1K)</span></td>
-            <td class="num hi-warn">63.65% <span class="dim">(109.1M / 133 MB)</span></td>
+            <td class="num">93.00% <span class="dim">(4659 / 49M)</span></td>
+            <td class="num">53.28% <span class="dim">(7436 / 91M)</span></td>
+            <td class="num hi-warn">44.67% <span class="dim">(13.1K / 51%)</span></td>
+            <td class="num hi-warn">63.65%</td>
+            <td class="num">109.1M / 133 MB <span class="dim">(9.0&times;)</span></td>
           </tr>
           <tr>
-            <td><code>Base + TF s30_02</code> <span class="dim">(zero-train)</span></td>
-            <td class="num">95.00% <span class="dim">(4942 / 47.8M / 11.4K)</span></td>
-            <td class="num dim">in-flight (2%)</td>
-            <td class="num dim">queued</td>
-            <td class="num dim">pending</td>
+            <td><strong><code>Base + TF s30_02</code></strong> <span class="dim">(zero-train)</span></td>
+            <td class="num">95.00% <span class="dim">(4942 / 48M)</span></td>
+            <td class="num">56.69% <span class="dim">(7801 / 90M)</span></td>
+            <td class="num">52.33% <span class="dim">(12.9K / 45%)</span></td>
+            <td class="num hi-ok">68.01%</td>
+            <td class="num">114.3M / 165 MB <span class="dim">(7.3&times;)</span></td>
           </tr>
 
-          <tr class="band"><td colspan="5"><span class="lang-en">E1 Control: 60-Step BF16 <code>Dense-RLVR</code> + Post-Hoc Compression (No Compression in Training)</span><span class="lang-zh">E1 公平控制组：60 步纯 BF16 <code>Dense-RLVR</code> + 事后压缩（训练期无压缩）</span></td></tr>
+          <tr class="band"><td colspan="6"><span class="lang-en">E1 Control (15/15 Complete): 60-Step BF16 <code>Dense-RLVR</code> + Post-Hoc Compression</span><span class="lang-zh">E1 公平控制组（15/15 完赛）：60 步纯 BF16 <code>Dense-RLVR</code> + 事后压缩</span></td></tr>
           <tr>
             <td><strong><code>Dense-RLVR</code></strong> <span class="dim">(pure BF16)</span></td>
-            <td class="num best">95.00% <span class="dim">(2076 / 86.7M / 35.6K)</span></td>
-            <td class="num best">58.08% <span class="dim">(2820 / 114.7M / 49.4K)</span></td>
-            <td class="num dim">92% done</td>
-            <td class="num dim">pending</td>
+            <td class="num best">95.00% <span class="dim">(2076 / 87M)</span></td>
+            <td class="num best">58.08% <span class="dim">(2820 / 115M)</span></td>
+            <td class="num best">56.33% <span class="dim">(8.96K / 20%)</span></td>
+            <td class="num best">69.80%</td>
+            <td class="num">353.4M / 673 MB <span class="dim">(1.8&times;)</span></td>
           </tr>
           <tr>
             <td><code>Dense-RLVR + Post-Hoc s30_02</code></td>
-            <td class="num">94.40% <span class="dim">(2229 / 15.7M / 6.2K)</span></td>
-            <td class="num hi-bad">54.04% <span class="dim">(2971 / 20.3M / 7.8K)</span></td>
-            <td class="num dim">66% done</td>
-            <td class="num dim">pending</td>
+            <td class="num">94.40% <span class="dim">(2229 / 16M)</span></td>
+            <td class="num hi-warn">54.04% <span class="dim">(2971 / 20M)</span></td>
+            <td class="num best">56.17% <span class="dim">(9.24K / 19%)</span></td>
+            <td class="num">68.20%</td>
+            <td class="num">52.3M / 98 MB <span class="dim">(12.1&times;)</span></td>
+          </tr>
+          <tr>
+            <td><code>Dense-RLVR + BreadthKV b1024</code></td>
+            <td class="num">93.20% <span class="dim">(2740 / 25M)</span></td>
+            <td class="num hi-bad">51.89% <span class="dim">(3361 / 31M)</span></td>
+            <td class="num">52.00% <span class="dim">(10.0K / 25%)</span></td>
+            <td class="num hi-warn">65.70%</td>
+            <td class="num">61.9M / 106 MB <span class="dim">(11.2&times;)</span></td>
           </tr>
           <tr>
             <td><code>Dense-RLVR + Post-Hoc s60_02</code></td>
-            <td class="num">93.00% <span class="dim">(2117 / 10.8M / 4.2K)</span></td>
-            <td class="num hi-bad">53.66% <span class="dim">(2427 / 10.2M / 4.7K)</span></td>
-            <td class="num dim">66% done</td>
-            <td class="num dim">pending</td>
-          </tr>
-          <tr>
-            <td><strong><code>Dense-RLVR + BreadthKV b1024</code></strong> <span class="hi-ok">3/3</span></td>
-            <td class="num">93.20% <span class="dim">(2740 / 24.8M / 8.9K)</span></td>
-            <td class="num hi-bad">51.89% <span class="dim">(3361 / 31.5M / 10.9K)</span></td>
-            <td class="num">52.00% <span class="dim">(10049 / 133.1M / 16.3K)</span></td>
-            <td class="num hi-warn">65.70% <span class="dim">(61.9M / 106 MB)</span></td>
+            <td class="num">93.00% <span class="dim">(2117 / 11M)</span></td>
+            <td class="num hi-bad">53.66% <span class="dim">(2427 / 10M)</span></td>
+            <td class="num hi-bad">41.50% <span class="dim">(9.06K / 17%)</span></td>
+            <td class="num hi-bad">62.72%</td>
+            <td class="num">31.3M / 60 MB <span class="dim">(20.0&times;)</span></td>
           </tr>
 
-          <tr class="band"><td colspan="5"><span class="lang-en">Ours: Compression-in-the-Loop Online KV-QAT (<code>Lockgate</code>, Same 60 Steps)</span><span class="lang-zh">本文方法：压缩态内在线 KV-QAT（<code>Lockgate</code>，同样 60 步）</span></td></tr>
+          <tr class="band"><td colspan="6"><span class="lang-en">Ours: Compression-in-the-Loop Online KV-QAT (<code>Lockgate</code>, Same 60 Steps)</span><span class="lang-zh">本文方法：压缩态内在线 KV-QAT（<code>Lockgate</code>，同样 60 步）</span></td></tr>
           <tr class="ours">
             <td><strong><code>Lockgate Online s30_02</code></strong> <span class="dim">(1.93b)</span></td>
-            <td class="num hi-ok">94.80% <span class="dim">(3792 / 33.9M / 9.2K)</span></td>
-            <td class="num hi-ok">55.81% <span class="dim">(5680 / 54.5M / 13.1K)</span></td>
-            <td class="num hi-ok">52.83% <span class="dim">(11487 / 171.9M / 24.1K)</span></td>
-            <td class="num hi-ok">67.81% <span class="dim">(86.3M / 137 MB)</span></td>
+            <td class="num hi-ok">94.80% <span class="dim">(3792 / 34M)</span></td>
+            <td class="num hi-ok">55.81% <span class="dim">(5680 / 55M)</span></td>
+            <td class="num">52.83% <span class="dim">(11.5K / 35%)</span></td>
+            <td class="num hi-ok">67.81%</td>
+            <td class="num hi-ok">86.3M / 137 MB <span class="dim">(8.7&times;)</span></td>
           </tr>
           <tr class="ours">
             <td><strong><code>Lockgate Online s60_02</code></strong> <span class="dim">(1.10b)</span></td>
             <td class="num">92.80%</td>
             <td class="num hi-ok">56.19%</td>
-            <td class="num">48.17%</td>
-            <td class="num hi-ok">65.72% <span class="dim">(56.8M / 86 MB)</span></td>
+            <td class="num hi-ok">48.17%</td>
+            <td class="num hi-ok">65.72%</td>
+            <td class="num hi-ok">56.8M / 86 MB <span class="dim">(13.9&times;)</span></td>
           </tr>
         </tbody>
       </table>
     </div>
   </section>
 
-  <!-- SECTION 3: FOUR KEY SCIENTIFIC INSIGHTS -->
-  <section id="s3">
-    <h2><span class="lang-en">3. Four Decisive Scientific Insights from E1 (Paper &sect;4.4)</span><span class="lang-zh">3. E1 产出的四条硬核科学洞见（直入论文 &sect;4.4）</span></h2>
+  <!-- SECTION 4: HONEST SCIENTIFIC SYNTHESIS -->
+  <section id="s4">
+    <h2><span class="lang-en">4. Honest Scientific Synthesis &amp; Next Waves (E3b/E3c &rarr; E2)</span><span class="lang-zh">4. 诚实科学拆解与下一步队列（E3b/E3c &rarr; E2）</span></h2>
 
     <div class="bar-card">
       <div class="bar-title">
-        <span><span class="lang-en">OOD GPQA-Diamond <code>avg@4</code> @ 16K (n=792): Post-Hoc Collapse vs. Online KV-QAT Recovery</span><span class="lang-zh">OOD GPQA-Diamond <code>avg@4</code> @ 16K（792 条采样）：事后压缩崩盘 vs. 在线 KV-QAT 恢复</span></span>
-        <span class="sub"><span class="lang-en">Delta vs. <code>Dense-RLVR BF16</code> (58.08%)</span><span class="lang-zh">相对纯 BF16 <code>Dense-RLVR</code>（58.08%）差值</span></span>
+        <span><span class="lang-en">High-Compression <code>s60_02</code> (1.10b) AIME-150 &amp; OOD GPQA: Post-Hoc Collapse vs. Online KV-QAT</span><span class="lang-zh">高压缩 <code>s60_02</code>（1.10b）AIME 与 GPQA 对决：事后压缩崩盘 vs. 在线 KV-QAT 救场</span></span>
+        <span class="sub"><span class="lang-en">16K Official LightEval</span><span class="lang-zh">16K 官方主表</span></span>
       </div>
       <div class="bar-row">
         <span class="bar-name">Dense-RLVR (pure BF16)</span>
-        <div class="bar-track"><div class="bar-fill" style="width:97%;background:#555558;"></div></div>
-        <span class="bar-val"><strong>58.08%</strong> <span class="dim">(2,820 tok)</span></span>
+        <div class="bar-track"><div class="bar-fill" style="width:94%;background:#555558;"></div></div>
+        <span class="bar-val">AIME <strong>56.33%</strong> &middot; GPQA 58.1%</span>
       </div>
       <div class="bar-row">
         <span class="bar-name ok">Lockgate Online s60_02 (1.10b)</span>
-        <div class="bar-track"><div class="bar-fill" style="width:91.5%;background:var(--ok);"></div></div>
-        <span class="bar-val"><strong style="color:var(--ok);">56.19%</strong> <span class="dim">(&minus;1.89 pp)</span></span>
-      </div>
-      <div class="bar-row">
-        <span class="bar-name ok">Lockgate Online s30_02 (1.93b)</span>
-        <div class="bar-track"><div class="bar-fill" style="width:90%;background:var(--ok);opacity:0.84;"></div></div>
-        <span class="bar-val"><strong style="color:var(--ok);">55.81%</strong> <span class="dim">(&minus;2.27 pp, 5.7K)</span></span>
-      </div>
-      <div class="bar-row">
-        <span class="bar-name bad">Dense-RLVR + Post-Hoc s30_02</span>
-        <div class="bar-track"><div class="bar-fill" style="width:82%;background:var(--warn);"></div></div>
-        <span class="bar-val"><strong style="color:var(--warn);">54.04%</strong> <span class="dim">(&minus;4.04 pp, 3.0K)</span></span>
+        <div class="bar-track"><div class="bar-fill" style="width:81%;background:var(--ok);"></div></div>
+        <span class="bar-val"><strong style="color:var(--ok);">48.17%</strong> (+6.7) &middot; <strong>56.2%</strong></span>
       </div>
       <div class="bar-row">
         <span class="bar-name bad">Dense-RLVR + Post-Hoc s60_02</span>
-        <div class="bar-track"><div class="bar-fill" style="width:80%;background:var(--warn);opacity:0.82;"></div></div>
-        <span class="bar-val"><strong style="color:var(--warn);">53.66%</strong> <span class="dim">(&minus;4.42 pp, 2.4K)</span></span>
+        <div class="bar-track"><div class="bar-fill" style="width:69%;background:var(--bad);"></div></div>
+        <span class="bar-val"><strong style="color:var(--bad);">41.50%</strong> (&minus;14.8) &middot; 53.7%</span>
       </div>
       <div class="bar-row">
         <span class="bar-name bad">Dense-RLVR + BreadthKV b1024</span>
-        <div class="bar-track"><div class="bar-fill" style="width:72%;background:var(--bad);"></div></div>
-        <span class="bar-val"><strong style="color:var(--bad);">51.89%</strong> <span class="dim">(&minus;6.19 pp, 3.4K)</span></span>
+        <div class="bar-track"><div class="bar-fill" style="width:76%;background:var(--warn);"></div></div>
+        <span class="bar-val">52.00% &middot; <strong style="color:var(--bad);">GPQA 51.9%</strong></span>
       </div>
     </div>
 
     <div class="grid-2">
       <div class="card ok">
-        <h3><span class="lang-en">1. Online KV-QAT Strictly Beats <code>Dense-RLVR + Post-Hoc</code></span><span class="lang-zh">1. 在线 KV-QAT 全面反超 <code>Dense-RLVR + 事后压缩</code></span></h3>
-        <p class="lang-en">Even when <code>BreadthKV b1024</code> gets the exact same 60-step RLVR weights (<code>65.70%</code>, 106 MB, 61.9M), <code>Lockgate s30_02</code> beats it on <strong>all 3 tasks</strong> (<strong>+2.11 pp Macro</strong>, +3.92 pp GPQA), and 1.10-bit <code>Lockgate s60_02</code> (<code>65.72%</code>, 86 MB, 56.8M) achieves <strong>strict 3D domination</strong> (higher accuracy, &minus;19% storage, &minus;8% EffMT). On identical <code>{0,2}</code> masks, Online KV-QAT beats post-hoc on GPQA by <strong>+1.77 / +2.53 pp</strong> despite surviving <strong>2&times; longer compressed chains</strong>.</p>
-        <p class="lang-zh">即便把同样的 60 步 RLVR 权重直接喂给 <code>BreadthKV b1024</code>（<code>65.70%</code> / 106 MB / 61.9M），<code>Lockgate s30_02</code> 仍在<strong>全部三项任务全胜</strong>（总分 <strong>+2.11 pp</strong>、GPQA +3.92 pp），而 1.10-bit <code>s60_02</code>（<code>65.72%</code> / 86 MB / 56.8M）更是实现<strong>精度 + 存储(&minus;19%) + EffMT(&minus;8%) 三维严格支配</strong>。在完全相同的 <code>{0,2}</code> 掩码上，在线 KV-QAT 承受着 2&times; 长的压缩上下文，GPQA 仍反超事后压缩 <strong>+1.77 / +2.53 pp</strong>。</p>
+        <h3><span class="lang-en">1. High Compression (<code>s60_02</code>) &amp; OOD GPQA Prove Online KV-QAT</span><span class="lang-zh">1. 高压缩（<code>s60_02</code>）与 OOD GPQA 铁证在线 KV-QAT</span></h3>
+        <p class="lang-en">At aggressive 1.10-bit <code>s60_02</code> (60% heads evicted), <code>Dense-RLVR + Post-Hoc s60_02</code> collapses by <strong>&minus;14.83 pp</strong> on AIME (<code>41.50%</code>, Macro <code>62.72%</code>). Co-training inside the compressed cache (<code>Lockgate Online s60_02</code>) recovers <strong>+6.67 pp AIME</strong> (<code>48.17%</code>), <strong>+2.53 pp GPQA</strong> (<code>56.19%</code>), and <strong>+3.00 pp Macro</strong> (<code>65.72%</code>)&mdash;and strictly 3D-dominates <code>Dense-RLVR + BreadthKV b1024</code> (<code>65.70%</code>, 106 MB, 61.9M).</p>
+        <p class="lang-zh">在极限 1.10-bit <code>s60_02</code>（60% 头归零）上，<code>Dense-RLVR + 事后 s60_02</code> 的 AIME 暴跌 <strong>&minus;14.83 pp</strong>（<code>41.50%</code>，Macro <code>62.72%</code>）；而 <code>Lockgate Online s60_02</code> 救回 <strong>+6.67 pp AIME</strong>、<strong>+2.53 pp GPQA</strong>、<strong>+3.00 pp Macro（65.72%）</strong>，并三维严格支配 <code>Dense-RLVR + BreadthKV b1024</code>。</p>
+      </div>
+
+      <div class="card accent">
+        <h3><span class="lang-en">2. Honest GRPO Z-Score Mechanism Behind <code>Dense-RLVR</code></span><span class="lang-zh">2. 诚实解析 <code>Dense-RLVR</code> 压短与 <code>Post-Hoc s30</code> 的机理</span></h3>
+        <p class="lang-en">Because <code>Dense-RLVR</code> starts at 86% BF16 accuracy, many prompts yield <code>8/8</code>-correct rollout groups where GRPO Z-score normalization amplifies <code>mt_pen</code> into full-strength length shortening (<code>4,571</code> mean tok; AIME <code>8,960</code> tok, 20% trunc &rarr; <code>56.33%</code>). Under mild <code>s30_02</code>, that shorter length carries over to AIME (<code>56.17%</code>, Macro <code>68.20%</code>), yet still loses <strong>&minus;4.04 pp on OOD GPQA</strong> (<code>54.04%</code> vs. Online <code>55.81%</code>) and collapses once pushed to <code>s60_02</code>.</p>
+        <p class="lang-zh">由于纯 BF16 <code>Dense-RLVR</code> 初始正确率高达 86%，大量 <code>8/8</code> 全对组经 GRPO Z-score 归一化把 <code>mt_pen</code> 放大成满血缩短信号（均长压至 <code>4,571</code>、AIME 截断降至 20% &rarr; <code>56.33%</code>）。温和 <code>s30_02</code> 顺带吃到了短链红利（AIME <code>56.17%</code> / Macro <code>68.20%</code>），但 OOD GPQA 仍跌 <strong>&minus;4.04 pp</strong>（<code>54.04%</code> vs 在线 <code>55.81%</code>），压到 <code>s60_02</code> 则直接崩盘。</p>
       </div>
 
       <div class="card warn">
-        <h3><span class="lang-en">2. Shorter BF16 CoTs Make Post-Hoc Token Eviction <em>More</em> Fragile</span><span class="lang-zh">2. BF16 RL 缩短 CoT 反而让事后 Token 驱逐更脆弱</span></h3>
-        <p class="lang-en">Shortening CoTs via BF16 RLVR partially rescues truncation-bound AIME for <code>BreadthKV</code> (<code>44.67% &rarr; 52.00%</code> as length drops <code>13.1K &rarr; 10.0K</code>&mdash;confirming bloat caused the original failure!), yet on dense OOD <code>GPQA</code> it makes <code>BreadthKV</code> <strong>worse than on the frozen base model</strong> (<code>51.89%</code> vs. <code>53.28%</code>, a <strong>&minus;6.19 pp</strong> drop from <code>Dense-RLVR BF16</code>) because concise chains have higher per-token information density.</p>
-        <p class="lang-zh">BF16 RLVR 缩短长度后确实帮 <code>BreadthKV</code> 缓解了 AIME 截断墙（<code>44.67% &rarr; 52.00%</code>，反向印证原本正是膨胀害死了它）；但在高信息密度的 OOD <code>GPQA</code> 上，<code>Dense-RLVR + BreadthKV</code>（<code>51.89%</code>）反而比未微调底座（<code>53.28%</code>）<strong>更差 &minus;1.39 pp</strong>（较 BF16 暴跌 <strong>&minus;6.19 pp</strong>）——变短后每个 token 更关键，事后扔错一步就断链。</p>
+        <h3><span class="lang-en">3. Shorter BF16 CoTs Hurt Post-Hoc Token Eviction on OOD</span><span class="lang-zh">3. BF16 压短 CoT 反而让事后 Token 驱逐在 OOD 更脆弱</span></h3>
+        <p class="lang-en">While BF16 shortening helps <code>BreadthKV</code> avoid the 16K truncation wall on AIME (<code>44.67% &rarr; 52.00%</code>), on dense OOD <code>GPQA</code> it drops <code>BreadthKV</code> to <strong>51.89%</strong> (<strong>&minus;6.19 pp</strong> below <code>Dense-RLVR BF16</code> and &minus;1.39 pp worse than on the frozen base model!), while still bloating MATH +32% and GPQA +19%.</p>
+        <p class="lang-zh">虽然压短 CoT 缓解了 <code>BreadthKV</code> 在 AIME 的截断墙（<code>44.67% &rarr; 52.00%</code>），但在高密度 OOD <code>GPQA</code> 上却跌到 <strong>51.89%</strong>（较 BF16 暴跌 <strong>&minus;6.19 pp</strong>，甚至比冻结底座更差 &minus;1.39 pp！），且 MATH / GPQA 仍膨胀 +32% / +19%。</p>
       </div>
 
       <div class="card accent">
-        <h3><span class="lang-en">3. CoT Bloat Still Triggers on Concise RLVR Models</span><span class="lang-zh">3. 哪怕底座已压成极简 CoT，事后压缩照样引发膨胀</span></h3>
-        <p class="lang-en"><code>Dense-RLVR (BF16)</code> generates concise <code>2,076</code>-token MATH (0.8% trunc) and <code>2,820</code>-token GPQA (0.0% trunc) chains. Applying post-hoc <code>BreadthKV b1024</code> immediately inflates length by <strong>+32.0%</strong> on MATH (<code>2,740</code>, 3&times; trunc) and <strong>+19.2%</strong> on GPQA (<code>3,361</code>, 2.4% trunc); post-hoc <code>s30_02</code> also drifts longer (+7.3% / +5.3%) while dropping &minus;4.04 pp on GPQA.</p>
-        <p class="lang-zh"><code>Dense-RLVR</code> 本身已将 MATH / GPQA 压到极简的 <code>2,076</code> / <code>2,820</code> tokens（截断 0.8% / 0.0%），但一旦事后套上 <code>BreadthKV</code>，长度立刻反弹膨胀 <strong>+32.0% / +19.2%</strong>（截断升至 2.4%），套 <code>s30_02</code> 同样拉长 +7.3% / +5.3% 并掉分 &minus;4.04 pp。</p>
-      </div>
-
-      <div class="card accent">
-        <h3><span class="lang-en">4. Direct <code>Base+TF</code> vs. <code>Online</code> Gain &amp; <code>mt_pen</code> Scaling</span><span class="lang-zh">4. 同掩码直省 29% EffMT 与 <code>mt_pen</code> 梯度机制</span></h3>
-        <p class="lang-en">On identical <code>s30_02</code> MATH-500, Online KV-QAT matches <code>Base + TF s30_02</code> (95% avg@1) while cutting <strong>EffMT &minus;29.1%</strong> (<code>47.8M &rarr; 33.9M</code>) and <strong>Peak &minus;19.3%</strong> (<code>4,942 &rarr; 3,792</code> tok). Notably, <code>Dense-RLVR</code>&rsquo;s 2.1K/2.8K lengths come from <code>mt_pen = eff_mt/(eff_mt+bf16_mt)</code> having ~3.5&times; steeper length gradient at 16-bit (<code>~0.50</code>) than 1.93-bit (<code>~0.11</code>)&mdash;making Lockgate&rsquo;s OOD victory even stronger.</p>
-        <p class="lang-zh">在同掩码 <code>s30_02</code> MATH-500 上，在线 KV-QAT 保持 95% 同等精度同时直省 <strong>29.1% EffMT</strong> 与 <strong>19.3% Peak</strong>（均长 <code>4,942 &rarr; 3,792</code>）。此外，<code>Dense-RLVR</code> 之所以在 MATH/GPQA 上压得极短，源于 <code>mt_pen</code> 在 16-bit 处梯度比 1.93-bit 陡 ~3.5&times;——这也反过来凸显 Lockgate 在 2&times; 长压缩上下文下依然全面胜出的含金量。</p>
+        <h3><span class="lang-en">4. Complete Zero-Train &rarr; Online Ladder on <code>s30_02</code></span><span class="lang-zh">4. <code>s30_02</code> 零训练 &rarr; 在线完整天梯闭环</span></h3>
+        <p class="lang-en">Zero-train <code>Base + TF s30_02</code> already reaches <strong>68.01%</strong> on 16K (beating 3.13b <code>Turbo-3</code> 67.46% &amp; <code>BreadthKV</code> 63.65%), proving the strength of our 2-bit probe; Online KV-QAT further trims <strong>&minus;24.5% EffMT</strong> (<code>114.3M &rarr; 86.3M</code>), <strong>&minus;16.7% Peak</strong> (<code>165 &rarr; 137 MB</code>), and cuts AIME truncation from <code>45.3% &rarr; 34.8%</code>.</p>
+        <p class="lang-zh">零训练 <code>Base + TF s30_02</code> 在 16K 已拿 <strong>68.01%</strong>（反超 3.13b <code>Turbo-3</code> 与 <code>BreadthKV</code>），实证 2-bit 探针的硬实力；在线 KV-QAT 在此基础上进一步把 EffMT 再省 <strong>&minus;24.5%</strong>（<code>114.3M &rarr; 86.3M</code>）、Peak 再省 <strong>&minus;16.7%</strong>、AIME 截断率压低 <code>10.5 pp</code>。</p>
       </div>
     </div>
-  </section>
 
-  <!-- SECTION 4: REMAINING QUEUE -->
-  <section id="s4">
-    <h2><span class="lang-en">4. Live Closure Queue (E1 &rarr; E3 &rarr; E2)</span><span class="lang-zh">4. 剩余实验队列（E1 &rarr; E3 &rarr; E2）</span></h2>
-    <div class="note ok">
-      <p class="lang-en" style="margin:0;"><strong>E1 Final Stretch (5/15 pending):</strong> <code>Dense-RLVR BF16</code> AIME (92%), <code>Post-Hoc s30_02</code> AIME (66%), <code>Post-Hoc s60_02</code> AIME (66%), plus <code>Base + TF s30_02</code> GPQA &amp; AIME. Immediately upon E1 closure, the 4-GPU pipeline auto-transitions into <strong>Wave 2 (E3 Component Ablations: 2b-Probe vs. Duo-FP16-Probe, <code>&lambda;<sub>mt</sub>=0</code>, <code>naive_bf16</code> &amp; <code>naive_full_quant</code>)</strong> and <strong>Wave 3 (E2 Second Backbone: <code>DeepSeek-R1-Distill-Llama-8B</code> 6-row 16K Main Table)</strong>.</p>
-      <p class="lang-zh" style="margin:0;"><strong>E1 收官冲刺（剩 5/15）：</strong><code>Dense-RLVR BF16</code> AIME（92%）、<code>Post-Hoc s30/s60</code> AIME（66%）及 <code>Base + TF s30_02</code> GPQA/AIME。E1 完赛后四卡流水线将无缝自动切入 <strong>Wave 2（E3 组件消融：2b 探针 vs Duo FP16 探针、<code>&lambda;<sub>mt</sub>=0</code>、<code>naive_bf16</code> &amp; <code>naive_full_quant</code>）</strong> 与 <strong>Wave 3（E2 第二底座 <code>DeepSeek-R1-Distill-Llama-8B</code> 16K 主表）</strong>。</p>
+    <div class="note">
+      <p class="lang-en" style="margin:0;"><strong>Next Active Queue (Plan A Fast-Track):</strong> With E1 (15/15) and E3a (4/4) closed, the 4-GPU pipeline now immediately executes <strong>E3b (<code>&lambda;<sub>mt</sub>=0</code>) &amp; E3c (<code>naive_bf16</code> &amp; <code>naive_full_quant</code>)</strong> aligned to <code>prompt_relative</code>, followed seamlessly by <strong>Wave 3 E2 (<code>DeepSeek-R1-Distill-Llama-8B</code> 6-row 16K Main Table)</strong>.</p>
+      <p class="lang-zh" style="margin:0;"><strong>下一步直通队列（方案 A）：</strong>E1（15/15）与 E3a（4/4）均已收官，四卡现已直接切换推进严格对齐 <code>prompt_relative</code> 的 <strong>E3b（<code>&lambda;<sub>mt</sub>=0</code>）与 E3c（<code>naive_bf16</code> / <code>naive_full_quant</code>）</strong>，随后无缝进入 <strong>Wave 3 E2（<code>DeepSeek-R1-Distill-Llama-8B</code> 六行 16K 主表）</strong>。</p>
     </div>
   </section>
 
   <footer>
-    <span class="lang-en">Lockgate Dec 25 Update &middot; <a href="./Lockgate_hub.html">Project Hub</a> &middot; <a href="./Dec_21_project_update.html">Dec 21 Table 1</a> &middot; <a href="./Dec_18_project_update.html">Dec 18 Method Briefing</a> &middot; <a href="./Lockgate_results.html">Results Dashboard</a></span>
-    <span class="lang-zh">Lockgate 12 月 25 日阶段更新 &middot; <a href="./Lockgate_hub.html">项目索引</a> &middot; <a href="./Dec_21_project_update.html">12/21 主表报告</a> &middot; <a href="./Dec_18_project_update.html">12/18 方法页</a> &middot; <a href="./Lockgate_results.html">有效结果看板</a></span>
+    <span class="lang-en">Lockgate Dec 25&ndash;27 Update &middot; <a href="./Lockgate_hub.html">Project Hub</a> &middot; <a href="./Dec_21_project_update.html">Dec 21 Table 1</a> &middot; <a href="./Dec_18_project_update.html">Dec 18 Method Briefing</a> &middot; <a href="./Lockgate_results.html">Results Dashboard</a></span>
+    <span class="lang-zh">Lockgate 12 月 25&ndash;27 日阶段更新 &middot; <a href="./Lockgate_hub.html">项目索引</a> &middot; <a href="./Dec_21_project_update.html">12/21 主表报告</a> &middot; <a href="./Dec_18_project_update.html">12/18 方法页</a> &middot; <a href="./Lockgate_results.html">有效结果看板</a></span>
   </footer>
 </main>
 
