@@ -320,7 +320,7 @@
           <tr>
             <td><strong><span class="lang-en">Sharing Granularity</span><span class="lang-zh">共享粒度</span></strong></td>
             <td><span class="lang-en">Adjacent layer groups (local activation drift)</span><span class="lang-zh">相邻层分组（适应动态激活漂移）</span></td>
-            <td><span class="lang-en"><strong>Single global rail ($K=1$)</strong>: only <code>0.015&ndash;0.018 bpw</code>; Block-OBS absorbs per-layer Hessian mismatch</span><span class="lang-zh"><strong>全模型单一共享轨（$K=1$）</strong>：仅占 <code>0.015&ndash;0.018 bpw</code>，Block-OBS 自动吸收跨层失配</span></td>
+            <td><span class="lang-en"><strong>Single global rail ($K=1$)</strong>: only <code>0.0064&ndash;0.0182 bpw</code> (7B&ndash;32B); Block-$v$ OBS absorbs per-layer Hessian mismatch</span><span class="lang-zh"><strong>全模型单一共享轨（$K=1$）</strong>：7B&ndash;32B 仅占 <code>0.0064&ndash;0.0182 bpw</code>，Block-$v$ OBS 自动吸收跨层失配</span></td>
           </tr>
           <tr>
             <td><strong><span class="lang-en">Quantizer Synergy</span><span class="lang-zh">量化协同红利</span></strong></td>
@@ -343,8 +343,8 @@
   <section id="s2">
     <h2><span class="lang-en">2. Key Observation: The Zero-Rotation Gaussianization Free Lunch</span><span class="lang-zh">2. 核心发现：零在线旋转的“免费高斯化”红利</span></h2>
 
-    <p class="lang-en">Modern sub-3-bit quantizers (QuIP#, QuaRot, QTIP) pay runtime FLOPs for online randomized Hadamard rotations solely to suppress heavy weight outliers and make coordinates near-Gaussian. Measuring the distribution of weights on <code>Llama-3.1-8B</code> before and after projecting onto RailQuant&rsquo;s single whitened basis $T_m = U^T G_p^{1/2}$ (after splitting out the top-$k=128$ high-energy residual channels $M$) reveals an unexpected free lunch:</p>
-    <p class="lang-zh">现有 3-bit 以下量化方法（QuIP#、QuaRot、QTIP）为了消除重尾离群值、把权重近似高斯化，往往必须在推理时引入在线 Hadamard 旋转。我们在 <code>Llama-3.1-8B</code> 上实测了剥离 top-$k=128$ 高能离群通道 $M$ 并投影到 RailQuant 白化基 $T_m = U^T G_p^{1/2}$ 前后的分布峭度，发现了一个完全免费的红利：</p>
+    <p class="lang-en">Modern sub-3-bit quantizers (QuIP#, QuaRot, QTIP) pay runtime FLOPs for online randomized Hadamard rotations solely to suppress heavy weight outliers and make coordinates near-Gaussian. Measuring the distribution of weights on <code>Llama-3.1-8B</code> (and 64-layer <code>Qwen3-32B</code>) before and after projecting onto RailQuant&rsquo;s single whitened basis $T_m = \Sigma^{-1} U^\top \bar{G}_R^{1/2}$ (after splitting out the top-$k=128$ high-energy residual channels $M$) reveals an unexpected free lunch:</p>
+    <p class="lang-zh">现有 3-bit 以下量化方法（QuIP#、QuaRot、QTIP）为了消除重尾离群值、把权重近似高斯化，往往必须在推理时引入在线 Hadamard 旋转。我们在 <code>Llama-3.1-8B</code>（及 64 层 <code>Qwen3-32B</code>）上实测了剥离 top-$k=128$ 高能离群通道 $M$ 并投影到 RailQuant 白化基 $T_m = \Sigma^{-1} U^\top \bar{G}_R^{1/2}$ 前后的分布峭度，发现了一个完全免费的红利：</p>
 
     <figure>
       <svg viewBox="0 0 800 245" role="img" aria-label="Excess kurtosis before vs after shared whitened basis">
@@ -408,8 +408,8 @@
     </figure>
 
     <div class="note">
-      <p class="lang-en" style="margin:0"><strong>Why $K=1$ Global Rail Beats Uneven Layer Clustering ($K \ge 2$):</strong> Even though boundary layers (<code>L0, L1, L31</code>) have low Hessian cosine similarity to middle layers (<code>sim(L0, L16) = 0.09</code>), exact $O(L^2)$ compression-rate-aware DP clustering ($K=2, 3, 5, 6$) consistently underperformed $K=1$ at both 5.08&times; (<code>7.39/7.47</code> vs. <code>7.38</code>) and 7.47&times; (<code>14.52/16.77</code> vs. <code>14.17</code>). Why? Because $K=1$ costs only <code>0.015&ndash;0.018 bpw</code> across the entire model, and GPTQ / Block-4 Cholesky OBS error feedback directly compensates each layer&rsquo;s off-diagonal Hessian mismatch in latent space&mdash;spending extra bits on multiple bases yields strictly less return than spending them on coefficients.</p>
-      <p class="lang-zh" style="margin:0"><strong>为什么 $K=1$ 单全局轨胜过不均匀多层聚类（$K \ge 2$）：</strong>尽管首尾层（<code>L0/L1/L31</code>）与中间层的 Hessian 相似度很低（<code>0.06&ndash;0.09</code>），但我们实测了精确 $O(L^2)$ 压缩率感知 DP 聚类（$K=2, 3, 5, 6$），在 5.08&times;（<code>7.39/7.47</code> vs <code>7.38</code>）与 7.47&times;（<code>14.52/16.77</code> vs <code>14.17</code>）均弱于 $K=1$。原因在于：$K=1$ 全模型仅占 <code>0.015&ndash;0.018 bpw</code>，且 Block-4 Cholesky OBS 误差反馈能在隐空间直接补偿各层非对角 Hessian 失配，把额外 bit 花在多组基上不如直接给系数。</p>
+      <p class="lang-en" style="margin:0"><strong>Why $K=1$ Global Rail Beats Uneven Layer Clustering ($K \ge 2$):</strong> Even though boundary layers (<code>L0, L1, L31</code>) have low Hessian cosine similarity to middle layers (<code>sim(L0, L16) = 0.09</code>), exact $O(L^2)$ compression-rate-aware DP clustering ($K=2, 3, 5, 6$) consistently underperformed $K=1$ at both 5.08&times; (<code>7.39/7.47</code> vs. <code>7.38</code>) and 7.47&times; (<code>14.52/16.77</code> vs. <code>14.17</code>). Why? Because $K=1$ costs only <code>0.0064&ndash;0.0182 bpw</code> across 7B&ndash;32B models (shrinking with depth), and Block-$v$ Cholesky OBS error feedback directly compensates each layer&rsquo;s off-diagonal Hessian mismatch in latent space&mdash;spending extra bits on multiple bases yields strictly less return than spending them on coefficients.</p>
+      <p class="lang-zh" style="margin:0"><strong>为什么 $K=1$ 单全局轨胜过不均匀多层聚类（$K \ge 2$）：</strong>尽管首尾层（<code>L0/L1/L31</code>）与中间层的 Hessian 相似度很低（<code>0.06&ndash;0.09</code>），但我们实测了精确 $O(L^2)$ 压缩率感知 DP 聚类（$K=2, 3, 5, 6$），在 5.08&times;（<code>7.39/7.47</code> vs <code>7.38</code>）与 7.47&times;（<code>14.52/16.77</code> vs <code>14.17</code>）均弱于 $K=1$。原因在于：$K=1$ 在 7B&ndash;32B 全模型仅占 <code>0.0064&ndash;0.0182 bpw</code>（层越深摊销越低），且 Block-$v$ Cholesky OBS 误差反馈能在隐空间直接补偿各层非对角 Hessian 失配，把额外 bit 花在多组基上不如直接给系数。</p>
     </div>
   </section>
 
@@ -440,7 +440,7 @@
         <button class="step-card" data-step="1" type="button">
           <div class="step-num">Stage 2</div>
           <div class="step-name"><span class="lang-en">Global Rail $D$ ($K=1$)</span><span class="lang-zh">单一共享白化基 $D$</span></div>
-          <div class="step-cost">0.015&ndash;0.018 bpw</div>
+          <div class="step-cost">0.0064&ndash;0.0182 bpw</div>
         </button>
         <button class="step-card" data-step="2" type="button">
           <div class="step-num">Stage 3</div>
@@ -449,8 +449,8 @@
         </button>
         <button class="step-card" data-step="3" type="button">
           <div class="step-num">Stage 4</div>
-          <div class="step-name"><span class="lang-en">Block-4 Cholesky OBS</span><span class="lang-zh">精确 Block-4 Cholesky OBS</span></div>
-          <div class="step-cost">exact block error fb</div>
+          <div class="step-name"><span class="lang-en">Block-$v$ Cholesky OBS</span><span class="lang-zh">精确 Block-$v$ Cholesky OBS</span></div>
+          <div class="step-cost">exact v&times;v error fb</div>
         </button>
       </div>
       <div class="step-detail" id="step-detail"></div>
@@ -531,7 +531,8 @@
       <div class="demo-head">
         <span class="demo-title"><span class="lang-en">Interactive Demo 2 &middot; Verified Per-Projection Bit-Allocation Explorer</span><span class="lang-zh">交互演示 2 &middot; 实测逐投影真实 Bit 分配浏览器</span></span>
         <div class="btn-row" id="alloc-models">
-          <button class="pill-btn active" data-model="llama31" type="button">Llama-3.1-8B</button>
+          <button class="pill-btn active" data-model="qwen3_32b" type="button">Qwen3-32B (64L)</button>
+          <button class="pill-btn" data-model="llama31" type="button">Llama-3.1-8B</button>
           <button class="pill-btn" data-model="qwen25" type="button">Qwen2.5-7B</button>
           <button class="pill-btn" data-model="qwen3" type="button">Qwen3-8B-Base</button>
           <button class="pill-btn" data-model="r1q7b" type="button">R1-Distill-Qwen-7B</button>
@@ -777,10 +778,10 @@
         <tbody>
           <tr><td>Dense BF16 (cuBLAS)</td><td class="num">~16.06 GB</td><td class="num">13.96 GB</td><td class="num">16.41 GB</td><td class="num">6.24 (6.24)</td><td class="num">4.50 ms (1.00&times;)</td><td class="num">124.9 tok/s</td><td class="num">119.1 tok/s</td></tr>
           <tr><td class="dim">vLLM Marlin W4 / +FWHT-512</td><td class="num dim">&mdash;</td><td class="num dim">3.63 GB</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">2.32 / 2.60 ms</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td></tr>
-          <tr class="ours"><td><strong>CRv2 3.85&times;</strong> (<code>4.25 bpw</code>)</td><td class="num">5.81 GB</td><td class="num">3.87 GB (3.61&times;)</td><td class="num">6.01 GB (2.73&times;)</td><td class="num">6.443 (6.45)</td><td class="num">4.58 ms (0.99&times;)</td><td class="num hi-ok">129.2 (1.03&times;)</td><td class="num hi-ok">123.2 (1.03&times;)</td></tr>
-          <tr class="ours"><td><strong>CRv2 5.08&times;</strong> (<code>3.25 bpw</code>)</td><td class="num">4.94 GB</td><td class="num">3.01 GB (4.64&times;)</td><td class="num">5.14 GB (3.19&times;)</td><td class="num">7.060 (7.06)</td><td class="num hi-ok">4.00 ms (1.13&times;)</td><td class="num hi-ok">139.4 (1.12&times;)</td><td class="num hi-ok">131.9 (1.11&times;)</td></tr>
-          <tr class="ours"><td><strong>CRv2 6.00&times;</strong> (<code>2.77 bpw</code>)</td><td class="num">4.52 GB</td><td class="num">2.60 GB (5.38&times;)</td><td class="num">4.73 GB (3.47&times;)</td><td class="num">7.914 (7.92)</td><td class="num hi-ok">3.70 ms (1.22&times;)</td><td class="num hi-ok">146.3 (1.17&times;)</td><td class="num hi-ok">138.1 (1.16&times;)</td></tr>
-          <tr class="ours"><td><strong>CRv2 7.47&times;</strong> (<code>2.24 bpw</code>)</td><td class="num best">4.06 GB</td><td class="num hi-ok">2.15 GB (6.50&times;)</td><td class="num hi-ok">4.29 GB (3.83&times;)</td><td class="num">11.976 (12.11)</td><td class="num hi-ok">3.36 ms (1.34&times;)</td><td class="num hi-ok">153.4 (1.23&times;)</td><td class="num hi-ok">143.8 (1.21&times;)</td></tr>
+          <tr class="ours"><td><strong>RailQuant 3.85&times;</strong> (<code>4.25 bpw</code>)</td><td class="num">5.81 GB</td><td class="num">3.87 GB (3.61&times;)</td><td class="num">6.01 GB (2.73&times;)</td><td class="num">6.443 (6.45)</td><td class="num">4.58 ms (0.99&times;)</td><td class="num hi-ok">129.2 (1.03&times;)</td><td class="num hi-ok">123.2 (1.03&times;)</td></tr>
+          <tr class="ours"><td><strong>RailQuant 5.08&times;</strong> (<code>3.25 bpw</code>)</td><td class="num">4.94 GB</td><td class="num">3.01 GB (4.64&times;)</td><td class="num">5.14 GB (3.19&times;)</td><td class="num">7.060 (7.06)</td><td class="num hi-ok">4.00 ms (1.13&times;)</td><td class="num hi-ok">139.4 (1.12&times;)</td><td class="num hi-ok">131.9 (1.11&times;)</td></tr>
+          <tr class="ours"><td><strong>RailQuant 6.00&times;</strong> (<code>2.77 bpw</code>)</td><td class="num">4.52 GB</td><td class="num">2.60 GB (5.38&times;)</td><td class="num">4.73 GB (3.47&times;)</td><td class="num">7.914 (7.92)</td><td class="num hi-ok">3.70 ms (1.22&times;)</td><td class="num hi-ok">146.3 (1.17&times;)</td><td class="num hi-ok">138.1 (1.16&times;)</td></tr>
+          <tr class="ours"><td><strong>RailQuant 7.47&times;</strong> (<code>2.24 bpw</code>)</td><td class="num best">4.06 GB</td><td class="num hi-ok">2.15 GB (6.50&times;)</td><td class="num hi-ok">4.29 GB (3.83&times;)</td><td class="num">11.976 (12.11)</td><td class="num hi-ok">3.36 ms (1.34&times;)</td><td class="num hi-ok">153.4 (1.23&times;)</td><td class="num hi-ok">143.8 (1.21&times;)</td></tr>
         </tbody>
       </table>
     </div>
@@ -807,7 +808,7 @@
           <tr><td><code>+B2</code></td><td>+ <code>UINT8</code> positive linear scales (59 dB, frees +0.0625 bpw)</td><td class="num">7.39</td><td class="num dim">&mdash;</td><td class="num">16.61</td><td class="num dim">&mdash;</td></tr>
           <tr><td><code>B4 / C3</code></td><td class="dim">Uneven layer clustering ($K=2$ <code>[0-1,2-31]</code> / DP $K=3,5$)</td><td class="num dim">7.39 / 7.47</td><td class="num dim">&mdash;</td><td class="num dim">14.52 / 16.77</td><td class="num dim">&mdash;</td></tr>
           <tr><td><code>+C1</code></td><td>+ Balanced $D$ + Fisher ($\alpha=1.0$) global water-filling ($K=1$)</td><td class="num">7.38</td><td class="num">72.14</td><td class="num">14.17</td><td class="num">60.80</td></tr>
-          <tr><td><code>+D1</code></td><td>+ 4D/2D Gaussian VQ + Block-4 Cholesky OBS (readers $C_k$ only)</td><td class="num">7.18</td><td class="num">71.47</td><td class="num">12.15</td><td class="num">63.63</td></tr>
+          <tr><td><code>+D1</code></td><td>+ 4D/2D Gaussian VQ + Block-$v$ Cholesky OBS (readers $C_k$ only)</td><td class="num">7.18</td><td class="num">71.47</td><td class="num">12.15</td><td class="num">63.63</td></tr>
           <tr><td><code>+D2</code></td><td>+ 4D/2D Gaussian VQ on both readers &amp; writers (<code>global_all</code>)</td><td class="num">7.11</td><td class="num">71.92</td><td class="num">11.15</td><td class="num">64.80</td></tr>
           <tr class="ours"><td><strong>Frozen v2</strong></td><td><strong>+ <code>layer_all</code> + exact $F_{\text{chan}}$ + damped $G$ + <code>no_drop</code> (cross-arch unified)</strong></td><td class="num hi-ok">7.06</td><td class="num hi-ok">71.88</td><td class="num hi-ok">12.11</td><td class="num hi-ok">63.61</td></tr>
         </tbody>
@@ -838,23 +839,23 @@
       en: '<strong>Stage 1 &mdash; Privileged Channel Split ($M$ vs. $R$):</strong> Compute the pooled residual covariance $G_p = \\frac{1}{2L}\\sum_{l,s} G_{l,s}$ and peel off the top $k=128$ high-energy outlier channels $M$ (kept in native input coordinates, quantized at higher precision 5&ndash;8 bit). The remaining $r = d - k$ channels $R$ carry clean bulk geometry for cross-layer sharing.',
       zh: '<strong>阶段 1 &mdash; 高能离群通道剥离（$M$ vs. $R$）：</strong>计算跨层平均残差协方差 $G_p$，剥离能量最高的 top-$k=128$ 个离群通道 $M$（保留在原始坐标下给高 bit 精细量化），其余 $r = d - k$ 维主体空间 $R$ 进入跨层共享轨道。',
       m: [
-        { k: 'Kept-out channels', v: 'k = 128 (3.1–3.6%)' },
-        { k: 'Residual bulk R', v: '3968 (Llama) / 3456 (Qwen)' },
-        { k: 'Runtime cost', v: '0 extra FLOPs' }
+        { k: 'Kept-out channels', v: 'k = 128 (2.5–3.6%)' },
+        { k: 'Residual bulk R', v: '3456 (7B) / 3968 (8B) / 4992 (32B)' },
+        { k: 'Runtime cost', v: '0 online rotations' }
       ]
     },
     {
-      en: '<strong>Stage 2 &mdash; Single Global Whitened Rail $D$ ($K=1$):</strong> Form the balanced weighted weight gram $S = \\sum_{l,p} (W_{l,p,R} W_{l,p,R}^\\top)/E_{l,p}$ and solve the generalized eigensystem of $(G_{p,R}, S)$ with gauge $0$. Store one FP8 basis $D$ shared across all $5L$ readers. Projecting $C_k = T_m W_{k,R}$ yields exact i.i.d. $\\mathcal{N}(0,1)$ coefficients (kurtosis <code>&minus;0.03</code>) with zero online Hadamard rotations.',
-      zh: '<strong>阶段 2 &mdash; 单一全局白化基 $D$（$K=1$）：</strong>用相对能量均衡权重构造 $S = \\sum_{l,p} (W_{l,p,R} W_{l,p,R}^\\top)/E_{l,p}$，求解 $(G_{p,R}, S)$ 广义特征分解并存为一份 FP8 共享基 $D$，供全部 $5L$ 个 reader 共享。投影后的系数 $C_k = T_m W_{k,R}$ 免费变为严格 $\\mathcal{N}(0,1)$（峭度 <code>&minus;0.03</code>），无需任何在线旋转。',
+      en: '<strong>Stage 2 &mdash; Single Global Whitened Rail $D$ ($K=1$):</strong> Form the balanced weighted weight gram $S = \\sum_{l,p} (W_{l,p,R} W_{l,p,R}^\\top)/E_{l,p}$ and solve the whitened eigensystem $\\bar{G}_R^{1/2} S \\bar{G}_R^{1/2} = U \\Sigma^2 U^\\top$ with gauge $0$ ($D = \\bar{G}_R^{-1/2} U \\Sigma$, $T_m = \\Sigma^{-1} U^\\top \\bar{G}_R^{1/2}$). Store one FP8 basis $D_h$ shared across all $5L$ readers. Projecting $C_{l,p} = T_m W_{l,p,R}$ collapses heavy tails to exact $\\mathcal{N}(0,1)$ crest statistics (<code>2.79</code> across 7B&ndash;32B) with zero online Hadamard rotations.',
+      zh: '<strong>阶段 2 &mdash; 单一全局白化基 $D$（$K=1$）：</strong>用相对能量均衡权重构造 $S = \\sum_{l,p} (W_{l,p,R} W_{l,p,R}^\\top)/E_{l,p}$，以 gauge $0$ 求解白化特征系（$D = \\bar{G}_R^{-1/2} U \\Sigma$，$T_m = \\Sigma^{-1} U^\\top \\bar{G}_R^{1/2}$）并存为一份 FP8 共享基 $D_h$ 供全部 $5L$ 个 reader 共享。投影后的系数 $C_{l,p} = T_m W_{l,p,R}$ 在 7B&ndash;32B 上均免费收敛至精确 $\\mathcal{N}(0,1)$ 波峰因子（<code>2.79</code>），无需任何在线旋转。',
       m: [
-        { k: 'Basis overhead (K=1)', v: '0.0147–0.0181 bpw' },
-        { k: 'Kurtosis shift', v: '+6.87 → −0.02' },
+        { k: 'Basis overhead (K=1)', v: '0.0064 (32B) – 0.0182 bpw' },
+        { k: '32B kurtosis drop', v: '+143.1 → +0.70 (crest 2.79)' },
         { k: 'vs. DP clustering K≥2', v: 'K=1 strictly wins' }
       ]
     },
     {
-      en: '<strong>Stage 3 &mdash; Data-Free Antipodal 4D/2D Gaussian VQ + UINT8 Linear Scales:</strong> Quantize each 128-element group into 4D tuples (<code>0.75/1.0/1.5/2.0/2.5 bpw</code>) or 2D pairs (<code>3.0/3.5/4.0 bpw</code>) using universal synthetic $\\mathcal{N}(0,I_d)$ antipodal codebooks (total LUT = <strong>12.7 KB</strong> for the entire 8B model). Positive <code>UINT8</code> linear scales deliver <strong>59 dB</strong> scale accuracy at half the cost of FP16 (<code>0.0625 bpw</code>).',
-      zh: '<strong>阶段 3 &mdash; Data-Free 反对称 4D/2D 高斯 VQ + UINT8 线性 Scale：</strong>每组 128 个权重直接按 4D（<code>0.75&ndash;2.5 bpw</code>）或 2D（<code>3.0&ndash;4.0 bpw</code>）查表映射至通用 $\\mathcal{N}(0,I_d)$ 反对称码本（整模型总 LUT 仅 <strong>12.7 KB</strong>）。配合 <strong>59 dB</strong> 正数 <code>UINT8</code> 线性 scale，开销仅 FP16 一半（<code>0.0625 bpw</code>）。',
+      en: '<strong>Stage 3 &mdash; Data-Free Antipodal 4D/2D Gaussian VQ + UINT8 Linear Scales:</strong> Quantize each 128-element group into 4D tuples (<code>0.75/1.0/1.5/2.0/2.5 bpw</code>) or 2D pairs (<code>3.0/3.5/4.0 bpw</code>) using universal synthetic $\\mathcal{N}(0,I_v)$ antipodal Euclidean $k$-means codebooks (total LUT = <strong>12.7 KB</strong> across the entire model). Positive <code>UINT8</code> linear scales deliver <strong>59 dB</strong> scale accuracy at half the cost of FP16 (<code>0.0625 bpw</code>).',
+      zh: '<strong>阶段 3 &mdash; Data-Free 反对称 4D/2D 高斯 VQ + UINT8 线性 Scale：</strong>每组 128 个权重直接按 4D（<code>0.75&ndash;2.5 bpw</code>）或 2D（<code>3.0&ndash;4.0 bpw</code>）查表映射至通用 $\\mathcal{N}(0,I_v)$ 反极欧氏 $k$-means 码本（整模型总 LUT 仅 <strong>12.7 KB</strong>）。配合 <strong>59 dB</strong> 正数 <code>UINT8</code> 线性 scale，开销仅 FP16 一半（<code>0.0625 bpw</code>）。',
       m: [
         { k: 'Total VQ LUT size', v: '12.7 KB (0.000015 bpw)' },
         { k: 'SQNR gain @ 2.0–2.5b', v: '+0.84 to +2.16 dB' },
@@ -862,8 +863,8 @@
       ]
     },
     {
-      en: '<strong>Stage 4 &mdash; Exact Block-4 Cholesky OBS Error Feedback:</strong> Quantize latent basis segments in 4-row (or 2-row) VQ blocks and propagate exact block quantization error through the inverse-Hessian Cholesky factor $U$ via $U_{BB}^\\top E_B = W_B - Q_B,\\; W_R \\leftarrow W_R - U_{BR}^\\top E_B$. This compensates both intra-layer correlation and cross-layer basis mismatch in ~80 seconds on one H100.',
-      zh: '<strong>阶段 4 &mdash; 精确 Block-4 Cholesky OBS 误差反馈：</strong>按 4 行（或 2 行）VQ 块顺序量化隐系数，并用逆 Hessian 上三角因子 $U$ 做代数精确的块误差回传 $U_{BB}^\\top E_B = W_B - Q_B,\\; W_R \\leftarrow W_R - U_{BR}^\\top E_B$，同时补偿层内相关与跨层基失配，单张 H100 上仅需 ~80 秒。',
+      en: '<strong>Stage 4 &mdash; Exact Block-$v$ Cholesky OBS Error Feedback ($v \\in \\{4, 2\\}$):</strong> Quantize latent basis segments in $v$-row VQ blocks and propagate exact block quantization error through the inverse-Hessian Cholesky factor $U$ via $U_{BB}^\\top E_B = W_B - Q_B,\\; W_R \\leftarrow W_R - U_{BR}^\\top E_B$. This compensates intra-layer correlation, FP8 basis error, and cross-layer basis mismatch in ~80 seconds on one H100.',
+      zh: '<strong>阶段 4 &mdash; 精确 Block-$v$ Cholesky OBS 误差反馈（$v \\in \\{4, 2\\}$）：</strong>按 $v$ 行 VQ 块顺序量化隐系数，并用逆 Hessian 上三角因子 $U$ 做代数精确的块误差回传 $U_{BB}^\\top E_B = W_B - Q_B,\\; W_R \\leftarrow W_R - U_{BR}^\\top E_B$，同时补偿层内相关、FP8 基误差与跨层基失配，单张 H100 上仅需 ~80 秒。',
       m: [
         { k: 'Block OBS update', v: 'Exact v×v tri-solve' },
         { k: 'Reader rel_err drop', v: '−22% vs. scalar v2' },
@@ -898,6 +899,15 @@
 
   /* ---- Demo 2: Verified Per-Projection Bit-Allocation Explorer ---- */
   var ALLOC = {
+    qwen3_32b: {
+      basis: 0.0064, layers: 64, metricLabel: 'MMLU 5-shot',
+      tiers: {
+        '3.85x': { bpw: 4.1562, ppl: 7.78, zs: 81.59, lmin: 4.15, lmax: 4.15, p: { v: 7.24, k: 6.79, o: 4.11, down: 4.24, up: 4.06, gate: 4.00, q: 3.92 } },
+        '5.08x': { bpw: 3.1484, ppl: 8.00, zs: 80.88, lmin: 3.14, lmax: 3.14, p: { v: 6.16, k: 5.79, o: 3.14, down: 3.29, up: 3.03, gate: 2.95, q: 2.92 } },
+        '6.00x': { bpw: 2.6667, ppl: 8.35, zs: 80.51, lmin: 2.66, lmax: 2.66, p: { v: 5.65, k: 5.28, o: 2.65, down: 2.79, up: 2.56, gate: 2.48, q: 2.43 } },
+        '7.47x': { bpw: 2.1406, ppl: 9.67, zs: 77.76, lmin: 2.13, lmax: 2.13, p: { v: 5.09, k: 4.73, o: 2.14, down: 2.28, up: 2.03, gate: 1.95, q: 1.89 } }
+      }
+    },
     llama31: {
       basis: 0.0181, layers: 32,
       tiers: {
@@ -945,7 +955,7 @@
     { k: 'q',    col: '#64748b', en: 'Attn Query (reader)',         zh: '注意力 Q（reader）' }
   ];
 
-  var curModel = 'llama31', curTier = '5.08x';
+  var curModel = 'qwen3_32b', curTier = '5.08x';
   function renderAlloc() {
     var zh = document.documentElement.getAttribute('data-lang') === 'zh';
     var M = ALLOC[curModel], T = M.tiers[curTier];
