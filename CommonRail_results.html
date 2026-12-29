@@ -142,8 +142,8 @@
 <main>
   <div class="hero">
     <h1><span class="lang-en">RailQuant &mdash; Valid Results Dashboard</span><span class="lang-zh">RailQuant &mdash; 有效实验总览看板</span></h1>
-    <p class="sub lang-en"><strong>RailQuant: One Shared Basis Replaces Online Rotations in Vector-Quantized LLMs</strong> &mdash; all completed, JSON-verified Table 1 (3 Base Families), <strong>Table 2 (3 Instruct Families, 48 runs, 5-shot MMLU &amp; MMLU-Pro)</strong>, Table 3B (<code>DeepSeek-R1-Distill-Qwen-7B</code>, 39,024 long-CoT rollouts), and real H100 NVL packed-format SM90 CUDA systems runs under the unified Pile-128 calibration harness. Hover any point for exact compression ratio, bit-width, PPL, and per-task scores.</p>
-    <p class="sub lang-zh"><strong>RailQuant：以单一共享白化基替代矢量量化大语言模型中的在线旋转</strong> &mdash;&mdash; 统一 Pile-128 校准协议下全部已完结、经 JSON 核验的 Table 1（三基座家族）、<strong>Table 2（三 Instruct 家族 48 组 5-shot MMLU &amp; MMLU-Pro）</strong>、Table 3B（<code>DeepSeek-R1-Distill-Qwen-7B</code>，共 39,024 次长链推理采样）与 H100 NVL 真实打包格式 SM90 CUDA 系统实测结果。鼠标悬停任意数据点可查看精确压缩率、平均 bit 与分任务分数。</p>
+    <p class="sub lang-en"><strong>RailQuant: One Shared Basis Replaces Online Rotations in Vector-Quantized LLMs</strong> &mdash; all completed, JSON-verified Table 1 (3 Base Families), <strong>Table 2 (4 Instruct Models up to 64-layer <code>Qwen3-32B</code>, 64 runs, 5-shot MMLU &amp; MMLU-Pro)</strong>, Table 3B (<code>DeepSeek-R1-Distill-Qwen-7B</code>, 39,024 long-CoT rollouts), and real H100 NVL packed-format SM90 CUDA systems runs under the unified Pile-128 calibration harness. Hover any point for exact compression ratio, bit-width, PPL, and per-task scores.</p>
+    <p class="sub lang-zh"><strong>RailQuant：以单一共享白化基替代矢量量化大语言模型中的在线旋转</strong> &mdash;&mdash; 统一 Pile-128 校准协议下全部已完结、经 JSON 核验的 Table 1（三基座家族）、<strong>Table 2（四 Instruct 模型含 64 层 <code>Qwen3-32B</code>，共 64 组 5-shot MMLU &amp; MMLU-Pro）</strong>、Table 3B（<code>DeepSeek-R1-Distill-Qwen-7B</code>，共 39,024 次长链推理采样）与 H100 NVL 真实打包格式 SM90 CUDA 系统实测结果。鼠标悬停任意数据点可查看精确压缩率、平均 bit 与分任务分数。</p>
     <div class="metric-pill">
       <span class="lang-en"><strong>X-axis Real Compression Ratio</strong> = <code>16 / avg_bpw</code> (strictly metadata-inclusive: weight codes + group scales + per-unit FP16 <code>smax</code> + FP8 shared basis <code>D</code> + layout bits + 12.7 KB VQ LUT).</span>
       <span class="lang-zh"><strong>横轴真实压缩率</strong> = <code>16 / avg_bpw</code>（严格全口径计费：权重码字 + 组 scale + 每单元 FP16 <code>smax</code> + FP8 共享基 <code>D</code> + 布局元数据 + 12.7 KB VQ 码本）。</span>
@@ -151,8 +151,8 @@
   </div>
 
   <div class="callout">
-    <p class="lang-en"><strong>Headline Takeaway (Unified Zero-Hyperparameter RailQuant vs. 4 Published Baselines across 7 Model Families):</strong> Across <strong>3 Base + 3 Instruct + 1 Reasoning</strong> model families, <strong>RailQuant achieves the lowest WikiText-2 PPL in 28/28 matched model &times; tier cells</strong>. At <strong><code>7.47&times;</code> (<code>2.14 bpw</code>)</strong>, it beats <code>GPTAQ W2</code> (ICML&rsquo;25) by <strong>+13.37 / +9.73 / +10.66 pts</strong> on base commonsense (Table 1) and by <strong>+20.34 / +16.83 / +22.95 MMLU pts</strong> (<strong>+6.28 / +15.51 / +15.13 MMLU-Pro</strong>) on Instruct models (Table 2, where all 2-bit baselines collapse to near-random chance on Llama-3.1-8B-Instruct!). At <code>5.08&times;</code>, it sweeps <strong>3/3 Instruct families on PPL, MMLU, and MMLU-Pro</strong>, and ranks <strong>#1 overall in 32K long-CoT reasoning</strong> (Table 3B, <strong>+4.06 to +6.35 on <code>AIME-120</code></strong>, all <code>p &le; 0.008</code>).</p>
-    <p class="lang-zh"><strong>核心结论（统一零超参 RailQuant vs. 四大基线，横跨七大模型家族）：</strong>在 <strong>3 基座 + 3 Instruct + 1 推理</strong> 共七大模型家族上，<strong>RailQuant 在 28/28 全部档位均取得最低 WikiText-2 PPL</strong>。在 <strong><code>7.47&times;</code>（<code>2.14 bpw</code>）</strong> 下，领先 <code>GPTAQ W2</code>（ICML&rsquo;25）<strong>+13.37 / +9.73 / +10.66 分</strong>（Table 1 基座常识）以及 <strong>+20.34 / +16.83 / +22.95 分 MMLU</strong>（Table 2 Instruct，MMLU-Pro <strong>+6.28 / +15.51 / +15.13</strong>；其中全部 2-bit 基线在 Llama-3.1-8B-Instruct 上均崩至随机猜测！）。<code>5.08&times;</code> 在 <strong>3/3 Instruct 家族横扫 PPL/MMLU/MMLU-Pro 全部第一</strong>，并在 Table 3B 32K 长链推理于 ~4&times; 与 ~5&times; 双夺第一（<code>AIME-120</code> 领先 <strong>+4.06 至 +6.35 分</strong>，全部 <code>p &le; 0.008</code>）。</p>
+    <p class="lang-en"><strong>Headline Takeaway (Unified Zero-Hyperparameter RailQuant vs. 4 Published Baselines across 8 Models from 7B to 32B):</strong> Across <strong>3 Base + 4 Instruct (incl. 64-layer <code>Qwen3-32B</code>) + 1 Reasoning</strong> models, <strong>RailQuant achieves the lowest WikiText-2 PPL in 32/32 matched model &times; tier cells</strong>. On 64-layer <strong><code>Qwen3-32B</code></strong> (where the single global rail costs only <code>0.0064 bpw</code>), RailQuant sweeps <strong>#1 on PPL, MMLU, and MMLU-Pro in every tier</strong>, and at <strong><code>7.47&times;</code> (<code>2.14 bpw</code>)</strong> hits <strong><code>77.76%</code> MMLU / <code>51.17%</code> MMLU-Pro</strong>&mdash;beating <code>GPTAQ W2</code> by <strong>+8.52 / +11.89</strong>, <code>HIGGS W2</code> by <strong>+22.56 / +22.85</strong>, and <strong>outperforming dense BF16 <code>Qwen3-8B</code> (<code>74.94% / 47.61%</code>) at half the linear weight memory!</strong> Across 7B&ndash;8B models at <code>7.47&times;</code>, it beats <code>GPTAQ W2</code> by <strong>+13.37 / +9.73 / +10.66 pts</strong> on base commonsense (Table 1) and <strong>+20.34 / +16.83 / +22.95 MMLU pts</strong> (Table 2), while ranking <strong>#1 overall in 32K long-CoT reasoning</strong> (Table 3B, <strong>+4.06 to +6.35 on <code>AIME-120</code></strong>, all <code>p &le; 0.008</code>).</p>
+    <p class="lang-zh"><strong>核心结论（统一零超参 RailQuant vs. 四大基线，横跨 7B&ndash;32B 共八大模型）：</strong>在 <strong>3 基座 + 4 Instruct（含 64 层 <code>Qwen3-32B</code>）+ 1 推理</strong> 共八大模型上，<strong>RailQuant 在 32/32 全部档位均取得最低 WikiText-2 PPL</strong>。在 64 层 <strong><code>Qwen3-32B</code></strong> 上（单一共享轨开销降至仅 <code>0.0064 bpw</code>），RailQuant 横扫<strong>全部档位的 PPL / MMLU / MMLU-Pro 三项第一</strong>，且在 <strong><code>7.47&times;</code>（<code>2.14 bpw</code>）</strong> 保持 <strong><code>77.76%</code> MMLU / <code>51.17%</code> MMLU-Pro</strong>&mdash;&mdash;领先 <code>GPTAQ W2</code> <strong>+8.52 / +11.89</strong>、领先 <code>HIGGS W2</code> <strong>+22.56 / +22.85</strong>，甚至以<strong>一半线性显存反杀全精度 BF16 <code>Qwen3-8B</code>（<code>74.94% / 47.61%</code>）！</strong>在 7B&ndash;8B 模型 <code>7.47&times;</code> 下领先 <code>GPTAQ W2</code> <strong>+13.37 / +9.73 / +10.66 分</strong>（Table 1）及 <strong>+20.34 / +16.83 / +22.95 分 MMLU</strong>（Table 2），并在 Table 3B 32K 长链推理于 ~4&times; 与 ~5&times; 双夺第一（<code>AIME-120</code> 领先 <strong>+4.06 至 +6.35 分</strong>，全部 <code>p &le; 0.008</code>）。</p>
   </div>
 
   <!-- =================================================================== -->
@@ -386,14 +386,15 @@
   <!-- SECTION 4: TABLE 2 PARAMETRIC KNOWLEDGE (3 INSTRUCT FAMILIES)       -->
   <!-- =================================================================== -->
   <h2 id="instruct">
-    <span><span class="lang-en">4. Table 2: Parametric Knowledge Retention (3 Instruct Families)</span><span class="lang-zh">4. Table 2：参数知识留存（三大 Instruct 家族 48 组全齐）</span></span>
-    <span class="sec-tag">5-Shot MMLU (14,042) &middot; MMLU-Pro (12,032) &middot; 48 Runs</span>
+    <span><span class="lang-en">4. Table 2: Parametric Knowledge Retention (4 Instruct Models, 7B&ndash;32B)</span><span class="lang-zh">4. Table 2：参数知识留存（四大 Instruct 模型，7B&ndash;32B 共 64 组全齐）</span></span>
+    <span class="sec-tag">5-Shot MMLU (14,042) &middot; MMLU-Pro (12,032) &middot; 64 Runs (7B&ndash;32B)</span>
   </h2>
 
   <div class="plot-card">
     <div class="plot-bar">
       <div class="tabs" id="tabs-t2-model">
-        <button class="tab active" data-model="qwen3_inst">Qwen3-8B</button>
+        <button class="tab active" data-model="qwen3_32b">Qwen3-32B (64L)</button>
+        <button class="tab" data-model="qwen3_inst">Qwen3-8B</button>
         <button class="tab" data-model="llama31_inst">Llama-3.1-8B-Inst</button>
         <button class="tab" data-model="qwen25_inst">Qwen2.5-7B-Inst</button>
       </div>
@@ -447,6 +448,44 @@
         <tr><td>~7.5&times;</td><td>GPTAQ (<code>W2g128</code>, ICML&rsquo;25)</td><td class="num">7.47&times;</td><td class="num">22.80</td><td class="num hi-warn">28.42</td><td class="num">16.91</td><td class="num">17.28</td><td class="num">47.37</td><td class="num">19.70</td><td class="num">29.14</td><td class="num">39.67</td><td class="num">17.92</td></tr>
         <tr><td>~7.9&times;</td><td>HIGGS (<code>W2 p=2</code>, NAACL&rsquo;25)</td><td class="num">7.88&times;</td><td class="num hi-warn">552.49</td><td class="num hi-warn">26.58</td><td class="num hi-warn">11.39</td><td class="num hi-warn">29.64</td><td class="num">39.47</td><td class="num hi-warn">15.43</td><td class="num hi-warn">187.95</td><td class="num hi-warn">24.63</td><td class="num hi-warn">11.41</td></tr>
         <tr class="ours"><td>~7.5&times;</td><td><strong>RailQuant (Ours)</strong></td><td class="num best">7.47&times;</td><td class="num hi-ok">14.70</td><td class="num hi-ok">48.76</td><td class="num hi-ok">23.19</td><td class="num hi-ok">10.84</td><td class="num hi-ok">64.20</td><td class="num hi-ok">35.21</td><td class="num hi-ok">14.78</td><td class="num hi-ok">62.62</td><td class="num hi-ok">33.05</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="table-wrap" style="margin-top:16px;">
+    <table>
+      <thead>
+        <tr>
+          <th><span class="lang-en">Tier</span><span class="lang-zh">档位</span></th>
+          <th><span class="lang-en">Method (<code>Qwen/Qwen3-32B</code> &middot; 64 Layers &middot; 32.8B &middot; Single $K=1$ Rail = 0.0064 bpw)</span><span class="lang-zh">方法（<code>Qwen/Qwen3-32B</code> &middot; 64 层 &middot; 32.8B &middot; 单轨仅 0.0064 bpw）</span></th>
+          <th class="num">Real Comp.</th>
+          <th class="num">Avg bpw</th>
+          <th class="num">WT2 PPL &darr;</th>
+          <th class="num"><strong>MMLU (5-shot) &uarr;</strong></th>
+          <th class="num"><strong>MMLU-Pro (5-shot) &uarr;</strong></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Dense</td><td>BF16 (<code>Qwen/Qwen3-32B</code>, 64L)</td><td class="num">1.00&times;</td><td class="num">16.00</td><td class="num">7.70</td><td class="num best">81.88</td><td class="num best">59.45</td></tr>
+        <tr class="band"><td colspan="7">~4&times; Compression (4.03&ndash;4.16 bpw) &mdash; 99.6% Dense MMLU-Pro Retention (#1 on all 3 metrics)</td></tr>
+        <tr><td>~4&times;</td><td>AWQ (<code>W4g128</code>)</td><td class="num">3.85&times;</td><td class="num">4.16</td><td class="num">7.88</td><td class="num">81.37</td><td class="num">57.84</td></tr>
+        <tr><td>~4&times;</td><td>GPTQ (<code>W4g128</code>)</td><td class="num">3.85&times;</td><td class="num">4.16</td><td class="num">7.92</td><td class="num">81.33</td><td class="num">57.85</td></tr>
+        <tr><td>~4&times;</td><td>GPTAQ (<code>W4g128</code>, ICML&rsquo;25)</td><td class="num">3.85&times;</td><td class="num">4.16</td><td class="num">7.81</td><td class="num">81.21</td><td class="num">57.95</td></tr>
+        <tr><td>~4&times;</td><td>HIGGS (<code>W4 p=2</code>, NAACL&rsquo;25)</td><td class="num">3.97&times;</td><td class="num">4.03</td><td class="num">8.13</td><td class="num">80.44</td><td class="num">58.57</td></tr>
+        <tr class="ours"><td>~4&times;</td><td><strong>RailQuant (Ours)</strong></td><td class="num best">3.85&times;</td><td class="num best">4.16</td><td class="num hi-ok">7.78</td><td class="num hi-ok">81.59</td><td class="num hi-ok">59.23</td></tr>
+        <tr class="band"><td colspan="7">~5&times; Compression (3.03&ndash;3.15 bpw) &mdash; Clean Sweep (+1.09~+2.55 MMLU, +2.63~+3.99 MMLU-Pro)</td></tr>
+        <tr><td>~5&times;</td><td>AWQ (<code>W3g128</code>)</td><td class="num">5.08&times;</td><td class="num">3.15</td><td class="num">8.78</td><td class="num">79.06</td><td class="num">53.44</td></tr>
+        <tr><td>~5&times;</td><td>GPTQ (<code>W3g128</code>)</td><td class="num">5.08&times;</td><td class="num">3.15</td><td class="num">8.43</td><td class="num">79.07</td><td class="num">53.72</td></tr>
+        <tr><td>~5&times;</td><td>GPTAQ (<code>W3g128</code>, ICML&rsquo;25)</td><td class="num">5.08&times;</td><td class="num">3.15</td><td class="num">8.35</td><td class="num">79.79</td><td class="num">54.80</td></tr>
+        <tr><td>~5&times;</td><td>HIGGS (<code>W3 p=2</code>, NAACL&rsquo;25)</td><td class="num">5.28&times;</td><td class="num">3.03</td><td class="num">8.99</td><td class="num">78.33</td><td class="num">54.12</td></tr>
+        <tr class="ours"><td>~5&times;</td><td><strong>RailQuant (Ours)</strong></td><td class="num best">5.08&times;</td><td class="num best">3.15</td><td class="num hi-ok">8.00</td><td class="num hi-ok">80.88</td><td class="num hi-ok">57.43</td></tr>
+        <tr class="band"><td colspan="7">~6&times; Compression (2.67 bpw, 18% less memory) &mdash; Beats ALL FOUR 3-bit baselines on both MMLU &amp; MMLU-Pro!</td></tr>
+        <tr class="ours"><td>~6&times;</td><td><strong>RailQuant (Ours)</strong></td><td class="num best">6.00&times;</td><td class="num best">2.67</td><td class="num hi-ok">8.35</td><td class="num hi-ok">80.51</td><td class="num hi-ok">55.96</td></tr>
+        <tr class="band"><td colspan="7">~7.5&times;&ndash;7.9&times; (2.03&ndash;2.14 bpw) &mdash; 2-bit 32B beats Dense BF16 Qwen3-8B (74.94 / 47.61) at half the linear memory!</td></tr>
+        <tr><td>~7.5&times;</td><td>GPTQ (<code>W2g128</code>)</td><td class="num">7.47&times;</td><td class="num">2.14</td><td class="num hi-warn">13.82</td><td class="num">67.31</td><td class="num">37.98</td></tr>
+        <tr><td>~7.5&times;</td><td>GPTAQ (<code>W2g128</code>, ICML&rsquo;25)</td><td class="num">7.47&times;</td><td class="num">2.14</td><td class="num">12.22</td><td class="num">69.24</td><td class="num">39.28</td></tr>
+        <tr><td>~7.9&times;</td><td>HIGGS (<code>W2 p=2</code>, NAACL&rsquo;25)</td><td class="num">7.88&times;</td><td class="num">2.03</td><td class="num hi-warn">16.07</td><td class="num hi-warn">55.20</td><td class="num hi-warn">28.32</td></tr>
+        <tr class="ours"><td>~7.5&times;</td><td><strong>RailQuant (Ours)</strong></td><td class="num best">7.47&times;</td><td class="num best">2.14</td><td class="num hi-ok">9.67</td><td class="num hi-ok">77.76</td><td class="num hi-ok">51.17</td></tr>
       </tbody>
     </table>
   </div>
@@ -623,8 +662,8 @@
     <div class="card ok">
       <h3><span class="lang-en">Verified Today (All 3 Main Tables + H100 Systems Complete)</span><span class="lang-zh">目前已实证站稳的结论（三大主表 + H100 系统实测全齐）</span></h3>
       <ul>
-        <li><span class="lang-en"><strong>28/28 PPL sweeps across 7 model families &times; 5 methods:</strong> RailQuant achieves the lowest WikiText-2 PPL at every single tier across 3 Base, 3 Instruct, and 1 Long-CoT Reasoning model with zero model-specific hyperparameters.</span><span class="lang-zh"><strong>七大家族 &times; 五方法 28/28 全档 PPL 第一：</strong>同一套零超参配置在三大基座、三大 Instruct 与 R1 推理模型全部档位上 PPL 全面击败 <code>AWQ</code>、<code>GPTQ</code>、<code>GPTAQ</code> 与 <code>HIGGS</code>。</span></li>
-        <li><span class="lang-en"><strong>Parametric knowledge retention (Table 2, 48 runs):</strong> Sweeps 3/3 Instruct families at <code>5.08&times;</code> on PPL, MMLU (<code>+1.76&ndash;6.75</code>), and MMLU-Pro (<code>+1.89&ndash;9.29</code>), and crushes <code>GPTAQ W2</code> at <code>7.47&times;</code> by <strong>+20.34 / +16.83 / +22.95 MMLU pts</strong> (<strong>+6.28 / +15.51 / +15.13 MMLU-Pro</strong>).</span><span class="lang-zh"><strong>参数知识留存（Table 2，48 组全齐）：</strong><code>5.08&times;</code> 横扫 3/3 Instruct 家族 PPL、MMLU（<code>+1.76&ndash;6.75</code>）与 MMLU-Pro（<code>+1.89&ndash;9.29</code>）；<code>7.47&times;</code> 领先 <code>GPTAQ W2</code> <strong>+20.34 / +16.83 / +22.95 分 MMLU</strong>（MMLU-Pro <strong>+6.28 / +15.51 / +15.13</strong>）。</span></li>
+        <li><span class="lang-en"><strong>32/32 PPL sweeps across 8 models (7B&ndash;32B) &times; 5 methods:</strong> RailQuant achieves the lowest WikiText-2 PPL at every single tier across 3 Base, 4 Instruct (up to 64-layer <code>Qwen3-32B</code>), and 1 Long-CoT Reasoning model with zero model-specific hyperparameters.</span><span class="lang-zh"><strong>八大模型（7B&ndash;32B）&times; 五方法 32/32 全档 PPL 第一：</strong>同一套零超参配置在三大基座、四大 Instruct（含 64 层 <code>Qwen3-32B</code>）与 R1 推理模型全部档位上 PPL 全面击败 <code>AWQ</code>、<code>GPTQ</code>、<code>GPTAQ</code> 与 <code>HIGGS</code>。</span></li>
+        <li><span class="lang-en"><strong>Parametric knowledge &amp; 64-layer 32B scale-up (Table 2, 64 runs):</strong> Sweeps 4/4 Instruct models at <code>5.08&times;</code> on PPL, MMLU, and MMLU-Pro; crushes <code>GPTAQ W2</code> at <code>7.47&times;</code> by <strong>+20.34 / +16.83 / +22.95 / +8.52 MMLU pts</strong> (<strong>+6.28 / +15.51 / +15.13 / +11.89 MMLU-Pro</strong>); and on 64-layer <code>Qwen3-32B</code> (basis = <code>0.0064 bpw</code>), 2-bit RailQuant hits <strong><code>77.76% / 51.17%</code></strong>&mdash;beating dense BF16 <code>Qwen3-8B</code> (<code>74.94% / 47.61%</code>) at half the weight memory!</span><span class="lang-zh"><strong>参数知识留存与 64 层 32B 尺度扩展（Table 2，64 组全齐）：</strong><code>5.08&times;</code> 横扫 4/4 Instruct 模型全部三项第一；<code>7.47&times;</code> 领先 <code>GPTAQ W2</code> <strong>+20.34 / +16.83 / +22.95 / +8.52 分 MMLU</strong>（MMLU-Pro <strong>+6.28 / +15.51 / +15.13 / +11.89</strong>）；在 64 层 <code>Qwen3-32B</code>（单轨仅 <code>0.0064 bpw</code>）上 2-bit 达 <strong><code>77.76% / 51.17%</code></strong>，以一半线性显存反杀全精度 BF16 <code>Qwen3-8B</code>！</span></li>
         <li><span class="lang-en"><strong>Long-CoT reasoning &amp; error-accumulation resilience (Table 3B):</strong> Across 39,024 32K rollouts on <code>DeepSeek-R1-Distill-Qwen-7B</code>, RailQuant wins overall at both ~4&times; (<code>62.78%</code>, shortest CoT) and ~5&times; (<code>58.89%</code>, <code>+3.53&ndash;3.55</code> vs. scalar 3-bit, <code>+1.47</code> vs. HIGGS), leads <code>AIME-120</code> by <strong>+4.06 to +6.35 pts</strong> (all <code>p &le; 0.008</code>), and beats all 3-bit scalar baselines at <strong>6.00&times;</strong> (<code>56.00%</code>).</span><span class="lang-zh"><strong>长链推理抗误差累积实证（Table 3B）：</strong>39,024 次 32K 采样中 ~4&times;（<code>62.78%</code>）与 ~5&times;（<code>58.89%</code>）双获第一，<code>AIME-120</code> 领先全部 3-bit 基线 <strong>+4.06 至 +6.35 分</strong>（全部 <code>p &le; 0.008</code>），<strong>6.00&times;</strong>（<code>56.00%</code>）压制全部 3-bit 标量基线。</span></li>
         <li><span class="lang-en"><strong>Real packed format &amp; SM90 CUDA decode verified on H100 NVL:</strong> All 4 full 32-layer <code>Llama-3.1-8B</code> checkpoints load directly from <code>4.06&ndash;5.81 GB</code> files into <code>4.29&ndash;6.01 GB</code> total VRAM (up to <code>6.50&times;</code> linear), reproduce exact Table 1A PPL, and deliver <strong>1.12&times;&ndash;1.23&times;</strong> end-to-end <code>B=1</code> speedups (<strong>1.13&times;&ndash;1.34&times;</strong> linear).</span><span class="lang-zh"><strong>H100 NVL 真实打包格式与 SM90 CUDA 解码实证：</strong>完整 32 层 <code>Llama-3.1-8B</code> 全 4 档直接加载仅占 <code>4.29&ndash;6.01 GB</code> 总显存（线性最高 <code>6.50&times;</code>），直测 PPL 精确吻合，<code>B=1</code> 端到端实测加速 <strong>1.12&times;&ndash;1.23&times;</strong>（线性 <strong>1.13&times;&ndash;1.34&times;</strong>）。</span></li>
       </ul>
@@ -844,6 +883,37 @@
   };
 
   var SERIES_T2 = {
+    qwen3_32b: {
+      isInstruct: true,
+      dense: { label: "Dense BF16", ratio: 1.00, bpw: 16.00, ppl: 7.70, mmlu: 81.88, mmlu_pro: 59.45 },
+      lines: [
+        { id: "crv2", name: "RailQuant (Ours)", color: "#1b7f58", width: 3.0, dash: "", shape: "circle", pts: [
+          { tag: "3.85x", ratio: 3.85, bpw: 4.16, ppl: 7.78, mmlu: 81.59, mmlu_pro: 59.23 },
+          { tag: "5.08x", ratio: 5.08, bpw: 3.15, ppl: 8.00, mmlu: 80.88, mmlu_pro: 57.43 },
+          { tag: "6.00x", ratio: 6.00, bpw: 2.67, ppl: 8.35, mmlu: 80.51, mmlu_pro: 55.96 },
+          { tag: "7.47x", ratio: 7.47, bpw: 2.14, ppl: 9.67, mmlu: 77.76, mmlu_pro: 51.17 }
+        ]},
+        { id: "gptaq", name: "GPTAQ (ICML'25)", color: "#7c3aed", width: 2.3, dash: "", shape: "diamond", pts: [
+          { tag: "W4g128", ratio: 3.85, bpw: 4.16, ppl: 7.81,  mmlu: 81.21, mmlu_pro: 57.95 },
+          { tag: "W3g128", ratio: 5.08, bpw: 3.15, ppl: 8.35,  mmlu: 79.79, mmlu_pro: 54.80 },
+          { tag: "W2g128", ratio: 7.47, bpw: 2.14, ppl: 12.22, mmlu: 69.24, mmlu_pro: 39.28 }
+        ]},
+        { id: "higgs", name: "HIGGS (NAACL'25)", color: "#d97706", width: 2.1, dash: "5,3", shape: "hollow_sq", pts: [
+          { tag: "W4 p=2", ratio: 3.97, bpw: 4.03, ppl: 8.13,  mmlu: 80.44, mmlu_pro: 58.57 },
+          { tag: "W3 p=2", ratio: 5.28, bpw: 3.03, ppl: 8.99,  mmlu: 78.33, mmlu_pro: 54.12 },
+          { tag: "W2 p=2", ratio: 7.88, bpw: 2.03, ppl: 16.07, mmlu: 55.20, mmlu_pro: 28.32 }
+        ]},
+        { id: "gptq", name: "GPTQ (g128)", color: "#c44717", width: 2.0, dash: "5,4", shape: "triangle", pts: [
+          { tag: "W4g128", ratio: 3.85, bpw: 4.16, ppl: 7.92,  mmlu: 81.33, mmlu_pro: 57.85 },
+          { tag: "W3g128", ratio: 5.08, bpw: 3.15, ppl: 8.43,  mmlu: 79.07, mmlu_pro: 53.72 },
+          { tag: "W2g128", ratio: 7.47, bpw: 2.14, ppl: 13.82, mmlu: 67.31, mmlu_pro: 37.98 }
+        ]},
+        { id: "awq", name: "AWQ (g128)", color: "#2563eb", width: 2.0, dash: "2,3", shape: "square", pts: [
+          { tag: "W4g128", ratio: 3.85, bpw: 4.16, ppl: 7.88, mmlu: 81.37, mmlu_pro: 57.84 },
+          { tag: "W3g128", ratio: 5.08, bpw: 3.15, ppl: 8.78, mmlu: 79.06, mmlu_pro: 53.44 }
+        ]}
+      ]
+    },
     qwen3_inst: {
       isInstruct: true,
       dense: { label: "Dense BF16", ratio: 1.00, bpw: 16.00, ppl: 9.85, mmlu: 74.94, mmlu_pro: 47.61 },
@@ -1156,7 +1226,7 @@
   }
 
   var curMetric = { llama: 'zs', qwen: 'zs', qwen3: 'zs', r1q7b: 'macro', t2: 'mmlu' };
-  var curT2Model = 'qwen3_inst';
+  var curT2Model = 'qwen3_32b';
   function redrawAll() {
     drawPlot('svg-llama', SERIES_LLAMA, curMetric.llama);
     drawPlot('svg-qwen',  SERIES_QWEN,  curMetric.qwen);
