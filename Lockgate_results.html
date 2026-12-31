@@ -124,6 +124,7 @@
   <div class="hdr-wrap">
     <div class="hdr-left">
       <a href="./Lockgate_hub.html" class="hdr-btn back">&larr; <span class="lang-en">Lockgate Hub</span><span class="lang-zh">返回项目索引</span></a>
+      <a href="./Dec_31_e2_e3_update.html" class="hdr-btn"><span class="lang-en">Dec 31 E2/E3</span><span class="lang-zh">12/31 E2/E3</span></a>
       <a href="./Dec_25_e1_update.html" class="hdr-btn"><span class="lang-en">Dec 25 E1</span><span class="lang-zh">12/25 E1 消融</span></a>
       <a href="./Dec_21_project_update.html" class="hdr-btn"><span class="lang-en">Dec 21 Report</span><span class="lang-zh">12/21 阶段报告</span></a>
       <a href="./Dec_18_project_update.html" class="hdr-btn"><span class="lang-en">Dec 18 Method</span><span class="lang-zh">12/18 方法页</span></a>
@@ -151,8 +152,8 @@
   </div>
 
   <div class="callout">
-    <p class="lang-en"><strong>Conservative Status Note:</strong> All <strong>5 published KV-compression paradigms</strong> are now completely evaluated across multi-point curves on both <code>8K</code> (16/16 complete) and the official <code>16K</code> Main Table (<strong>24/24 Wave 1+2 complete</strong>, 8 external configs). On <code>16K</code>, <code>KIVI-2</code> (69.29% at 5.37&times;) matches BF16 at ~5&times;, while <strong>Lockgate strictly dominates the entire high-compression <code>8.7&times;&ndash;13.9&times;</code> frontier</strong>: <code>Lockgate s30_02</code> (<strong>67.81%</strong> at <strong>8.73&times;</strong>, 137 MB) beats 3.13-bit <code>TurboQuant-3</code> (67.46% at 4.80&times;) with <strong>1.82&times; less storage</strong>, crushes same-bit <code>TurboQuant-2</code> (46.31% at 5.36&times;) by <strong>+21.50 pp (+37.00 pp AIME)</strong>, and beats iso-storage <code>BreadthKV-2b b1024</code> (63.65% at 8.99&times;) by <strong>+4.16 pp (+8.16 pp AIME)</strong>. At ~80&ndash;86 MB, 1.10-bit <code>Lockgate s60_02</code> (<strong>65.72%</strong> at <strong>13.90&times;</strong>) beats <code>BreadthKV-2b b512</code> (56.33% at 14.92&times;) by <strong>+9.39 pp (+16.50 pp AIME)</strong> with <strong>23% lower EffMT</strong>. Remaining submission items: <code>Dense-RLVR</code> BF16 control, second reasoning backbone, and Triton throughput curves.</p>
-    <p class="lang-zh"><strong>克制声明：</strong>全部 <strong>5 大主流已发表 KV 压缩范式</strong>现已在 <code>8K</code>（16/16 全结）与官方 <code>16K</code> 主表（<strong>Wave 1+2 共 24/24 全结</strong>，8 档外部基线多点成线）上全部收官。在 <code>16K</code> 上，<code>KIVI-2</code>（5.37&times;，69.29%）守住 ~5&times; 无损基线，而 <strong>Lockgate 完整支配整个 <code>8.7&times;&ndash;13.9&times;</code> 高压缩前沿</strong>：<code>Lockgate s30_02</code>（<strong>8.73&times;</strong>，137 MB，<strong>67.81%</strong>）以 <strong>1.82&times; 更小峰值存储</strong>反超 3.13-bit <code>TurboQuant-3</code>（4.80&times;，67.46%），同 bit 碾压 <code>TurboQuant-2</code>（5.36&times;，46.31%）<strong>+21.50 pp（AIME +37.00 pp）</strong>，同存储领先 <code>BreadthKV-2b b1024</code>（8.99&times;，63.65%）<strong>+4.16 pp（AIME +8.16 pp）</strong>；~85 MB 极限档上，1.10-bit <code>s60_02</code>（<strong>13.90&times;</strong>，<strong>65.72%</strong>）领先 <code>BreadthKV-2b b512</code>（14.92&times;，56.33%）<strong>+9.39 pp（AIME +16.50 pp）</strong>且 EffMT 还低 23%。剩余投稿补丁：<code>Dense-RLVR</code> BF16 控制组、第二推理底座与 Triton 吞吐实测。</p>
+    <p class="lang-en"><strong>Conservative Status Note (Dec 31, 2026):</strong> On <code>Qwen/Qwen3-8B</code>, the entire <strong>5-paradigm 16K Main Table (24/24)</strong>, <strong>8K Sweep (16/16)</strong>, <strong>E1 Fairness Control (15/15)</strong>, and <strong>E3 Component Ablations (13/16 core locked)</strong> are audited and complete. <code>Lockgate</code> strictly dominates the <code>8.7&times;&ndash;13.9&times;</code> high-compression frontier, <code>E1</code> proves Online KV-QAT rescues <code>+6.67 pp AIME / +3.00 pp Macro</code> at <code>s60_02</code> and 3D-dominates <code>Dense-RLVR + BreadthKV</code>, and <code>E3</code> causally verifies every component (<code>2-Bit Probe +10.63 pp</code>, <code>naive_bf16</code> 4.8%/10.6% collapse, <code>naive_full_quant</code> &minus;3.79 pp GPQA, <code>&lambda;<sub>mt</sub>=0</code> +26.6% 16K EffMT bloat / &minus;4.33 pp 8K). <strong>In flight:</strong> E2 second backbone <code>DeepSeek-R1-Distill-Llama-8B</code> (6/18 audited: <code>Turbo-3</code> 58.58% &amp; <code>BreadthKV</code> 51.35% complete; 4 rows running) + 3 tail E3 16K runs. Real packed-INT2 GPU serving speedup (&sect;4.5) is scheduled post-draft.</p>
+    <p class="lang-zh"><strong>克制声明（2026-12-31 更新）：</strong><code>Qwen/Qwen3-8B</code> 上的<strong>五大范式 16K 主表（24/24）</strong>、<strong>8K 扫点（16/16）</strong>、<strong>E1 公平性对照（15/15）</strong>与 <strong>E3 组件消融（13/16 核心结论全锁）</strong>已全部审计入库：<code>Lockgate</code> 完整支配 <code>8.7&times;&ndash;13.9&times;</code> 前沿；<code>E1</code> 坐实高压缩 <code>s60_02</code> 在线救回 <code>+6.67 pp AIME / +3.00 pp Macro</code> 并三维支配 <code>Dense-RLVR + BreadthKV</code>；<code>E3</code> 对三大组件逐一因果证伪（<code>2-Bit 探针 +10.63 pp</code>、<code>naive_bf16</code> 4.8%/10.6% 崩盘、<code>naive_full_quant</code> GPQA &minus;3.79 pp、<code>&lambda;<sub>mt</sub>=0</code> 16K EffMT 贵 +26.6% / 8K 跌 &minus;4.33 pp）。<strong>进行中：</strong>E2 第二底座 <code>DeepSeek-R1-Distill-Llama-8B</code>（已完 6/18：<code>Turbo-3</code> 58.58% 与 <code>BreadthKV</code> 51.35% 出炉，余 4 行在跑）+ E3 末尾 3 个 16K 子任务；真实 packed-INT2 GPU 加速（&sect;4.5）按计划在正文初稿后补齐。</p>
   </div>
 
   <!-- =================================================================== -->
@@ -254,6 +255,16 @@
     </tr>
     <tr>
       <td><strong><code>Dense-RLVR + BreadthKV b1024</code></strong> (3/3)</td><td class="num">3.36b</td><td class="num">11.24&times;</td><td class="num">106 MB/seq <span class="dim">(12.09K)</span></td><td class="num">61.9M</td><td class="num">93.20%</td><td class="num hi-warn">51.89%</td><td class="num">52.00%</td><td class="num hi-warn">65.70%</td>
+    </tr>
+    <tr class="band"><td colspan="9"><span class="lang-en">E3 Component Ablations on 16K (<code>s30_02</code>, <code>1.93b</code> &mdash; <a href="./Dec_31_e2_e3_update.html">Full Dec 31 Analysis &rarr;</a>)</span><span class="lang-zh">E3 组件消融 16K 实测（<code>s30_02</code>，<code>1.93b</code> &mdash; <a href="./Dec_31_e2_e3_update.html">12/31 详析 &rarr;</a>）</span></td></tr>
+    <tr>
+      <td><code>E3b: s30_02 w/o MT Penalty</code> (<code>&lambda;<sub>mt</sub>=0</code>, 3/3)</td><td class="num">1.93b</td><td class="num">7.48&times;</td><td class="num">160 MB/seq <span class="dim">(18.17K)</span></td><td class="num hi-warn">109.3M <span class="dim">(+27%)</span></td><td class="num">94.60%</td><td class="num">56.06%</td><td class="num">53.50%</td><td class="num">68.05%</td>
+    </tr>
+    <tr>
+      <td><code>E3c-2: s30_02 naive_full_quant</code> (2/3, AIME running)</td><td class="num">1.93b</td><td class="num dim">&mdash;</td><td class="num dim">98 / 131 MB</td><td class="num hi-warn">+29&ndash;34%</td><td class="num">94.40%</td><td class="num hi-warn">52.02% <span class="dim">(&minus;3.8)</span></td><td class="num dim"><em>running</em></td><td class="num dim">&ndash;</td>
+    </tr>
+    <tr>
+      <td><code>E3c-1: s30_02 naive_bf16</code> (collapse, 100% trunc)</td><td class="num">1.93b</td><td class="num dim">&mdash;</td><td class="num hi-warn">294 MB (MATH)</td><td class="num hi-warn">289.6M (MATH)</td><td class="num hi-warn">4.80%</td><td class="num dim"><em>pending</em></td><td class="num dim"><em>pending</em></td><td class="num hi-warn">Collapse</td>
     </tr>
     <tr class="band"><td colspan="9"><span class="lang-en">Iso-Storage Cross-Length Reference (Same Absolute Max Storage Budget &le; 145 MB/seq)</span><span class="lang-zh">同峰值存储跨长度参照（绝对峰值存储 &le; 145 MB/seq）</span></td></tr>
     <tr><td><code>KIVI-2 @ 8K</code> (<em>Iso-Storage ref vs. 16K Lockgate</em>)</td><td class="num">2.75b</td><td class="num">8.24&times; <span class="dim">(vs BF16@16K)</span></td><td class="num">145 MB/seq <span class="dim">(16.50K)</span></td><td class="num">58.6M</td><td class="num">86.20%</td><td class="num">50.00%</td><td class="num">30.67%</td><td class="num hi-warn">55.62% <span class="dim">(&minus;12.2 vs s30@16K)</span></td></tr>
@@ -383,39 +394,74 @@
     <tr><td><code>8k_probeduo_s30_02</code> (Official Duo FP16)</td><td class="num">1.93b</td><td class="num">6.78&times;</td><td class="num">111 MB/seq <span class="dim">(12.59K)</span></td><td class="num">46.9M</td><td class="num">87.40%</td><td class="num">50.00%</td><td class="num">28.67%</td><td class="num">55.36%</td></tr>
     <tr><td><strong><code>8k_probe2b_s60_02</code></strong> (Ours 2-bit probe)</td><td class="num">1.10b</td><td class="num hi-ok">11.60&times;</td><td class="num hi-ok">65 MB/seq <span class="dim">(7.36K)</span></td><td class="num hi-ok">27.2M</td><td class="num">87.00%</td><td class="num">50.51%</td><td class="num">26.00%</td><td class="num hi-ok">54.50% <span class="dim">(+10.63!)</span></td></tr>
     <tr><td><code>8k_probeduo_s60_02</code> (Official Duo FP16)</td><td class="num">1.10b</td><td class="num">9.93&times;</td><td class="num">76 MB/seq <span class="dim">(8.60K)</span></td><td class="num hi-warn">36.1M</td><td class="num hi-warn">74.00%</td><td class="num hi-warn">44.95%</td><td class="num hi-warn">12.67%</td><td class="num hi-warn">43.87%</td></tr>
+    <tr class="band"><td colspan="9"><span class="lang-en">E3b &amp; E3c Training Ablations (3/3 Complete on 8K, <code>s30_02</code> 1.93b &mdash; <a href="./Dec_31_e2_e3_update.html">Full Analysis &rarr;</a>)</span><span class="lang-zh">E3b / E3c 训练机制消融（8K 3/3 完赛，<code>s30_02</code> 1.93b &mdash; <a href="./Dec_31_e2_e3_update.html">详析 &rarr;</a>）</span></td></tr>
+    <tr><td><code>E3b: 8k_s30_02_lmt0</code> (<code>&lambda;<sub>mt</sub>=0.0</code>)</td><td class="num">1.93b</td><td class="num">7.13&times;</td><td class="num">105 MB/seq <span class="dim">(11.97K)</span></td><td class="num hi-warn">43.2M</td><td class="num">88.00%</td><td class="num">55.05%</td><td class="num hi-warn">26.67%</td><td class="num hi-warn">56.57% <span class="dim">(&minus;4.33)</span></td></tr>
+    <tr><td><code>E3c-2: 8k_s30_02_naive_fullq</code> (single-stream quant)</td><td class="num">1.93b</td><td class="num">7.17&times;</td><td class="num">105 MB/seq <span class="dim">(11.92K)</span></td><td class="num hi-warn">42.4M</td><td class="num">87.40%</td><td class="num">53.54%</td><td class="num hi-warn">29.33%</td><td class="num hi-warn">56.76% <span class="dim">(&minus;4.14)</span></td></tr>
+    <tr><td><code>E3c-1: 8k_s30_02_naive_bf16</code> (BF16 backward)</td><td class="num">1.93b</td><td class="num">4.81&times;</td><td class="num hi-warn">156 MB/seq <span class="dim">(17.74K)</span></td><td class="num hi-warn">80.6M</td><td class="num hi-warn">5.00%</td><td class="num hi-warn">26.26%</td><td class="num hi-warn">0.67%</td><td class="num hi-warn">10.64% <span class="dim">(100% trunc)</span></td></tr>
   </table></div>
 
   <!-- =================================================================== -->
-  <!-- SECTION 4: 30-SECOND CONSERVATIVE DIGEST                            -->
+  <!-- SECTION 4: E2 SECOND BACKBONE (DeepSeek-R1-Distill-Llama-8B)        -->
   <!-- =================================================================== -->
   <h2>
-    <span><span class="lang-en">4. 30-Second Digest: Verified vs. Still Open</span><span class="lang-zh">4. 30 秒速览：已验证 vs 待验证缺口</span></span>
+    <span><span class="lang-en">4. E2 Second Reasoning Backbone: <code>DeepSeek-R1-Distill-Llama-8B</code> (16K Progress)</span><span class="lang-zh">4. E2 第二推理底座：<code>DeepSeek-R1-Distill-Llama-8B</code>（16K 进展）</span></span>
+    <span class="sec-tag">6/18 audited (2/6 full rows) &middot; 1K EffPeak = 7.81 MiB/seq (32L &times; 8 KV heads)</span>
+  </h2>
+
+  <div class="table-wrap"><table>
+    <tr>
+      <th><span class="lang-en">Method (<code>DeepSeek-R1-Distill-Llama-8B</code>, Official 16K, <code>n=1,892</code>)</span><span class="lang-zh">方法（<code>DeepSeek-R1-Distill-Llama-8B</code>，官方 16K，<code>n=1,892</code>）</span></th>
+      <th class="num"><code>archB</code></th>
+      <th class="num"><span class="lang-en">Max Storage (EffPeak)</span><span class="lang-zh">峰值存储 (EffPeak)</span></th>
+      <th class="num"><code>EffMT</code></th>
+      <th class="num"><span class="lang-en">Mean Len (Trunc)</span><span class="lang-zh">均长 (截断)</span></th>
+      <th class="num">MATH-500</th>
+      <th class="num">GPQA-D <code>avg@4</code></th>
+      <th class="num">AIME-150 <code>avg@4</code></th>
+      <th class="num"><span class="lang-en">3-Task Macro</span><span class="lang-zh">三项均分</span></th>
+    </tr>
+    <tr>
+      <td><strong><code>TurboQuant-3</code></strong> (ICLR'26, 3/3 &check;)</td><td class="num">3.12b</td><td class="num">208 MB/seq <span class="dim">(26.65K)</span></td><td class="num">152.4M</td><td class="num">7,669 <span class="dim">(9.5%)</span></td><td class="num best">89.60%</td><td class="num best">47.98%</td><td class="num best">38.17%</td><td class="num best">58.58%</td>
+    </tr>
+    <tr>
+      <td><strong><code>BreadthKV-2b (b1024)</code></strong> (3/3 &check;)</td><td class="num">2.45b</td><td class="num">116 MB/seq <span class="dim">(14.83K)</span></td><td class="num">111.4M</td><td class="num hi-warn">8,561 <span class="dim">(12.9%)</span></td><td class="num">85.80%</td><td class="num hi-warn">42.93%</td><td class="num hi-warn">25.33%</td><td class="num hi-warn">51.35% <span class="dim">(&minus;7.23)</span></td>
+    </tr>
+    <tr>
+      <td><code>Dense BF16</code> / <code>KIVI-2</code> / <strong><code>Lockgate s30_02</code> (1.92b) &amp; <code>s60_02</code> (1.10b)</strong></td><td class="num dim">16&ndash;1.1b</td><td class="num dim" colspan="7" style="text-align:center;"><em>2-bit head masks probed &check; (77/256 &amp; 154/256 0-bit) &middot; Remaining 4 rows (12/18) running on cluster</em></td>
+    </tr>
+  </table></div>
+
+  <!-- =================================================================== -->
+  <!-- SECTION 5: 30-SECOND CONSERVATIVE DIGEST                            -->
+  <!-- =================================================================== -->
+  <h2>
+    <span><span class="lang-en">5. 30-Second Digest: Verified vs. Still Open</span><span class="lang-zh">5. 30 秒速览：已验证 vs 待验证缺口</span></span>
   </h2>
   <div class="grid-2">
     <div class="card ok">
-      <h3><span class="lang-en">Verified Today</span><span class="lang-zh">目前已经实证站稳的结论</span></h3>
+      <h3><span class="lang-en">Verified Today (Dec 31)</span><span class="lang-zh">截至 12/31 已经实证站稳的结论</span></h3>
       <ul class="lang-en">
-        <li><strong>16K Official Main Table multi-point Pareto domination (24/24 complete across all 5 paradigms):</strong> <code>Lockgate s30_02</code> (<strong>67.81%</strong> at <strong>8.73&times;</strong>, 137 MB, <code>EffMT</code> 86.3M) beats 3.13-bit <code>TurboQuant-3</code> (67.46% at 4.80&times;, 249 MB) with <strong>1.82&times; less storage</strong>, crushes same-bit <code>TurboQuant-2</code> (46.31% at 5.36&times;, 223 MB, <code>EffMT</code> 191.8M) by <strong>+21.50 pp (+37.00 pp AIME)</strong>, and beats iso-storage <code>BreadthKV-2b b1024</code> (63.65% at 8.99&times;) by <strong>+4.16 pp (+8.16 pp AIME)</strong>. At ~80&ndash;86 MB, 1.10-bit <code>s60_02</code> (<strong>65.72%</strong> at <strong>13.90&times;</strong>, <code>EffMT</code> 56.8M) beats <code>BreadthKV-2b b512</code> (56.33% at 14.92&times;, <code>EffMT</code> 74.2M) by <strong>+9.39 pp (+16.50 pp AIME)</strong> with <strong>23% lower EffMT</strong>, and crushes <code>DuoAttention s60/s70</code> (63.14%/58.63%), <code>R-KV b1024</code> (45.80%), and <code>StreamingLLM b1024</code> (32.48%).</li>
-        <li><strong>Endogenous CoT bloat paradox proven on 16K:</strong> Lowering <code>TurboQuant</code> from 3.13b &rarr; 2.13b inflates mean length from 8,182 &rarr; <strong>10,673</strong> (52.2% trunc, 78.3% AIME trunc), making 2-bit <code>Turbo-2</code> <strong>13% MORE expensive in EffMT (191.8M vs 169.2M)</strong> while losing &minus;21.15 pp! Across all baselines, length inflates from <code>Lockgate s30_02</code> (<strong>7,023</strong>, 12.6% trunc) to <code>BreadthKV b512</code> (9,227), <code>DuoAttn s70</code> (9,764), and <code>R-KV b1024</code> (<strong>11,204</strong>, 89.8% AIME trunc).</li>
-        <li><strong>8K full domination over all 5 published paradigms (16/16 complete):</strong> <code>Lockgate s30_02</code> (<strong>60.90%</strong> at <strong>8.11&times;</strong>, 93 MB) beats <code>Dense BF16</code> (60.57%) and all 16 official baseline runs; even <code>s60_024</code> (1.20b, <strong>11.83&times;</strong>, 63 MB, <code>EffMT</code> 24.8M) beats every external baseline in both accuracy (<strong>58.20%</strong>) and storage/memory-time.</li>
+        <li><strong>16K &amp; 8K Official 5-Paradigm Domination (40/40 complete):</strong> <code>Lockgate s30_02</code> (<strong>67.81%</strong> at <strong>8.73&times;</strong>, 137 MB, <code>EffMT</code> 86.3M) beats 3.13b <code>Turbo-3</code> (67.46%, 249 MB) with 1.82&times; less storage and beats <code>BreadthKV b1024</code> (+4.16 pp, AIME +8.16 pp); 1.10b <code>s60_02</code> (<strong>65.72%</strong> at <strong>13.90&times;</strong>) beats <code>BreadthKV b512</code> (+9.39 pp, AIME +16.50 pp, &minus;23% EffMT).</li>
+        <li><strong>E1 Fairness Control (15/15 complete):</strong> At 1.10b <code>s60_02</code>, Online KV-QAT rescues <strong>+6.67 pp AIME / +2.53 pp GPQA / +3.00 pp Macro</strong> over <code>Dense-RLVR + Post-Hoc s60_02</code> and strictly 3D-dominates <code>Dense-RLVR + BreadthKV b1024</code> (GPQA +4.30 pp, &minus;19% storage, &minus;8% EffMT).</li>
+        <li><strong>E3 Component Ablations (13/16 audited):</strong> Every design choice is causally proven: <code>2-Bit Probe</code> beats official <code>Duo FP16 Probe</code> by <strong>+10.63 pp</strong> at <code>s60_02</code>; <code>naive_bf16</code> collapses (<strong>4.8% 16K MATH / 10.6% 8K</strong>, 100% trunc); <code>naive_full_quant</code> loses <strong>&minus;3.79 pp 16K GPQA</strong> &amp; bloats EffMT +29&ndash;34%; <code>&lambda;<sub>mt</sub>=0</code> bloats 16K EffMT <strong>+26.6%</strong> (GPQA +51.2%) &amp; drops 8K <strong>&minus;4.33 pp</strong>.</li>
       </ul>
       <ul class="lang-zh">
-        <li><strong>16K 官方主表多点 Pareto 全面支配（Wave 1+2 共 24/24 完结，8 档外部基线）：</strong><code>Lockgate s30_02</code>（<strong>8.73&times;</strong>，137 MB，<code>EffMT</code> 86.3M，<strong>67.81%</strong>）以 <strong>1.82&times; 更小峰值存储</strong>反超 3.13-bit <code>TurboQuant-3</code>（4.80&times;，67.46%），同 bit 碾压 <code>TurboQuant-2</code>（5.36&times;，46.31%，<code>EffMT</code> 191.8M）<strong>+21.50 pp（AIME +37.00 pp）</strong>，同存储领先 <code>BreadthKV-2b b1024</code>（8.99&times;，63.65%）<strong>+4.16 pp（AIME +8.16 pp）</strong>；~85 MB 极限档上，1.10-bit <code>s60_02</code>（<strong>13.90&times;</strong>，<code>EffMT</code> 56.8M，<strong>65.72%</strong>）领先 <code>BreadthKV-2b b512</code>（14.92&times;，56.33%，<code>EffMT</code> 74.2M）<strong>+9.39 pp（AIME +16.50 pp）</strong>且 EffMT 还低 23%，并全面碾压 <code>DuoAttention s60/s70</code>、<code>R-KV b1024</code> 与 <code>StreamingLLM b1024</code>。</li>
-        <li><strong>16K 实证“越压缩反而越费显存时间”长度反噬悖论：</strong><code>TurboQuant</code> 从 3.13b 压到 2.13b 后，生成均长从 8,182 暴涨至 <strong>10,673</strong>（AIME 截断 78.3%），导致 2-bit 的 <code>EffMT</code>（<strong>191.8M</strong>）反而比 3-bit（169.2M）<strong>贵了 13%</strong> 且暴跌 &minus;21.15 pp！其余免训练基线均长同样从 <code>s30_02</code> 的 <strong>7,023</strong> 膨胀至 <code>BreadthKV b512</code> 9,227、<code>DuoAttn s70</code> 9,764 与 <code>R-KV b1024</code> <strong>11,204</strong>（AIME 截断 89.8%）。</li>
-        <li><strong>8K 全面支配五大已发表官方基线（16/16 全部完结）：</strong><code>Lockgate s30_02</code>（<strong>8.11&times;</strong>，<strong>60.90%</strong>）反超 <code>Dense BF16</code>（60.57%），连极致的 <code>s60_024</code>（<strong>11.83&times;</strong>，63 MB，<code>EffMT</code> 24.8M，<strong>58.20%</strong>）都在精度和存储/内存时间上同时碾压全部 16 档外部基线。</li>
+        <li><strong>16K 与 8K 五大范式全面支配（40/40 全结）：</strong><code>Lockgate s30_02</code>（<strong>8.73&times;</strong>，137 MB，<strong>67.81%</strong>）以 1.82&times; 更小存储反超 3.13b <code>Turbo-3</code>（67.46%）、领先 <code>BreadthKV b1024</code> +4.16 pp（AIME +8.16 pp）；1.10b <code>s60_02</code>（<strong>13.90&times;</strong>，<strong>65.72%</strong>）领先 <code>BreadthKV b512</code> +9.39 pp（AIME +16.50 pp）且 EffMT 低 23%。</li>
+        <li><strong>E1 公平性消融（15/15 全结）：</strong>在 1.10b <code>s60_02</code> 上，在线 KV-QAT 比 <code>Dense-RLVR + 事后 s60_02</code> 救回 <strong>+6.67 pp AIME / +2.53 pp GPQA / +3.00 pp Macro</strong>，并三维严格支配 <code>Dense-RLVR + BreadthKV b1024</code>（GPQA +4.30 pp、省 19% 存储、省 8% EffMT）。</li>
+        <li><strong>E3 组件消融（13/16 已核验）：</strong>全部组件获决定性因果证伪：<code>2-Bit 探针</code>零训练胜官方 <code>Duo FP16</code> <strong>+10.63 pp</strong>；<code>naive_bf16</code> 彻底崩盘（<strong>16K MATH 4.8% / 8K 10.6%</strong>，100% 截断）；<code>naive_full_quant</code> 掉 <strong>&minus;3.79 pp 16K GPQA</strong> 且 EffMT 贵 +29&ndash;34%；<code>&lambda;<sub>mt</sub>=0</code> 让 16K EffMT 贵 <strong>+26.6%</strong>（GPQA +51.2%）、8K 跌 <strong>&minus;4.33 pp</strong>。</li>
       </ul>
     </div>
     <div class="card warn">
-      <h3><span class="lang-en">Open Gaps (Must Hold Discipline)</span><span class="lang-zh">仍需补齐的关键缺口（保持克制）</span></h3>
+      <h3><span class="lang-en">Remaining Tail Items (Drafting Ready Now)</span><span class="lang-zh">剩余收尾项（已完全具备开写条件）</span></h3>
       <ul class="lang-en">
-        <li><strong>#1 Fairness Ablation &mdash; <code>Dense-RLVR</code> BF16 Control (+ post-hoc compression):</strong> Run 60-step BF16 LoRA control (same prompts/LR, zero KV compression) and evaluate post-hoc <code>BreadthKV</code> / <code>Turbo-3</code> on top of it to decisively isolate RLVR data mix from online KV-QAT and explain the flat 55.6%&ndash;56.7% 16K GPQA band.</li>
-        <li><strong>Second Reasoning Backbone:</strong> Replicate core <code>s30_02</code> / <code>s60_02</code> vs. <code>KIVI-2</code> / <code>Turbo-3</code> / <code>BreadthKV</code> on a second reasoning family (e.g., <code>DeepSeek-R1-Distill-Qwen-7B</code> or <code>Llama-8B</code>).</li>
-        <li><strong>Systems &amp; Long-Context Check:</strong> End-to-end Triton decode throughput, real VRAM, and max concurrent batch curves on 8K/16K/32K, plus a <code>RULER</code> non-degradation check.</li>
+        <li><strong>E2 Second Backbone (<code>DeepSeek-R1-Distill-Llama-8B</code>, 6/18 done):</strong> First 2 full 16K baseline rows (<code>Turbo-3</code> 58.58%, <code>BreadthKV</code> 51.35% with &minus;12.84 pp AIME cliff) are audited; remaining 4 rows (<code>BF16</code>, <code>KIVI-2</code>, <code>Lockgate s30/s60</code>) and 3 E3 16K tail runs are finishing automatically.</li>
+        <li><strong>Real Packed-INT2 GPU Serving Speedup (&sect;4.5 + App. E):</strong> Two-phase plan locked (HF real packed-INT2 + Split-K Triton &rarr; vLLM plugin); scheduled for single-GPU execution after initial manuscript draft.</li>
+        <li><strong>Optional Long-Context Non-Degradation (<code>RULER</code>):</strong> Quick 2&ndash;3h check on 4K/8K/16K once cluster clears.</li>
       </ul>
       <ul class="lang-zh">
-        <li><strong>头号必补消融 &mdash; <code>Dense-RLVR</code> BF16 控制组（+ 事后压缩对照）：</strong>同数据跑 60 步无压缩 BF16 LoRA，再把 <code>BreadthKV / Turbo-3</code> 直接套在该权重上评测，彻底剥离 math-RLVR 数据分布偏移与在线 KV-QAT 收益，并解释 16K GPQA 0%&rarr;60% 全平在 55.6%&ndash;56.7%。</li>
-        <li><strong>第二推理模型底座：</strong>在另一推理家族（如 <code>DeepSeek-R1-Distill-Qwen-7B</code> 或 <code>Llama-8B</code>）复现精简 6 组核心对照。</li>
-        <li><strong>系统吞吐与长上下文：</strong>补齐 8K/16K/32K 端到端 Triton 真实显存、最大并发 Batch 与 tok/s 曲线，外加 <code>RULER</code> 无损检查。</li>
+        <li><strong>E2 第二推理底座（<code>DeepSeek-R1-Distill-Llama-8B</code>，已完 6/18）：</strong>前两行完整基线（<code>Turbo-3</code> 58.58%、<code>BreadthKV</code> 51.35% 且 AIME 暴跌 &minus;12.84 pp）已出炉，其余 4 行（<code>BF16</code> / <code>KIVI-2</code> / <code>Lockgate s30/s60</code>）及 3 个 E3 16K 尾项正在集群自动收尾。</li>
+        <li><strong>真实 Packed-INT2 GPU 推理加速（&sect;4.5 + 附录 E）：</strong>两阶段方案已落盘（HF 真实打包 + Split-K Triton &rarr; vLLM 插件），按计划在论文初稿后再做单卡实测。</li>
+        <li><strong>可选通用长上下文无损检查（<code>RULER</code>）：</strong>集群空闲后 2&ndash;3 小时即可顺手补齐 4K/8K/16K。</li>
       </ul>
     </div>
   </div>

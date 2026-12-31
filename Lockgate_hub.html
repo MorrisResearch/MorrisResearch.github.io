@@ -105,18 +105,31 @@
     <p class="sub lang-en"><strong>When Fewer Bits Cost More: Memory-Time Reinforcement Learning for Reasoning in Compressed KV Caches</strong> &mdash; breaking past the 5.4&times; uniform 2-bit KV wall into the 8.7&times;&ndash;13.9&times; regime.</p>
     <p class="sub lang-zh"><strong>When Fewer Bits Cost More: Memory-Time Reinforcement Learning for Reasoning in Compressed KV Caches</strong> &mdash;&mdash; 打破均匀 2-bit（5.4&times;）存储天花板，进军 8.7&times;&ndash;13.9&times; 长链推理前沿。</p>
     <div class="meta-pills">
-      <span class="pill accent">Qwen/Qwen3-8B &middot; 16K &amp; 8K LightEval</span>
-      <span class="pill">MATH-500 &middot; GPQA-Diamond &middot; AIME-150</span>
-      <span class="pill">Triton GQA 0-bit Decode Kernel</span>
+      <span class="pill accent">Qwen/Qwen3-8B &amp; DeepSeek-R1-Distill-Llama-8B</span>
+      <span class="pill">16K &amp; 8K LightEval &middot; MATH-500 &middot; GPQA-D &middot; AIME-150</span>
+      <span class="pill">E1 (15/15) &amp; E3 (13/16) Audited &middot; E2 (6/18) In Flight</span>
     </div>
   </div>
 
   <div class="sec-title"><span class="lang-en">Project Updates &amp; Visual Briefings</span><span class="lang-zh">阶段汇报与可视化演示</span></div>
   <div class="cards">
-    <a class="card featured" href="./Dec_25_e1_update.html">
+    <a class="card featured" href="./Dec_31_e2_e3_update.html">
+      <div class="card-top">
+        <span class="card-title"><span class="lang-en">Dec 31, 2026 &mdash; E3 Component Ablations (13/16) &amp; E2 Llama-8B Progress (6/18)</span><span class="lang-zh">2026 年 12 月 31 日 &mdash; E3 组件消融（13/16）与 E2 Llama-8B 第二底座进展（6/18）</span></span>
+        <span class="badge new"><span class="lang-en">Latest Update</span><span class="lang-zh">最新进展</span></span>
+      </div>
+      <p class="card-desc lang-en">Every algorithmic pillar causally verified on <code>Qwen3-8B s30_02</code>: dropping Exact 2-Way backward (<code>naive_bf16</code>) causes <strong>100%-trunc collapse (4.8% 16K MATH / 10.6% 8K)</strong>; single-stream <code>naive_full_quant</code> loses <strong>&minus;3.79 pp 16K OOD GPQA</strong> &amp; bloats EffMT +29&ndash;34%; dropping <code>&lambda;<sub>mt</sub>=0</code> (3/3 16K) bloats EffMT <strong>+26.6%</strong> (GPQA +51.2%) &amp; drops 8K <strong>&minus;4.33 pp</strong>. Plus first 2/6 complete 16K rows on <code>DeepSeek-R1-Distill-Llama-8B</code> (<code>BreadthKV</code> &minus;7.23 pp / &minus;12.84 pp AIME vs <code>Turbo-3</code>).</p>
+      <p class="card-desc lang-zh"><code>Qwen3-8B s30_02</code> 核心组件全线因果落锤：去 Exact 2-Way 反传（<code>naive_bf16</code>）<strong>100% 截断崩盘（16K MATH 4.8% / 8K 10.6%）</strong>；单流 <code>naive_full_quant</code> 掉 <strong>&minus;3.79 pp 16K GPQA</strong> 且 EffMT 膨胀 +29&ndash;34%；去 <code>&lambda;<sub>mt</sub>=0</code>（16K 3/3）让 EffMT 贵 <strong>+26.6%</strong>（GPQA +51.2%）、8K 掉 <strong>&minus;4.33 pp</strong>。同步更新第二底座 <code>DeepSeek-R1-Distill-Llama-8B</code> 首批完整 16K 行（<code>BreadthKV</code> 较 <code>Turbo-3</code> 跌 &minus;7.23 pp / AIME &minus;12.84 pp）。</p>
+      <div class="card-foot">
+        <span><span class="lang-en">Open Dec 31 Update &rarr;</span><span class="lang-zh">打开 12 月 31 日更新 &rarr;</span></span>
+        <span class="hint">E3 Table 4 Locked (13/16) &middot; E2 Llama-8B (6/18) &middot; Ready to Draft</span>
+      </div>
+    </a>
+
+    <a class="card" href="./Dec_25_e1_update.html">
       <div class="card-top">
         <span class="card-title"><span class="lang-en">Dec 25&ndash;27, 2026 &mdash; E1 Fairness Control (15/15) &amp; E3a Probe Ablation (4/4) Complete</span><span class="lang-zh">2026 年 12 月 25&ndash;27 日 &mdash; E1 公平消融（15/15）与 E3a 探针消融（4/4）全部收官</span></span>
-        <span class="badge new"><span class="lang-en">Latest Update</span><span class="lang-zh">最新进展</span></span>
+        <span class="badge ok"><span class="lang-en">E1 + E3a Locked</span><span class="lang-zh">E1/E3a 定稿</span></span>
       </div>
       <p class="card-desc lang-en">Locked paper title &amp; 5-act narrative + <strong>E3a 4/4 complete</strong> (our 15-min 2-bit probe beats official <code>DuoAttention</code> FP16 scores by <strong>+10.63 pp</strong> at <code>s60_02</code>, &minus;25% EffMT) + <strong>E1 15/15 complete</strong> (<code>Online s60_02</code> beats <code>Dense-RLVR + Post-Hoc s60_02</code> by <strong>+6.67 pp AIME / +3.00 pp Macro</strong> and strictly 3D-dominates <code>Dense-RLVR + BreadthKV b1024</code>).</p>
       <p class="card-desc lang-zh">锁定论文最终标题与五幕主线 + <strong>E3a 4/4 收官</strong>（15 分钟 2-bit 探针在 <code>s60_02</code> 零训练碾压官方 <code>DuoAttention</code> FP16 探针 <strong>+10.63 pp</strong>、省 25% EffMT）+ <strong>E1 15/15 收官</strong>（<code>Online s60_02</code> 胜 <code>Dense-RLVR + s60_02</code> <strong>+6.67 pp AIME / +3.00 pp 总分</strong>并三维支配 <code>Dense-RLVR + BreadthKV</code>）。</p>
