@@ -101,22 +101,35 @@
 
 <main><div class="container">
   <div class="hero">
-    <h1>Lockgate</h1>
+    <h1>MT-HeadLock <span style="font-size:0.54em;font-weight:400;color:var(--text-light);">(Lockgate)</span></h1>
     <p class="sub lang-en"><strong>When Fewer Bits Cost More: Memory-Time Reinforcement Learning for Reasoning in Compressed KV Caches</strong> &mdash; breaking past the 5.4&times; uniform 2-bit KV wall into the 8.7&times;&ndash;13.9&times; regime.</p>
     <p class="sub lang-zh"><strong>When Fewer Bits Cost More: Memory-Time Reinforcement Learning for Reasoning in Compressed KV Caches</strong> &mdash;&mdash; 打破均匀 2-bit（5.4&times;）存储天花板，进军 8.7&times;&ndash;13.9&times; 长链推理前沿。</p>
     <div class="meta-pills">
       <span class="pill accent">Qwen/Qwen3-8B &amp; DeepSeek-R1-Distill-Llama-8B</span>
       <span class="pill">16K &amp; 8K LightEval &middot; MATH-500 &middot; GPQA-D &middot; AIME-150</span>
-      <span class="pill">E1 (15/15) &amp; E3 (13/16) Audited &middot; E2 (6/18) In Flight</span>
+      <span class="pill">E1 (15/15) &amp; E3 (16/16) &amp; 8/8 Forensics Locked &middot; E2 (6/18) In Flight</span>
     </div>
   </div>
 
   <div class="sec-title"><span class="lang-en">Project Updates &amp; Visual Briefings</span><span class="lang-zh">阶段汇报与可视化演示</span></div>
   <div class="cards">
-    <a class="card featured" href="./Dec_31_e2_e3_update.html">
+    <a class="card featured" href="./Jan_02_forensics_e3_update.html">
       <div class="card-top">
-        <span class="card-title"><span class="lang-en">Dec 31, 2026 &mdash; E3 Component Ablations (13/16) &amp; E2 Llama-8B Progress (6/18)</span><span class="lang-zh">2026 年 12 月 31 日 &mdash; E3 组件消融（13/16）与 E2 Llama-8B 第二底座进展（6/18）</span></span>
+        <span class="card-title"><span class="lang-en">Jan 2, 2027 &mdash; MT-HeadLock: E3 Ablations 16/16 Complete &amp; 5-Figure Zero-GPU Forensics</span><span class="lang-zh">2027 年 1 月 2 日 &mdash; MT-HeadLock 定名：E3 消融 16/16 全结与五图零 GPU 微观取证</span></span>
         <span class="badge new"><span class="lang-en">Latest Update</span><span class="lang-zh">最新进展</span></span>
+      </div>
+      <p class="card-desc lang-en"><strong>E3 Table 4 is now 16/16 complete</strong> (<code>naive_bf16</code> collapses to <strong>10.70%</strong> / 99.7% trunc; <code>naive_full_quant</code> loses <strong>&minus;6.00 pp AIME / &minus;3.79 pp GPQA</strong>) + <strong>all 8 Zero-GPU forensics studies &amp; 5 publication-style figures</strong> (Proposition 1 Phase Plane, 42-parquet CoT Microscope &amp; <code>MATH-500 #499</code> 4-way proof, Dual-Arch Mid-Layer Head Reversal <code>p = 0.0043</code>, 50% Probe-Mass Cliff, and <strong>75&times; Initial KL Shock</strong>) + locked <strong>ICML 8-page (4 Figs + 4 Tables)</strong> blueprint.</p>
+      <p class="card-desc lang-zh"><strong>E3 组件消融 16/16 全部收官</strong>（<code>naive_bf16</code> 崩至 <strong>10.70%</strong> / 99.7% 截断；单流 <code>naive_full_quant</code> 掉 <strong>&minus;6.00 pp AIME / &minus;3.79 pp GPQA</strong>）+ <strong>8 项零 GPU 微观取证与 5 张高清图解</strong>（Proposition 1 盈亏相平面、42 份 16K 原文三大病理与 <code>MATH-500 #499</code> 实录、双架构中层头大反转 <code>p = 0.0043</code>、50% 质量渗流底线与 <strong>75&times; 初始 KL 休克</strong>）+ 锁定 <strong>ICML 8 页双栏（4 图 4 表）</strong> 写作骨架。</p>
+      <div class="card-foot">
+        <span><span class="lang-en">Open Jan 2 Forensics &amp; E3 16/16 &rarr;</span><span class="lang-zh">打开 1 月 2 日微观取证与 E3 全结 &rarr;</span></span>
+        <span class="hint">5 High-Res Figures &middot; E3 16/16 Locked &middot; 8-Page ICML Plan</span>
+      </div>
+    </a>
+
+    <a class="card" href="./Dec_31_e2_e3_update.html">
+      <div class="card-top">
+        <span class="card-title"><span class="lang-en">Dec 31, 2026 &mdash; E3 Component Ablations &amp; E2 Llama-8B Progress (6/18)</span><span class="lang-zh">2026 年 12 月 31 日 &mdash; E3 组件消融与 E2 Llama-8B 第二底座进展（6/18）</span></span>
+        <span class="badge ok"><span class="lang-en">E3 / E2 Snapshot</span><span class="lang-zh">E3 / E2 快照</span></span>
       </div>
       <p class="card-desc lang-en">Every algorithmic pillar causally verified on <code>Qwen3-8B s30_02</code>: dropping Exact 2-Way backward (<code>naive_bf16</code>) causes <strong>100%-trunc collapse (4.8% 16K MATH / 10.6% 8K)</strong>; single-stream <code>naive_full_quant</code> loses <strong>&minus;3.79 pp 16K OOD GPQA</strong> &amp; bloats EffMT +29&ndash;34%; dropping <code>&lambda;<sub>mt</sub>=0</code> (3/3 16K) bloats EffMT <strong>+26.6%</strong> (GPQA +51.2%) &amp; drops 8K <strong>&minus;4.33 pp</strong>. Plus first 2/6 complete 16K rows on <code>DeepSeek-R1-Distill-Llama-8B</code> (<code>BreadthKV</code> &minus;7.23 pp / &minus;12.84 pp AIME vs <code>Turbo-3</code>).</p>
       <p class="card-desc lang-zh"><code>Qwen3-8B s30_02</code> 核心组件全线因果落锤：去 Exact 2-Way 反传（<code>naive_bf16</code>）<strong>100% 截断崩盘（16K MATH 4.8% / 8K 10.6%）</strong>；单流 <code>naive_full_quant</code> 掉 <strong>&minus;3.79 pp 16K GPQA</strong> 且 EffMT 膨胀 +29&ndash;34%；去 <code>&lambda;<sub>mt</sub>=0</code>（16K 3/3）让 EffMT 贵 <strong>+26.6%</strong>（GPQA +51.2%）、8K 掉 <strong>&minus;4.33 pp</strong>。同步更新第二底座 <code>DeepSeek-R1-Distill-Llama-8B</code> 首批完整 16K 行（<code>BreadthKV</code> 较 <code>Turbo-3</code> 跌 &minus;7.23 pp / AIME &minus;12.84 pp）。</p>
